@@ -1,0 +1,165 @@
+"""Render a validated MarketBrief as Markdown.
+
+The renderer only formats what is already in the brief; it computes nothing
+new, so every number shown has passed MarketBrief validation.
+"""
+
+from __future__ import annotations
+
+from scout.models.brief import MarketBrief
+
+PERIOD_WORD = {"annual": "per year", "monthly": "per month", "weekly": "per week",
+               "daily": "per day", "hourly": "per hour"}
+SYNTHETIC_BANNER = (
+    "> **SYNTHETIC FIXTURE DATA - NOT REAL MARKET FINDINGS.** "
+    "This brief was generated from made-up test postings to demonstrate the format."
+)
+
+
+def _m(v: float) -> str:
+    return f"{v:,.0f}"
+
+
+def _cell(text: object) -> str:
+    return str(text if text is not None else "-").replace("|", "\\|").replace("\n", " ")
+
+
+def _ids(ids: list[str], limit: int = 5) -> str:
+    shown = ", ".join(f"`{i}`" for i in ids[:limit])
+    return shown + (f" +{len(ids) - limit} more" if len(ids) > limit else "")
+
+
+def render_markdown(brief: MarketBrief) -> str:
+    b, rn, st = brief, brief.run_notes, brief.statistics
+    out: list[str] = []
+    w = out.append
+
+    w(f"# Talent Market Brief: {b.role} - {b.location}")
+    w("")
+    if b.data_origin == "synthetic_fixture":
+        w(SYNTHETIC_BANNER)
+        w("")
+    w(f"*Generated {rn.generated_at:%d %b %Y %H:%M} UTC · Source: {rn.data_source} · "
+      f"{rn.postings_analysed} unique postings analysed*")
+    w("")
+
+    w("## Summary")
+    w("")
+    w(b.summary)
+    w("")
+
+    o = b.hiring_outlook
+    w(f"## Hiring outlook: **{o.label}**")
+    w("")
+    w(f"{o.reason} *(Confidence: {o.confidence}; based on {o.support_count} postings.)*")
+    w("")
+    w(f"<sub>{o.basis}</sub>")
+    w("")
+
+    w("## Key insights")
+    w("")
+    w("| # | Insight | Type | Confidence | Postings |")
+    w("|---|---|---|---|---|")
+    for i in b.insights:
+        note = f" ⚠ {' '.join(i.quality_notes)}" if i.quality_notes else ""
+        w(f"| {i.id} | {_cell(i.statement)}{_cell(note)} | {i.kind} | **{i.confidence}** | "
+          f"{i.support_count} of {i.sample_size} |")
+    w("")
+
+    r = b.recommendations
+    w("## Recommendations")
+    w("")
+    w(f"- **Job title:** {r.job_title.title} - {r.job_title.rationale}")
+    if r.salary_band:
+        s = r.salary_band
+        w(f"- **Salary band:** {s.currency} {_m(s.low)} - {_m(s.high)} {PERIOD_WORD[s.period]} "
+          f"(confidence {s.confidence}). {s.basis}")
+    else:
+        w(f"- **Salary band:** not recommended - {r.salary_band_unavailable_reason}")
+    if r.top_skills:
+        skills = ", ".join(f"{k.skill} ({k.support_count} postings, {k.share:.0%})" for k in r.top_skills)
+        w(f"- **Lead the job description with:** {skills}")
+    w("")
+
+    w("## Compensation detail")
+    w("")
+    sa = st.salary
+    w(f"{len(sa.disclosed_ids)} of {sa.total_postings} postings disclose an employer salary; "
+      f"{len(sa.predicted_ids)} have only a jobs-API estimate; {len(sa.no_salary_ids)} have no salary.")
+    w("")
+    if sa.groups:
+        w("| Source | Currency | Period | Postings | Median | Middle 50% | Range |")
+        w("|---|---|---|---|---|---|---|")
+        for g in sa.groups:
+            src = "Employer-disclosed" if g.source == "employer_disclosed" else "Estimate (not disclosed)"
+            conv = f" (incl. {', '.join(g.converted_from)} x12)" if g.converted_from else ""
+            w(f"| {src} | {g.currency} | {g.period}{conv} | {g.n_postings} | {_m(g.median)} | "
+              f"{_m(g.p25)} - {_m(g.p75)} | {_m(g.min)} - {_m(g.max)} |")
+        w("")
+    if sa.excluded:
+        w(f"Excluded from statistics: " + "; ".join(f"`{x.posting_id}` ({x.reason.replace('_', ' ')})" for x in sa.excluded))
+        w("")
+    w("Rules: " + " ".join(sa.conversion_rules))
+    w("")
+
+    w("## Skills")
+    w("")
+    sk = st.skills
+    if sk.skills:
+        w(f"Counted once per posting, across {sk.postings_with_skills} postings with extracted skills.")
+        w("")
+        w("| Skill | Postings | Share | Spellings merged |")
+        w("|---|---|---|---|")
+        for s in sk.skills[:10]:
+            w(f"| {_cell(s.skill)} | {s.n_postings} | {s.share:.0%} | {_cell(', '.join(s.variants))} |")
+    else:
+        w("No skills were extracted.")
+    w("")
+
+    w("## Top employers")
+    w("")
+    for e in st.demand.top_employers:
+        w(f"- {e.name}: {e.n_postings} postings ({_ids(e.posting_ids, 3)})")
+    w("")
+
+    w("## Evidence: representative postings")
+    w("")
+    w("| Posting | Title | Employer | Location | Salary | Supports |")
+    w("|---|---|---|---|---|---|")
+    for e in b.evidence:
+        link = f"[`{e.id}`]({e.url})" if e.url else f"`{e.id}`"
+        w(f"| {link} | {_cell(e.title)} | {_cell(e.company)} | {_cell(e.location)} | "
+          f"{_cell(e.salary_text)} | {', '.join(e.supports)} |")
+    w("")
+
+    w("## Run notes")
+    w("")
+    w(f"- **Request:** {rn.request}")
+    if rn.questions_and_answers:
+        w("- **Clarifying questions:**")
+        for qa in rn.questions_and_answers:
+            w(f"  - (round {qa.round}) {qa.question} → *{qa.answer}*")
+    else:
+        w("- **Clarifying questions:** none (request was clear)")
+    w(f"- **Postings:** {rn.postings_fetched} fetched, {rn.duplicates_removed} duplicates removed, "
+      f"{rn.postings_analysed} analysed")
+    if rn.search_log:
+        w("- **Search log:**")
+        for a in rn.search_log:
+            w(f"  - Attempt {a.attempt} ({a.strategy}): titles {a.titles}, location '{a.location}', "
+              f"last {a.max_days_old} days → {a.fetched} fetched, {a.duplicates_removed} duplicates, "
+              f"{a.total_unique} unique so far" + (f"; errors: {a.errors}" if a.errors else ""))
+    if rn.assumptions:
+        w("- **Assumptions:**")
+        for a in rn.assumptions:
+            w(f"  - {a}")
+    w("- **Limitations:**")
+    for lim in rn.limitations:
+        w(f"  - {lim}")
+    c = rn.confidence_rules
+    w(f"- **Confidence rules:** High = at least {c.high_min_support} supporting postings and good data quality; "
+      f"Medium = at least {c.medium_min_support}, or High-sized evidence with limited quality; Low = fewer. "
+      f"Limited quality = estimated salaries, salary middle-50% wider than {c.max_relative_iqr:.0%} of the median, "
+      f"or skills found in under {c.min_skill_coverage:.0%} of postings.")
+    w("")
+    return "\n".join(out)

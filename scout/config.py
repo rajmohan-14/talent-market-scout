@@ -21,15 +21,34 @@ REQUIRED_CREDENTIALS = ("ADZUNA_APP_ID", "ADZUNA_APP_KEY", "GROQ_API_KEY")
 class ConfidenceThresholds(BaseModel):
     """Rules for tagging an insight High / Medium / Low.
 
-    Values are configurable; the reasoning behind the defaults is documented in
-    WRITEUP.md and applied in the brief-generation step.
+    * Sample size: High needs >= high_min_support postings (around 30 is where a
+      median or a percentage stops moving much when a few postings change);
+      Medium needs >= medium_min_support (enough to be directional).
+    * Evidence consistency: salary evidence whose middle 50% is wider than
+      max_relative_iqr x median is "mixed", so it is capped at Medium.
+    * Data quality: estimated (predicted) salaries, or skills extracted from
+      fewer than min_skill_coverage of postings, are also capped at Medium.
     """
 
     high_min_support: int = Field(30, description="Min supporting postings for High")
     medium_min_support: int = Field(10, description="Min supporting postings for Medium")
-    high_min_consistency: float = Field(
-        0.6, description="Min share of the relevant sample that agrees, for High"
-    )
+    max_relative_iqr: float = Field(0.6, description="(p75 - p25) / median above this = mixed salary evidence")
+    min_skill_coverage: float = Field(0.5, description="Share of postings with extracted skills needed for 'good' skills data")
+
+
+class SalaryRules(BaseModel):
+    """Which period conversions are allowed. Currencies are never converted."""
+
+    convert_monthly_to_annual: bool = True  # x12 is exact by definition
+    min_band_sample: int = 5  # min employer-disclosed postings to recommend a salary band
+
+
+class OutlookRules(BaseModel):
+    """Demand-side heuristic: postings show employer demand, not candidate supply."""
+
+    competitive_min_employers: int = 10
+    hard_min_employers: int = 30
+    hard_min_recent_share: float = 0.6  # share of dated postings from the last 30 days
 
 
 class SearchLimits(BaseModel):
@@ -58,6 +77,8 @@ class Settings(BaseModel):
     confidence: ConfidenceThresholds = ConfidenceThresholds()
     search: SearchLimits = SearchLimits()
     clarify: ClarifyLimits = ClarifyLimits()
+    salary: SalaryRules = SalaryRules()
+    outlook: OutlookRules = OutlookRules()
 
 
 def _secret(name: str) -> SecretStr | None:
