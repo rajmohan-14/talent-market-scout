@@ -47,7 +47,7 @@ def build_graph(deps: Dependencies, checkpointer: BaseCheckpointSaver | None = N
     s = deps.settings
     g = StateGraph(ScoutState)
 
-    g.add_node("intake", partial(intake, settings=s))
+    g.add_node("intake", partial(intake, deps=deps))  # LLM extraction (once) + Python validation
     g.add_node("generate_questions", partial(generate_questions, settings=s))
     g.add_node("ask_user", ask_user)
     g.add_node("plan_search", partial(plan_search, settings=s))

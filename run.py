@@ -105,7 +105,8 @@ def main() -> int:
         client = AdzunaClient(settings.adzuna_app_id.get_secret_value(),
                               settings.adzuna_app_key.get_secret_value(), budget)
     llm = None if args.no_llm else make_llm(settings)
-    deps = Dependencies(settings=settings, search_tool=make_search_jobs_tool(client, settings), llm=llm)
+    deps = Dependencies(settings=settings, search_tool=make_search_jobs_tool(client, settings), llm=llm,
+                        intake_llm=llm)
     graph = build_graph(deps)
     thread_id = f"run-{uuid.uuid4().hex[:8]}"
 

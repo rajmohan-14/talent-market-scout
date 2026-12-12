@@ -13,7 +13,7 @@ from __future__ import annotations
 import operator
 from typing import Annotated, Any, Literal, TypedDict
 
-AmbiguousField = Literal["role", "location", "country"]
+AmbiguousField = Literal["role", "location", "country", "work_mode"]
 
 
 class Ambiguity(TypedDict):
@@ -70,8 +70,11 @@ class ScoutState(TypedDict, total=False):
     role: str | None
     location: str | None
     country: str | None  # Adzuna country code
-    seniority: str | None
-    work_mode: str | None  # remote / hybrid / on-site
+    seniority: str | None  # from the request text only
+    work_mode: str | None  # remote / hybrid / onsite (recorded; Adzuna search does not filter on it)
+    currency: str | None  # only if the request states one; salaries are never converted
+    request_extraction: dict[str, Any]  # intake LLM result, stored so resume never repeats the call
+    intake_notes: list[str]  # how the request was interpreted (overwritten on each intake pass)
 
     # --- Human-in-the-loop -------------------------------------------------
     ambiguities: list[Ambiguity]  # what is still unclear; drives routing

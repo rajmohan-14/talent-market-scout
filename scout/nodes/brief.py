@@ -101,7 +101,7 @@ def write_brief(state: ScoutState, deps: Dependencies) -> dict:
     qa = [QA(round=x["round"], question=x["question"], answer=x["answer"])
           for x in state.get("clarification_answers", [])]
     log = state.get("search_log", [])
-    assumptions = list(state.get("assumptions", []))
+    assumptions = list(state.get("intake_notes", [])) + list(state.get("assumptions", []))
     if any(p.salary and p.salary.basis and p.salary.basis.startswith("Observed") for p in postings):
         assumptions.append(convention_assumption(state.get("country") or "", deps.settings))
     limitations = _run_limitations(state, analysis)

@@ -31,8 +31,14 @@ def _question_for(amb: dict, state: ScoutState) -> str:
         case "location", _:
             return (f"Should I cover the whole of {location}, or a specific city "
                     "(e.g. Austin, Dallas, Houston)? Reply 'whole state' or a city name.")
+        case "country", "unsupported_country":
+            return (f"Job data is not available for the country of '{location}'. Which country should the "
+                    "brief cover instead (e.g. India, United States, United Kingdom)?")
         case "country", _:
             return f"Which country is '{location}' in?"
+        case "work_mode", _:
+            return ("Your request mentions both remote and on-site work. Which should the brief focus on: "
+                    "remote, hybrid or on-site?")
     return f"Can you clarify the {amb['field']}?"
 
 

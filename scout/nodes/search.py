@@ -39,8 +39,12 @@ FETCH_SYSTEM_PROMPT = (
 
 
 def plan_search(state: ScoutState, settings: Settings) -> dict:
+    role, seniority = state["role"], state.get("seniority")
+    title = role
+    if seniority in ("junior", "senior", "lead", "principal") and seniority not in role.lower():
+        title = f"{seniority.capitalize()} {role}"
     plan: SearchPlan = {
-        "titles": [state["role"]],
+        "titles": [title],
         "location": state.get("location") or "",
         "country": state["country"],
         "max_days_old": MAX_DAYS_OLD,
