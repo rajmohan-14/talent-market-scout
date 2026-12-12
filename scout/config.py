@@ -42,13 +42,22 @@ class SearchLimits(BaseModel):
     request_timeout_s: float = 15.0
 
 
+class ClarifyLimits(BaseModel):
+    """Limits for the human-in-the-loop clarification loop."""
+
+    max_rounds: int = 2  # pause at most twice; then proceed with stated assumptions
+    max_questions: int = 3  # assessment: 1-3 questions per pause
+
+
 class Settings(BaseModel):
     adzuna_app_id: SecretStr | None = None
     adzuna_app_key: SecretStr | None = None
     groq_api_key: SecretStr | None = None
     groq_model: str | None = None  # chosen after verifying Groq's model list
+    default_country: str = "in"  # used only when the country stays unknown; recorded as an assumption
     confidence: ConfidenceThresholds = ConfidenceThresholds()
     search: SearchLimits = SearchLimits()
+    clarify: ClarifyLimits = ClarifyLimits()
 
 
 def _secret(name: str) -> SecretStr | None:
