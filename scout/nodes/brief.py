@@ -12,22 +12,32 @@ from scout.state import ScoutState
 
 def analyse(state: ScoutState, settings: Settings) -> dict:
     n = len(state.get("postings", []))
+    target = settings.search.min_relevant_postings
     return {
         "analysis": {
             "posting_count": n,
-            "insufficient_data": n < settings.search.min_relevant_postings,
+            "target_postings": target,
+            "fetch_attempts": len(state.get("search_log", [])),
+            "insufficient_data": n < target,
         }
     }
 
 
 def write_brief(state: ScoutState) -> dict:
+    analysis = state["analysis"]
     return {
         "brief": {
             "status": "placeholder (structured brief arrives in Milestone 8)",
             "role": state.get("role"),
             "location": state.get("location"),
-            "postings_analysed": state["analysis"]["posting_count"],
-            "insufficient_data": state["analysis"]["insufficient_data"],
-            "assumptions": state.get("assumptions", []),
+            "postings_analysed": analysis["posting_count"],
+            "insufficient_data": analysis["insufficient_data"],
+            "run_notes": {
+                "target_postings": analysis["target_postings"],
+                "fetch_attempts": analysis["fetch_attempts"],
+                "search_log": state.get("search_log", []),
+                "clarification": state.get("clarification_answers", []),
+                "assumptions": state.get("assumptions", []),
+            },
         }
     }

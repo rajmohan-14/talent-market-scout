@@ -100,7 +100,7 @@ def test_clarification_stops_after_max_rounds_and_records_assumption():
     assert "__interrupt__" not in final
     assert final["clarification_rounds"] == 2
     assert any("left generic" in a for a in final["assumptions"])
-    assert final["brief"]["assumptions"] == final["assumptions"]
+    assert final["brief"]["run_notes"]["assumptions"] == final["assumptions"]
 
 
 def test_missing_location_is_asked_for():
