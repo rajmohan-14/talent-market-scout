@@ -149,3 +149,18 @@ def test_attribution_present_only_for_live_data():
     from scout.nodes.brief import attribution_for
     assert attribution_for("in").startswith("Jobs by Adzuna") and "adzuna.in" in attribution_for("in")
     assert "adzuna.com" in attribution_for("us")
+
+
+def test_unverified_country_salaries_are_explained_not_called_too_few():
+    batch = [raw_job(f"u{i}", title="Software Engineer", salary=(100000, 150000)) for i in range(8)]
+    for b in batch:
+        b["location"] = {"display_name": "Austin, Texas", "area": ["US", "Texas", "Austin"]}
+    graph, _ = make_graph([batch, [], []])
+    graph.invoke({"request": "Software Engineer, Austin"}, cfg("us-sal"))
+    state = graph.get_state(cfg("us-sal")).values
+    b = state["brief"]
+    assert "not verified for this country" in b["summary"]
+    assert "not verified for this country" in b["recommendations"]["salary_band_unavailable_reason"]
+    assert "Too few" not in b["summary"]
+    md = state["report_markdown"]
+    assert "Excluded from statistics (unknown currency): 8 salaries, e.g." in md and "+3 more" in md

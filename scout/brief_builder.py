@@ -177,7 +177,12 @@ class _Builder:
 
         band, reason = None, None
         g = primary_disclosed_group(self.s.salary)
-        if g is None:
+        unverified = [x for x in self.s.salary.excluded if x.posting_id in set(self.s.salary.disclosed_ids)]
+        if g is None and unverified:
+            reason = (f"{pl(len(self.s.salary.disclosed_ids), 'posting')} disclose an employer salary, but the "
+                      "currency and pay period of these figures are not verified for this country, so they are "
+                      "kept out of the statistics.")
+        elif g is None:
             reason = "No posting disclosed an employer salary with a known currency and period."
         elif g.n_postings < self.cfg.salary.min_band_sample:
             reason = (f"Only {pl(g.n_postings, 'employer-disclosed salary', 'employer-disclosed salaries')} with a known period; "
@@ -256,6 +261,9 @@ class _Builder:
             b = rec.salary_band
             parts.append(f"Employer-disclosed pay from {pl(b.support_count, 'posting')} puts the middle 50% at "
                          f"{b.currency} {money(b.low)} - {money(b.high)} {PERIOD_WORD[b.period]}.")
+        elif primary_disclosed_group(self.s.salary) is None and self.s.salary.excluded:
+            parts.append("Salary figures are present, but their currency and pay period are not verified for this "
+                         "country, so no pay statistics are given.")
         else:
             parts.append("Too few postings disclosed an employer salary with a known period to recommend a pay band.")
         if sk.skills:

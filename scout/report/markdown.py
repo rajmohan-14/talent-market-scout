@@ -144,7 +144,12 @@ def render_markdown(brief: MarketBrief) -> str:
               f"{_m(g.p25)} - {_m(g.p75)} | {_m(g.min)} - {_m(g.max)} |")
         w("")
     if sa.excluded:
-        w(f"Excluded from statistics: " + "; ".join(f"`{x.posting_id}` ({x.reason.replace('_', ' ')})" for x in sa.excluded))
+        reasons: dict[str, list[str]] = {}
+        for x in sa.excluded:
+            reasons.setdefault(x.reason.replace("_", " "), []).append(x.posting_id)
+        for reason, ids in reasons.items():
+            w(f"Excluded from statistics ({reason}): {pl(len(ids), 'salary', 'salaries')}, e.g. {_ids(ids, 5)}. "
+              "Full list in brief.json.")
         w("")
     w("Rules: " + " ".join(sa.conversion_rules))
     w("")
