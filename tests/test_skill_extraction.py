@@ -45,7 +45,7 @@ def test_empty_and_none_text():
     assert extract_known_skills(None) == [] and extract_known_skills("") == []
 
 
-def test_real_fixture_snippets_only_yield_skills_present_in_them():
-    for r in FIXTURE["results"]:
-        found = extract_known_skills(r["description"])
-        assert all(s.lower() in r["description"].lower() for s in found)
+def test_postings_without_a_description_yield_no_skills():
+    # The public fixture deliberately has no descriptions (see DATA_NOTICE.md): nothing may be invented.
+    assert all("description" not in r for r in FIXTURE["results"])
+    assert extract_known_skills(None) == []

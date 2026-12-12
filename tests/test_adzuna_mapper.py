@@ -41,6 +41,15 @@ def test_fixture_contains_no_tracking_or_credentials(real_response):
         assert "?" not in r["redirect_url"]
 
 
+def test_public_fixture_is_minimal(real_response):
+    allowed = {"id", "title", "created", "contract_time", "contract_type", "salary_min", "salary_max",
+               "salary_is_predicted", "redirect_url", "company", "location"}
+    for r in real_response["results"]:
+        assert set(r) <= allowed
+        assert set(r["company"]) == {"display_name"} and set(r["location"]) == {"display_name", "area"}
+    assert "mean" not in real_response and "Jobs by Adzuna" in real_response["_attribution"]
+
+
 def test_real_response_maps_all_ten_postings(real_response):
     postings, report = map_response(real_response, "in", Settings())
     assert report.total == report.mapped == 10 and report.skipped == []
@@ -65,6 +74,7 @@ def test_original_api_fields_preserved_without_tracking(real_response):
     p = next(x for x in postings if x.id == "5955041425")
     assert p.raw["salary_min"] == 800000 and p.raw["salary_is_predicted"] == "0"  # original types kept
     assert p.raw["location"]["area"] == ["India", "Karnataka", "Bangalore"]
+    assert p.description is None  # removed from the public fixture; mapper copes
     assert "adref" not in p.raw
     assert p.url == p.raw["redirect_url"] == "https://www.adzuna.in/details/5955041425"
     assert p.created == datetime(2026, 11, 6, 8, 53, 55, tzinfo=timezone.utc)
