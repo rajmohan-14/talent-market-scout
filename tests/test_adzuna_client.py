@@ -225,3 +225,11 @@ def test_tool_reports_budget_refusal_as_error_not_exception(tmp_path):
     msg = t.invoke({"type": "tool_call", "id": "c", "name": "search_jobs",
                     "args": {"title": "Data Analyst", "location": "Bangalore", "country": "in"}})
     assert msg.artifact["error"].startswith("Refused") and msg.artifact["postings"] == []
+
+
+def test_request_urls_with_credentials_are_never_logged(tmp_path, caplog):
+    import logging
+    logging.getLogger().setLevel(logging.DEBUG)  # simulate an app turning on verbose logging
+    with caplog.at_level(logging.DEBUG):
+        make_client(tmp_path, ok_handler([])).search("in", {"what": "a"})
+    assert APP_KEY not in caplog.text and APP_ID not in caplog.text

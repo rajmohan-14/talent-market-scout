@@ -27,9 +27,15 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+import logging
+
 import httpx
 
 from scout.config import PROJECT_ROOT
+
+# httpx logs every request URL at INFO level, and Adzuna puts app_id/app_key in the
+# query string. Keep that logger quiet even if an app enables INFO logging.
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 BASE_URL = "https://api.adzuna.com/v1/api/jobs/{country}/search/{page}"
 SUPPORTED_COUNTRIES = ("at", "au", "be", "br", "ca", "ch", "de", "es", "fr", "gb", "in",
