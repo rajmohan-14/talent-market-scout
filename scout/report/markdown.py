@@ -7,7 +7,7 @@ new, so every number shown has passed MarketBrief validation.
 from __future__ import annotations
 
 from scout.analysis.text import fmt_pct
-from scout.models.brief import MarketBrief
+from scout.models.brief import MarketBrief, NoResultsReport, SearchAttempt
 
 PERIOD_WORD = {"annual": "per year", "monthly": "per month", "weekly": "per week",
                "daily": "per day", "hourly": "per hour"}
@@ -28,6 +28,43 @@ def _cell(text: object) -> str:
 def _ids(ids: list[str], limit: int = 5) -> str:
     shown = ", ".join(f"`{i}`" for i in ids[:limit])
     return shown + (f" +{len(ids) - limit} more" if len(ids) > limit else "")
+
+
+def _attempt_line(a: SearchAttempt) -> str:
+    where = a.location or "whole country"
+    source = ("cache" if a.cache_hit else f"{a.api_calls} API call(s)") if a.chosen_by else "no request"
+    line = (f"Attempt {a.attempt} ({a.strategy}): query '{a.titles[0] if a.titles else '-'}' in {where}, "
+            f"last {a.max_days_old} days → {a.fetched} returned, {a.dropped_too_old} older than "
+            f"{a.max_days_old} days dropped, {a.duplicates_removed} duplicates, {a.new_unique} new, "
+            f"{a.total_unique} unique so far [{source}")
+    if a.chosen_by:
+        line += f"; arguments chosen by {a.chosen_by}"
+    if a.available_total is not None:
+        line += f"; Adzuna reported {a.available_total} matches"
+    line += "]"
+    if a.guardrail_notes:
+        line += f" Guardrails: {'; '.join(a.guardrail_notes)}."
+    if a.errors:
+        line += f" Errors: {'; '.join(a.errors)}."
+    return line
+
+
+def render_no_results(report: NoResultsReport) -> str:
+    out = [f"# Talent Market Brief: {report.role} - {report.location}", ""]
+    if report.data_origin == "synthetic_fixture":
+        out += [SYNTHETIC_BANNER, ""]
+    out += ["## No brief could be produced", "", report.message, "",
+            f"- **Request:** {report.request}"]
+    for qa in report.questions_and_answers:
+        out.append(f"- (round {qa.round}) {qa.question} → *{qa.answer}*")
+    if report.search_log:
+        out.append("- **Search log:**")
+        out += ["  - " + _attempt_line(a) for a in report.search_log]
+    for label, items in (("Assumptions", report.assumptions), ("Limitations", report.limitations)):
+        if items:
+            out.append(f"- **{label}:**")
+            out += [f"  - {x}" for x in items]
+    return "\n".join(out) + "\n"
 
 
 def render_markdown(brief: MarketBrief) -> str:
@@ -150,9 +187,7 @@ def render_markdown(brief: MarketBrief) -> str:
     if rn.search_log:
         w("- **Search log:**")
         for a in rn.search_log:
-            w(f"  - Attempt {a.attempt} ({a.strategy}): titles {a.titles}, location '{a.location}', "
-              f"last {a.max_days_old} days → {a.fetched} fetched, {a.duplicates_removed} duplicates, "
-              f"{a.total_unique} unique so far" + (f"; errors: {a.errors}" if a.errors else ""))
+            w("  - " + _attempt_line(a))
     if rn.assumptions:
         w("- **Assumptions:**")
         for a in rn.assumptions:

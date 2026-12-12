@@ -51,10 +51,10 @@ def build_graph(deps: Dependencies, checkpointer: BaseCheckpointSaver | None = N
     g.add_node("generate_questions", partial(generate_questions, settings=s))
     g.add_node("ask_user", ask_user)
     g.add_node("plan_search", partial(plan_search, settings=s))
-    g.add_node("fetch", partial(fetch, job_source=deps.job_source))
+    g.add_node("fetch", partial(fetch, deps=deps))  # model-driven search_jobs tool call
     g.add_node("broaden", broaden)
-    g.add_node("analyse", partial(analyse, settings=s))
-    g.add_node("write_brief", write_brief)
+    g.add_node("analyse", partial(analyse, deps=deps))
+    g.add_node("write_brief", partial(write_brief, deps=deps))
 
     g.add_edge(START, "intake")
     g.add_conditional_edges(

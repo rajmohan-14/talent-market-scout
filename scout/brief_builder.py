@@ -41,6 +41,7 @@ class BriefContext:
     questions_and_answers: list[dict] = field(default_factory=list)
     search_log: list[dict] = field(default_factory=list)
     assumptions: list[str] = field(default_factory=list)
+    extra_limitations: list[str] = field(default_factory=list)  # e.g. search widened, cache used
 
 
 def money(v: float) -> str:
@@ -290,7 +291,7 @@ def build_brief(stats: MarketStatistics, postings: list[JobPosting], ctx: BriefC
         duplicates_removed=len(stats.dedupe.duplicates),
         postings_analysed=len(stats.posting_ids),
         analysed_posting_ids=list(stats.posting_ids),
-        assumptions=list(ctx.assumptions), limitations=b.limitations,
+        assumptions=list(ctx.assumptions), limitations=list(ctx.extra_limitations) + b.limitations,
         confidence_rules=settings.confidence,
     )
     brief = MarketBrief(

@@ -139,6 +139,29 @@ class SearchAttempt(BaseModel):
     new_unique: int
     total_unique: int
     errors: list[str] = Field(default_factory=list)
+    dropped_too_old: int = 0
+    chosen_by: str | None = None
+    tool_args: dict | None = None
+    cache_hit: bool = False
+    captured_at: str | None = None
+    api_calls: int = 0
+    available_total: int | None = None
+    guardrail_notes: list[str] = Field(default_factory=list)
+
+
+class NoResultsReport(BaseModel):
+    """Returned instead of a MarketBrief when no usable postings were found."""
+
+    data_origin: DataOrigin
+    role: str
+    location: str
+    request: str
+    generated_at: datetime
+    message: str
+    questions_and_answers: list[QA] = Field(default_factory=list)
+    search_log: list[SearchAttempt] = Field(default_factory=list)
+    assumptions: list[str] = Field(default_factory=list)
+    limitations: list[str] = Field(default_factory=list)
 
 
 class RunNotes(BaseModel):

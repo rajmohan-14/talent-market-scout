@@ -1,29 +1,29 @@
 """External dependencies the graph needs, injected when the graph is built.
 
-Injecting the job source (and later the LLM) instead of importing it inside
-nodes lets tests run the real graph against a fake source, offline.
+The graph never creates its own API clients or models. Tests inject a tool
+backed by a fake client and (optionally) a fake model; the CLI injects the
+real Adzuna-backed tool and the Groq model. Same graph, different wiring.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Protocol
+from datetime import datetime, timezone
+from typing import Any, Callable
+
+from langchain_core.tools import BaseTool
 
 from scout.config import Settings
-from scout.state import SearchPlan
 
 
-@dataclass
-class FetchResult:
-    postings: list[dict[str, Any]] = field(default_factory=list)
-    errors: list[str] = field(default_factory=list)
-
-
-class JobSource(Protocol):
-    def __call__(self, plan: SearchPlan) -> FetchResult: ...
+def _utc_now() -> datetime:
+    return datetime.now(timezone.utc)
 
 
 @dataclass
 class Dependencies:
     settings: Settings
-    job_source: JobSource
+    search_tool: BaseTool  # the search_jobs @tool
+    llm: Any | None = None  # chat model with bind_tools(); None -> planned arguments are used
+    data_origin: str = "live"  # "live" | "synthetic_fixture"
+    now: Callable[[], datetime] = field(default=_utc_now)

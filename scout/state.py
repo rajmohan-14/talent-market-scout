@@ -33,26 +33,35 @@ class QAPair(TypedDict):
     answer: str
 
 
-class SearchPlan(TypedDict):
-    titles: list[str]  # job-title variants to query
+class SearchPlan(TypedDict, total=False):
+    titles: list[str]  # title query for the next attempt
     location: str
     country: str  # Adzuna country code, e.g. "in", "us"
     max_days_old: int  # only postings newer than this
     target_postings: int
     strategy: str  # human-readable description of how this plan was built
+    exhausted: bool  # True when broaden had nothing left to widen
 
 
 class SearchLogEntry(TypedDict):
     attempt: int  # 1 = initial search, 2-3 = broadened retries
     strategy: str
-    titles: list[str]
-    location: str
+    titles: list[str]  # title query actually sent
+    location: str  # "" = whole country
     max_days_old: int
     fetched: int  # postings returned by the API in this attempt
+    dropped_too_old: int  # removed by the 30-day created-date check
     duplicates_removed: int  # already seen (this attempt or earlier)
     new_unique: int
     total_unique: int  # cumulative unique postings after this attempt
     errors: list[str]
+    chosen_by: str | None  # "model" or "plan (...reason...)"
+    tool_args: dict[str, Any] | None  # arguments the tool was executed with
+    cache_hit: bool
+    captured_at: str | None  # when the (possibly cached) response was captured
+    api_calls: int  # outbound Adzuna requests actually sent
+    available_total: int | None  # Adzuna's total match count
+    guardrail_notes: list[str]  # model arguments that were overridden, and why
 
 
 class ScoutState(TypedDict, total=False):
@@ -78,5 +87,6 @@ class ScoutState(TypedDict, total=False):
     postings: list[dict[str, Any]]  # cumulative unique postings
 
     # --- Outputs -------------------------------------------------------------
-    analysis: dict[str, Any]
-    brief: dict[str, Any]
+    analysis: dict[str, Any]  # summary + MarketStatistics (JSON)
+    brief: dict[str, Any] | None  # validated MarketBrief (JSON); None when no postings were found
+    report_markdown: str  # rendered brief, or the no-results report
