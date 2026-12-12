@@ -1,0 +1,19 @@
+# Requires Python 3.11+ (minimum required by langgraph / langchain-core 1.x)
+
+# Agent orchestration: StateGraph, interrupt(), Command, MemorySaver checkpointer
+langgraph==1.3.3
+# Core abstractions: @tool, messages, chat-model interface, structured output
+langchain-core==1.9.4
+# Groq chat-model integration for LangChain (tool calling + structured output)
+langchain-groq==1.2.1
+# Typed, validated schemas for the brief and every LLM structured output
+pydantic==2.14.4
+# HTTP client for the Adzuna API (explicit timeouts)
+httpx==0.29.0
+# Loads credentials from a local .env file into environment variables
+python-dotenv==1.2.4
+# Retry with exponential backoff for rate limits / transient API errors
+tenacity==9.2.1
+
+# Testing
+pytest==9.2.0
