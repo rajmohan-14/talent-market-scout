@@ -1,0 +1,1206 @@
+{
+  "data_origin": "live",
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "Adzuna reports 211 matching postings for Data Analyst in Bangalore from the last 30 days; this run analysed 49 unique postings from 44 distinct employers. Employer-disclosed pay from 6 postings puts the middle 50% at INR 1,100,000 - 1,562,500 per year. The most requested skills are SQL (50%), Power BI (25%) and Python (25%).",
+  "hiring_outlook": {
+    "supporting_posting_ids": [
+      "5969568911",
+      "5983734064",
+      "5989783492",
+      "5987239980",
+      "5972370915",
+      "5982300432",
+      "5964774530",
+      "6000805227",
+      "5972408749",
+      "5979238099",
+      "5995666089",
+      "6000804540",
+      "5996767200",
+      "5987233012",
+      "5988869393",
+      "5996252513",
+      "5997996462",
+      "5991319463",
+      "5986177203",
+      "5970531286",
+      "5994548741",
+      "5973111570",
+      "5990723811",
+      "5987462482",
+      "5964494066",
+      "5983333533",
+      "6000805333",
+      "5975254354",
+      "5963084588",
+      "5964782207",
+      "5963463980",
+      "5988869388",
+      "5993508417",
+      "5967974292",
+      "5996926719",
+      "5993596793",
+      "5972595057",
+      "5970562569",
+      "5987835937",
+      "5986479610",
+      "5989786317",
+      "5993356835",
+      "5996255177",
+      "5988271203",
+      "5984919007",
+      "5985833675",
+      "5965395340",
+      "5978647204",
+      "5994272064"
+    ],
+    "support_count": 49,
+    "label": "Competitive",
+    "reason": "Adzuna reports 211 matching postings (medium volume); the 49 analysed postings come from 44 distinct employers (90% distinct).",
+    "basis": "Directional demand-side rule: Hard to fill = Adzuna reports at least 300 matches AND at least 60% of analysed postings come from distinct employers AND at least 10 employers; Favourable = fewer than 50 reported matches OR fewer than 10 employers; otherwise Competitive. Adzuna's total is reported by the API and not independently verified; candidate supply is not measured.",
+    "confidence": "Medium",
+    "reported_total": 211,
+    "volume": "medium",
+    "employer_breadth": 0.898
+  },
+  "insights": [
+    {
+      "supporting_posting_ids": [
+        "5969568911",
+        "5983734064",
+        "5989783492",
+        "5987239980",
+        "5972370915",
+        "5982300432",
+        "5964774530",
+        "6000805227",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5987233012",
+        "5988869393",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5986177203",
+        "5970531286",
+        "5994548741",
+        "5973111570",
+        "5990723811",
+        "5987462482",
+        "5964494066",
+        "5983333533",
+        "6000805333",
+        "5975254354",
+        "5963084588",
+        "5964782207",
+        "5963463980",
+        "5988869388",
+        "5993508417",
+        "5967974292",
+        "5996926719",
+        "5993596793",
+        "5972595057",
+        "5970562569",
+        "5987835937",
+        "5986479610",
+        "5989786317",
+        "5993356835",
+        "5996255177",
+        "5988271203",
+        "5984919007",
+        "5985833675",
+        "5965395340",
+        "5978647204",
+        "5994272064"
+      ],
+      "support_count": 49,
+      "id": "I1",
+      "dimension": "demand",
+      "derived_from": [
+        "all_postings"
+      ],
+      "kind": "calculated",
+      "statement": "This run analysed 49 unique postings for Data Analyst in Bangalore, from 44 distinct employers.",
+      "sample_size": 49,
+      "data_quality": "good",
+      "quality_notes": [],
+      "confidence": "High"
+    },
+    {
+      "supporting_posting_ids": [
+        "5969568911",
+        "5983734064",
+        "5989783492",
+        "5987239980",
+        "5972370915",
+        "5982300432",
+        "5964774530",
+        "6000805227",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5987233012",
+        "5988869393",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5986177203",
+        "5970531286",
+        "5994548741",
+        "5973111570",
+        "5990723811",
+        "5987462482",
+        "5964494066",
+        "5983333533",
+        "6000805333",
+        "5975254354",
+        "5963084588",
+        "5964782207",
+        "5963463980",
+        "5988869388",
+        "5993508417",
+        "5967974292",
+        "5996926719",
+        "5993596793",
+        "5972595057",
+        "5970562569",
+        "5987835937",
+        "5986479610",
+        "5989786317",
+        "5993356835",
+        "5996255177",
+        "5988271203",
+        "5984919007",
+        "5985833675",
+        "5965395340",
+        "5978647204",
+        "5994272064"
+      ],
+      "support_count": 49,
+      "id": "I2",
+      "dimension": "demand",
+      "derived_from": [
+        "recent_30d"
+      ],
+      "kind": "calculated",
+      "statement": "49 of 49 dated postings (100%) were posted in the 30 days before 12 Dec 2026.",
+      "sample_size": 49,
+      "data_quality": "good",
+      "quality_notes": [],
+      "confidence": "High"
+    },
+    {
+      "supporting_posting_ids": [
+        "5969568911",
+        "5988869393",
+        "5988869388",
+        "5986177203",
+        "5993356835",
+        "5964494066",
+        "5963084588",
+        "5983734064",
+        "5996767200"
+      ],
+      "support_count": 9,
+      "id": "I3",
+      "dimension": "demand",
+      "derived_from": [
+        "employer:Eurofins GSC IT DC",
+        "employer:Euromonitor",
+        "employer:HyrHub",
+        "employer:Smiths Detection"
+      ],
+      "kind": "observed",
+      "statement": "Top hiring employers by posting count: Eurofins GSC IT DC (3), Euromonitor (2), HyrHub (2) and Smiths Detection (2).",
+      "sample_size": 49,
+      "data_quality": "good",
+      "quality_notes": [],
+      "confidence": "Low"
+    },
+    {
+      "supporting_posting_ids": [
+        "5987233012",
+        "5997996462",
+        "5964494066",
+        "5963084588",
+        "5967974292",
+        "5993596793"
+      ],
+      "support_count": 6,
+      "id": "I4",
+      "dimension": "compensation",
+      "derived_from": [
+        "salary_disclosed"
+      ],
+      "kind": "calculated",
+      "statement": "6 of 49 postings (12%) disclose an employer salary.",
+      "sample_size": 49,
+      "data_quality": "good",
+      "quality_notes": [],
+      "confidence": "Low"
+    },
+    {
+      "supporting_posting_ids": [
+        "5987233012",
+        "5997996462",
+        "5964494066",
+        "5963084588",
+        "5967974292",
+        "5993596793"
+      ],
+      "support_count": 6,
+      "id": "I5",
+      "dimension": "compensation",
+      "derived_from": [
+        "salary_group:employer_disclosed/INR/annual"
+      ],
+      "kind": "calculated",
+      "statement": "Median employer-disclosed pay is INR 1,275,000 per year, middle 50% INR 1,100,000 - 1,562,500, from 6 postings.",
+      "sample_size": 49,
+      "data_quality": "good",
+      "quality_notes": [],
+      "confidence": "Low"
+    },
+    {
+      "supporting_posting_ids": [
+        "5983734064",
+        "6000805227",
+        "5996767200",
+        "5993596793"
+      ],
+      "support_count": 4,
+      "id": "I6",
+      "dimension": "skills",
+      "derived_from": [
+        "skill:SQL"
+      ],
+      "kind": "calculated",
+      "statement": "SQL is requested in 4 of 8 postings with extracted skills (50%).",
+      "sample_size": 8,
+      "data_quality": "limited",
+      "quality_notes": [
+        "Skills were found in only 8 of 49 postings (16%)."
+      ],
+      "confidence": "Low"
+    },
+    {
+      "supporting_posting_ids": [
+        "5983734064",
+        "5996767200"
+      ],
+      "support_count": 2,
+      "id": "I7",
+      "dimension": "skills",
+      "derived_from": [
+        "skill:Power BI"
+      ],
+      "kind": "calculated",
+      "statement": "Power BI is requested in 2 of 8 postings with extracted skills (25%).",
+      "sample_size": 8,
+      "data_quality": "limited",
+      "quality_notes": [
+        "Skills were found in only 8 of 49 postings (16%)."
+      ],
+      "confidence": "Low"
+    },
+    {
+      "supporting_posting_ids": [
+        "6000805227",
+        "5993596793"
+      ],
+      "support_count": 2,
+      "id": "I8",
+      "dimension": "skills",
+      "derived_from": [
+        "skill:Python"
+      ],
+      "kind": "calculated",
+      "statement": "Python is requested in 2 of 8 postings with extracted skills (25%).",
+      "sample_size": 8,
+      "data_quality": "limited",
+      "quality_notes": [
+        "Skills were found in only 8 of 49 postings (16%)."
+      ],
+      "confidence": "Low"
+    }
+  ],
+  "recommendations": {
+    "job_title": {
+      "supporting_posting_ids": [
+        "5969568911",
+        "5983734064",
+        "5989783492",
+        "5987239980",
+        "5972370915",
+        "5982300432",
+        "5964774530",
+        "6000805227",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540"
+      ],
+      "support_count": 12,
+      "title": "Data Analyst",
+      "rationale": "Most common title: 12 of 49 postings use it."
+    },
+    "salary_band": {
+      "supporting_posting_ids": [
+        "5987233012",
+        "5997996462",
+        "5964494066",
+        "5963084588",
+        "5967974292",
+        "5993596793"
+      ],
+      "support_count": 6,
+      "source": "employer_disclosed",
+      "currency": "INR",
+      "period": "annual",
+      "low": 1100000.0,
+      "high": 1562500.0,
+      "basis": "Middle 50% of 6 employer-disclosed INR salaries (per year).",
+      "confidence": "Low"
+    },
+    "salary_band_unavailable_reason": null,
+    "top_skills": [
+      {
+        "supporting_posting_ids": [
+          "5983734064",
+          "6000805227",
+          "5996767200",
+          "5993596793"
+        ],
+        "support_count": 4,
+        "skill": "SQL",
+        "share": 0.5
+      },
+      {
+        "supporting_posting_ids": [
+          "5983734064",
+          "5996767200"
+        ],
+        "support_count": 2,
+        "skill": "Power BI",
+        "share": 0.25
+      },
+      {
+        "supporting_posting_ids": [
+          "6000805227",
+          "5993596793"
+        ],
+        "support_count": 2,
+        "skill": "Python",
+        "share": 0.25
+      },
+      {
+        "supporting_posting_ids": [
+          "5964494066",
+          "5963084588"
+        ],
+        "support_count": 2,
+        "skill": "Statistics",
+        "share": 0.25
+      },
+      {
+        "supporting_posting_ids": [
+          "5967974292"
+        ],
+        "support_count": 1,
+        "skill": "Azure",
+        "share": 0.125
+      }
+    ]
+  },
+  "statistics": {
+    "posting_ids": [
+      "5969568911",
+      "5983734064",
+      "5989783492",
+      "5987239980",
+      "5972370915",
+      "5982300432",
+      "5964774530",
+      "6000805227",
+      "5972408749",
+      "5979238099",
+      "5995666089",
+      "6000804540",
+      "5996767200",
+      "5987233012",
+      "5988869393",
+      "5996252513",
+      "5997996462",
+      "5991319463",
+      "5986177203",
+      "5970531286",
+      "5994548741",
+      "5973111570",
+      "5990723811",
+      "5987462482",
+      "5964494066",
+      "5983333533",
+      "6000805333",
+      "5975254354",
+      "5963084588",
+      "5964782207",
+      "5963463980",
+      "5988869388",
+      "5993508417",
+      "5967974292",
+      "5996926719",
+      "5993596793",
+      "5972595057",
+      "5970562569",
+      "5987835937",
+      "5986479610",
+      "5989786317",
+      "5993356835",
+      "5996255177",
+      "5988271203",
+      "5984919007",
+      "5985833675",
+      "5965395340",
+      "5978647204",
+      "5994272064"
+    ],
+    "dedupe": {
+      "input_count": 50,
+      "kept_count": 49,
+      "duplicates": [
+        {
+          "duplicate_id": "5982438950",
+          "kept_id": "5982300432",
+          "reason": "same_content",
+          "filled_fields": [],
+          "conflicting_fields": [
+            "created",
+            "url",
+            "raw"
+          ]
+        }
+      ]
+    },
+    "demand": {
+      "total_postings": 49,
+      "distinct_employers": 44,
+      "top_employers": [
+        {
+          "name": "Eurofins GSC IT DC",
+          "n_postings": 3,
+          "posting_ids": [
+            "5969568911",
+            "5988869393",
+            "5988869388"
+          ]
+        },
+        {
+          "name": "Euromonitor",
+          "n_postings": 2,
+          "posting_ids": [
+            "5986177203",
+            "5993356835"
+          ]
+        },
+        {
+          "name": "HyrHub",
+          "n_postings": 2,
+          "posting_ids": [
+            "5964494066",
+            "5963084588"
+          ]
+        },
+        {
+          "name": "Smiths Detection",
+          "n_postings": 2,
+          "posting_ids": [
+            "5983734064",
+            "5996767200"
+          ]
+        },
+        {
+          "name": "3M",
+          "n_postings": 1,
+          "posting_ids": [
+            "5972595057"
+          ]
+        }
+      ],
+      "unknown_employer_ids": [],
+      "as_of": "2026-12-12T16:53:32.201795Z",
+      "newest": "2026-12-12T12:46:18Z",
+      "oldest": "2026-11-12T18:32:49Z",
+      "recent_7d_ids": [
+        "6000805227",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5994548741",
+        "6000805333",
+        "5993508417",
+        "5996926719",
+        "5993596793",
+        "5993356835",
+        "5996255177",
+        "5994272064"
+      ],
+      "recent_30d_ids": [
+        "5969568911",
+        "5983734064",
+        "5989783492",
+        "5987239980",
+        "5972370915",
+        "5982300432",
+        "5964774530",
+        "6000805227",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5987233012",
+        "5988869393",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5986177203",
+        "5970531286",
+        "5994548741",
+        "5973111570",
+        "5990723811",
+        "5987462482",
+        "5964494066",
+        "5983333533",
+        "6000805333",
+        "5975254354",
+        "5963084588",
+        "5964782207",
+        "5963463980",
+        "5988869388",
+        "5993508417",
+        "5967974292",
+        "5996926719",
+        "5993596793",
+        "5972595057",
+        "5970562569",
+        "5987835937",
+        "5986479610",
+        "5989786317",
+        "5993356835",
+        "5996255177",
+        "5988271203",
+        "5984919007",
+        "5985833675",
+        "5965395340",
+        "5978647204",
+        "5994272064"
+      ],
+      "undated_ids": []
+    },
+    "salary": {
+      "total_postings": 49,
+      "disclosed_ids": [
+        "5987233012",
+        "5997996462",
+        "5964494066",
+        "5963084588",
+        "5967974292",
+        "5993596793"
+      ],
+      "predicted_ids": [],
+      "no_salary_ids": [
+        "5969568911",
+        "5983734064",
+        "5989783492",
+        "5987239980",
+        "5972370915",
+        "5982300432",
+        "5964774530",
+        "6000805227",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5988869393",
+        "5996252513",
+        "5991319463",
+        "5986177203",
+        "5970531286",
+        "5994548741",
+        "5973111570",
+        "5990723811",
+        "5987462482",
+        "5983333533",
+        "6000805333",
+        "5975254354",
+        "5964782207",
+        "5963463980",
+        "5988869388",
+        "5993508417",
+        "5996926719",
+        "5972595057",
+        "5970562569",
+        "5987835937",
+        "5986479610",
+        "5989786317",
+        "5993356835",
+        "5996255177",
+        "5988271203",
+        "5984919007",
+        "5985833675",
+        "5965395340",
+        "5978647204",
+        "5994272064"
+      ],
+      "disclosed_share": 0.1224,
+      "predicted_share": 0.0,
+      "groups": [
+        {
+          "source": "employer_disclosed",
+          "currency": "INR",
+          "period": "annual",
+          "n_postings": 6,
+          "median": 1275000.0,
+          "p25": 1100000.0,
+          "p75": 1562500.0,
+          "min": 600000.0,
+          "max": 1950000.0,
+          "posting_ids": [
+            "5987233012",
+            "5997996462",
+            "5964494066",
+            "5963084588",
+            "5967974292",
+            "5993596793"
+          ],
+          "converted_from": [],
+          "converted_posting_ids": []
+        }
+      ],
+      "excluded": [],
+      "conversion_rules": [
+        "Currencies are never converted.",
+        "Monthly salaries converted to annual (x12).",
+        "Hourly, daily and weekly pay are reported separately, never converted."
+      ]
+    },
+    "skills": {
+      "postings_with_skills": 8,
+      "postings_without_skills_ids": [
+        "5969568911",
+        "5989783492",
+        "5987239980",
+        "5972370915",
+        "5982300432",
+        "5964774530",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5987233012",
+        "5988869393",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5986177203",
+        "5970531286",
+        "5994548741",
+        "5973111570",
+        "5990723811",
+        "5987462482",
+        "5983333533",
+        "6000805333",
+        "5975254354",
+        "5964782207",
+        "5963463980",
+        "5988869388",
+        "5993508417",
+        "5996926719",
+        "5972595057",
+        "5970562569",
+        "5987835937",
+        "5989786317",
+        "5993356835",
+        "5996255177",
+        "5988271203",
+        "5984919007",
+        "5985833675",
+        "5965395340",
+        "5978647204",
+        "5994272064"
+      ],
+      "skills": [
+        {
+          "skill": "SQL",
+          "n_postings": 4,
+          "share": 0.5,
+          "posting_ids": [
+            "5983734064",
+            "6000805227",
+            "5996767200",
+            "5993596793"
+          ],
+          "variants": [
+            "SQL"
+          ]
+        },
+        {
+          "skill": "Power BI",
+          "n_postings": 2,
+          "share": 0.25,
+          "posting_ids": [
+            "5983734064",
+            "5996767200"
+          ],
+          "variants": [
+            "Power BI"
+          ]
+        },
+        {
+          "skill": "Python",
+          "n_postings": 2,
+          "share": 0.25,
+          "posting_ids": [
+            "6000805227",
+            "5993596793"
+          ],
+          "variants": [
+            "Python"
+          ]
+        },
+        {
+          "skill": "Statistics",
+          "n_postings": 2,
+          "share": 0.25,
+          "posting_ids": [
+            "5964494066",
+            "5963084588"
+          ],
+          "variants": [
+            "Statistics"
+          ]
+        },
+        {
+          "skill": "Azure",
+          "n_postings": 1,
+          "share": 0.125,
+          "posting_ids": [
+            "5967974292"
+          ],
+          "variants": [
+            "Azure"
+          ]
+        },
+        {
+          "skill": "Data Visualization",
+          "n_postings": 1,
+          "share": 0.125,
+          "posting_ids": [
+            "5986479610"
+          ],
+          "variants": [
+            "Data Visualization"
+          ]
+        },
+        {
+          "skill": "PySpark",
+          "n_postings": 1,
+          "share": 0.125,
+          "posting_ids": [
+            "6000805227"
+          ],
+          "variants": [
+            "PySpark"
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "posting_id": "5983734064",
+          "raw": "Power BI",
+          "normalized": "Power BI"
+        },
+        {
+          "posting_id": "5983734064",
+          "raw": "Power BI",
+          "normalized": "Power BI"
+        },
+        {
+          "posting_id": "5983734064",
+          "raw": "Power BI",
+          "normalized": "Power BI"
+        },
+        {
+          "posting_id": "5983734064",
+          "raw": "SQL",
+          "normalized": "SQL"
+        },
+        {
+          "posting_id": "5983734064",
+          "raw": "SQL",
+          "normalized": "SQL"
+        },
+        {
+          "posting_id": "6000805227",
+          "raw": "SQL",
+          "normalized": "SQL"
+        },
+        {
+          "posting_id": "6000805227",
+          "raw": "SQL",
+          "normalized": "SQL"
+        },
+        {
+          "posting_id": "6000805227",
+          "raw": "Python",
+          "normalized": "Python"
+        },
+        {
+          "posting_id": "6000805227",
+          "raw": "PySpark",
+          "normalized": "PySpark"
+        },
+        {
+          "posting_id": "5996767200",
+          "raw": "SQL",
+          "normalized": "SQL"
+        },
+        {
+          "posting_id": "5996767200",
+          "raw": "Power BI",
+          "normalized": "Power BI"
+        },
+        {
+          "posting_id": "5996767200",
+          "raw": "Power BI",
+          "normalized": "Power BI"
+        },
+        {
+          "posting_id": "5996767200",
+          "raw": "Power BI",
+          "normalized": "Power BI"
+        },
+        {
+          "posting_id": "5964494066",
+          "raw": "Statistics",
+          "normalized": "Statistics"
+        },
+        {
+          "posting_id": "5963084588",
+          "raw": "Statistics",
+          "normalized": "Statistics"
+        },
+        {
+          "posting_id": "5967974292",
+          "raw": "Azure",
+          "normalized": "Azure"
+        },
+        {
+          "posting_id": "5967974292",
+          "raw": "Azure",
+          "normalized": "Azure"
+        },
+        {
+          "posting_id": "5993596793",
+          "raw": "Python",
+          "normalized": "Python"
+        },
+        {
+          "posting_id": "5993596793",
+          "raw": "SQL",
+          "normalized": "SQL"
+        },
+        {
+          "posting_id": "5993596793",
+          "raw": "SQL",
+          "normalized": "SQL"
+        },
+        {
+          "posting_id": "5993596793",
+          "raw": "Python",
+          "normalized": "Python"
+        },
+        {
+          "posting_id": "5986479610",
+          "raw": "Data Visualization",
+          "normalized": "Data Visualization"
+        },
+        {
+          "posting_id": "5986479610",
+          "raw": "Data Visualization",
+          "normalized": "Data Visualization"
+        }
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "5969568911",
+      "title": "Data Analyst",
+      "company": "Eurofins GSC IT DC",
+      "location": "Bangalore, Karnataka",
+      "created": "2026-11-18T06:48:50Z",
+      "url": "https://www.adzuna.in/details/5969568911",
+      "salary_text": null,
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "title"
+      ]
+    },
+    {
+      "id": "5983734064",
+      "title": "Data Analyst",
+      "company": "Smiths Detection",
+      "location": "Bangalore, Karnataka",
+      "created": "2026-12-01T07:05:49Z",
+      "url": "https://www.adzuna.in/details/5983734064",
+      "salary_text": null,
+      "supports": [
+        "I1",
+        "I2",
+        "I6",
+        "I7",
+        "title"
+      ]
+    },
+    {
+      "id": "5989783492",
+      "title": "Data Analyst",
+      "company": "India’s first online school",
+      "location": "Bangalore, Karnataka",
+      "created": "2026-12-04T22:07:50Z",
+      "url": "https://www.adzuna.in/details/5989783492",
+      "salary_text": null,
+      "supports": [
+        "I1",
+        "I2",
+        "title"
+      ]
+    },
+    {
+      "id": "5988869393",
+      "title": "Senior Data Analyst",
+      "company": "Eurofins GSC IT DC",
+      "location": "Bangalore, Karnataka",
+      "created": "2026-12-04T07:24:41Z",
+      "url": "https://www.adzuna.in/details/5988869393",
+      "salary_text": null,
+      "supports": [
+        "I3"
+      ]
+    },
+    {
+      "id": "5988869388",
+      "title": "BI/Data Analyst - Power Platform",
+      "company": "Eurofins GSC IT DC",
+      "location": "Bangalore, Karnataka",
+      "created": "2026-12-04T07:24:41Z",
+      "url": "https://www.adzuna.in/details/5988869388",
+      "salary_text": null,
+      "supports": [
+        "I3"
+      ]
+    },
+    {
+      "id": "5987233012",
+      "title": "Sr. Data Analyst",
+      "company": "Time Hack Consulting",
+      "location": "Bangalore, Karnataka",
+      "created": "2026-12-03T09:40:21Z",
+      "url": "https://www.adzuna.in/details/5987233012",
+      "salary_text": "INR 1,200,000 - 2,000,000 per year, employer-disclosed",
+      "supports": [
+        "I4",
+        "I5",
+        "salary band"
+      ]
+    },
+    {
+      "id": "5997996462",
+      "title": "Senior Data Analyst",
+      "company": "Scripbox",
+      "location": "Richmond Town, Bangalore",
+      "created": "2026-12-10T20:50:04Z",
+      "url": "https://www.adzuna.in/details/5997996462",
+      "salary_text": "INR 1,100,000 - 1,800,000 per year, employer-disclosed",
+      "supports": [
+        "I4",
+        "I5",
+        "salary band"
+      ]
+    },
+    {
+      "id": "5964494066",
+      "title": "Clinical Data Analyst",
+      "company": "HyrHub",
+      "location": "Bangalore, Karnataka",
+      "created": "2026-11-13T18:33:17Z",
+      "url": "https://www.adzuna.in/details/5964494066",
+      "salary_text": "INR 700,000 - 1,500,000 per year, employer-disclosed",
+      "supports": [
+        "I4",
+        "I5",
+        "salary band"
+      ]
+    },
+    {
+      "id": "6000805227",
+      "title": "Data Analyst",
+      "company": "Kyndryl",
+      "location": "Bangalore, Karnataka",
+      "created": "2026-12-12T12:46:17Z",
+      "url": "https://www.adzuna.in/details/6000805227",
+      "salary_text": null,
+      "supports": [
+        "I6",
+        "I8"
+      ]
+    },
+    {
+      "id": "5996767200",
+      "title": "Senior Data Analyst",
+      "company": "Smiths Detection",
+      "location": "Bangalore, Karnataka",
+      "created": "2026-12-10T07:20:23Z",
+      "url": "https://www.adzuna.in/details/5996767200",
+      "salary_text": null,
+      "supports": [
+        "I6",
+        "I7"
+      ]
+    },
+    {
+      "id": "5993596793",
+      "title": "Data Operation Analyst",
+      "company": "Acme Services Private Limited",
+      "location": "Richmond Town, Bangalore",
+      "created": "2026-12-08T00:28:53Z",
+      "url": "https://www.adzuna.in/details/5993596793",
+      "salary_text": "INR 1,900,000 - 2,000,000 per year, employer-disclosed",
+      "supports": [
+        "I8"
+      ]
+    }
+  ],
+  "run_notes": {
+    "request": "Data Analyst, Bangalore",
+    "data_source": "Adzuna API (cached response)",
+    "attribution": "Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.in)",
+    "adzuna_reported_total": 211,
+    "relevance_exclusions": [],
+    "generated_at": "2026-12-12T16:53:32.209794Z",
+    "questions_and_answers": [],
+    "search_log": [
+      {
+        "attempt": 1,
+        "strategy": "initial: requested title in the requested location, last 30 days",
+        "titles": [
+          "Data Analyst"
+        ],
+        "location": "Bangalore",
+        "max_days_old": 30,
+        "fetched": 50,
+        "duplicates_removed": 0,
+        "new_unique": 50,
+        "total_unique": 50,
+        "errors": [],
+        "dropped_too_old": 0,
+        "chosen_by": "model",
+        "tool_args": {
+          "title": "Data Analyst",
+          "location": "Bangalore",
+          "country": "in",
+          "max_days_old": 30,
+          "results_per_page": 50
+        },
+        "cache_hit": true,
+        "captured_at": "2026-12-12T16:32:57+00:00",
+        "api_calls": 0,
+        "available_total": 211,
+        "guardrail_notes": []
+      }
+    ],
+    "postings_fetched": 50,
+    "duplicates_removed": 1,
+    "postings_analysed": 49,
+    "analysed_posting_ids": [
+      "5969568911",
+      "5983734064",
+      "5989783492",
+      "5987239980",
+      "5972370915",
+      "5982300432",
+      "5964774530",
+      "6000805227",
+      "5972408749",
+      "5979238099",
+      "5995666089",
+      "6000804540",
+      "5996767200",
+      "5987233012",
+      "5988869393",
+      "5996252513",
+      "5997996462",
+      "5991319463",
+      "5986177203",
+      "5970531286",
+      "5994548741",
+      "5973111570",
+      "5990723811",
+      "5987462482",
+      "5964494066",
+      "5983333533",
+      "6000805333",
+      "5975254354",
+      "5963084588",
+      "5964782207",
+      "5963463980",
+      "5988869388",
+      "5993508417",
+      "5967974292",
+      "5996926719",
+      "5993596793",
+      "5972595057",
+      "5970562569",
+      "5987835937",
+      "5986479610",
+      "5989786317",
+      "5993356835",
+      "5996255177",
+      "5988271203",
+      "5984919007",
+      "5985833675",
+      "5965395340",
+      "5978647204",
+      "5994272064"
+    ],
+    "assumptions": [
+      "Adzuna 'in' employer-disclosed salaries treated as annual INR: an observed, configurable convention (checked 2026-12-12 on 4 postings), not an official Adzuna guarantee. Period: Explicitly observed on 4/4 adzuna.in job pages: two show 'INR per year', two show 'lacs/annum'; all four ranges match the API salary_min/salary_max. Currency: Explicitly stated ('INR') on 2/4 pages; inferred for the other 2 from lakh-denominated displays ('lacs/annum') on the India endpoint. Predicted salaries are not covered."
+    ],
+    "limitations": [
+      "Some postings came from a cached Adzuna response captured at 2026-12-12T16:32:57+00:00.",
+      "Skills are counted only when a known skill name literally appears in Adzuna's ~500-character description snippet; skills outside the known list or beyond the snippet's cut-off are not counted.",
+      "Postings show employer demand only; candidate supply is not observed, so the hiring outlook is a demand-side heuristic.",
+      "12% of postings disclose an employer salary; 6 postings had a known currency and period.",
+      "No skills were found in 41 postings."
+    ],
+    "confidence_rules": {
+      "high_min_support": 30,
+      "medium_min_support": 10,
+      "max_relative_iqr": 0.6,
+      "min_skill_coverage": 0.5
+    }
+  }
+}

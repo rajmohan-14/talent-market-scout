@@ -293,5 +293,6 @@
   "__CLASS__": "Adzuna::API::Response::JobSearchResults",
   "count": 635,
   "mean": 1373250,
-  "_fixture_note": "Real Adzuna response (GET /v1/api/jobs/in/search/1, what='data analyst', where='bangalore', results_per_page=10) captured 2026-12-12. Cleaned: 'adref' tracking tokens removed and redirect_url query strings (utm_source carried the app id) stripped. No other edits."
+  "_fixture_note": "Real Adzuna response (GET /v1/api/jobs/in/search/1, what='data analyst', where='bangalore', results_per_page=10) captured 2026-12-12. Cleaned: 'adref' tracking tokens removed and redirect_url query strings (utm_source carried the app id) stripped. No other edits.",
+  "_attribution": "Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.in). Kept as a test fixture only."
 }

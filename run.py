@@ -40,6 +40,40 @@ class FixtureClient:
         return FetchOutcome(self.data, cache_hit=True, captured_at="saved fixture", api_calls=0)
 
 
+def public_postings(result: dict) -> dict:
+    """Minimum metadata needed to trace the brief: no descriptions, no raw API records."""
+    brief = result.get("brief") or {}
+    claims: dict[str, list[str]] = {}
+    for ins in brief.get("insights", []):
+        for pid in ins["supporting_posting_ids"]:
+            claims.setdefault(pid, []).append(ins["id"])
+    rec = brief.get("recommendations") or {}
+    for pid in (rec.get("job_title") or {}).get("supporting_posting_ids", []):
+        claims.setdefault(pid, []).append("title")
+    for pid in (rec.get("salary_band") or {}).get("supporting_posting_ids", []):
+        claims.setdefault(pid, []).append("salary band")
+    for sk in rec.get("top_skills", []):
+        for pid in sk["supporting_posting_ids"]:
+            claims.setdefault(pid, []).append(f"skill:{sk['skill']}")
+    analysed = set((brief.get("run_notes") or {}).get("analysed_posting_ids", []))
+    excluded = {x["posting_id"]: x["reason"] for x in (result.get("analysis") or {}).get("relevance_exclusions", [])}
+    rows = []
+    for p in result.get("postings", []):
+        sal = p.get("salary")
+        rows.append({
+            "id": p["id"], "title": p["title"], "employer": p.get("company"), "location": p.get("location"),
+            "created": p.get("created"), "source_url": p.get("url"),
+            "salary": None if not sal else {k: sal.get(k) for k in ("min", "max", "currency", "period", "source", "basis")},
+            "skills_found_in_snippet": p.get("skills_raw", []),
+            "status": "analysed" if p["id"] in analysed else (f"excluded: {excluded[p['id']]}" if p["id"] in excluded
+                                                              else "not analysed (duplicate)"),
+            "supports": claims.get(p["id"], []),
+        })
+    return {"attribution": (brief.get("run_notes") or {}).get("attribution"),
+            "note": "Descriptions and raw API records are intentionally omitted; follow source_url for each ad.",
+            "postings": rows}
+
+
 def ask(payload: dict) -> dict:
     print(f"\nClarification needed (round {payload['round']}):")
     answers = {}
@@ -89,12 +123,13 @@ def main() -> int:
         files = {
             "brief.md": result["report_markdown"],
             "brief.json": json.dumps(result["brief"], indent=2, ensure_ascii=False) if result["brief"] else "null",
-            "postings.json": json.dumps(result.get("postings", []), indent=2, ensure_ascii=False),
+            "postings.json": json.dumps(public_postings(result), indent=2, ensure_ascii=False),
             "run.json": json.dumps({
                 "request": request, "thread_id": thread_id,
                 "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "model": None if args.no_llm else (settings.groq_model or DEFAULT_MODEL),
                 "data": "saved fixture" if args.fixture else "Adzuna API",
+                "attribution": (result.get("brief") or {}).get("run_notes", {}).get("attribution"),
                 "clarifying_questions_and_answers": result.get("clarification_answers", []),
                 "assumptions": result.get("assumptions", []),
                 "search_log": result.get("search_log", []),
