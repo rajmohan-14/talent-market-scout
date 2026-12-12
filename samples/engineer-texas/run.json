@@ -1,0 +1,54 @@
+{
+  "request": "Engineer, Texas",
+  "thread_id": "run-6ed36ef0",
+  "generated_at": "2026-12-12T17:22:56+00:00",
+  "model": "openai/gpt-oss-120b",
+  "data": "Adzuna API",
+  "attribution": "Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.com)",
+  "clarifying_questions_and_answers": [
+    {
+      "round": 1,
+      "field": "role",
+      "question": "'Engineer' covers several disciplines. Which kind do you mean (e.g. software, civil, mechanical, electrical, data)?",
+      "answer": "Software Engineer"
+    },
+    {
+      "round": 1,
+      "field": "location",
+      "question": "Should I cover the whole of Texas, or a specific city (e.g. Austin, Dallas, Houston)? Reply 'whole state' or a city name.",
+      "answer": "Whole state of Texas"
+    }
+  ],
+  "assumptions": [],
+  "search_log": [
+    {
+      "attempt": 1,
+      "strategy": "initial: requested title in the requested location, last 30 days",
+      "titles": [
+        "Software Engineer"
+      ],
+      "location": "Texas",
+      "max_days_old": 30,
+      "fetched": 50,
+      "dropped_too_old": 0,
+      "duplicates_removed": 0,
+      "new_unique": 50,
+      "total_unique": 50,
+      "errors": [],
+      "chosen_by": "model",
+      "tool_args": {
+        "title": "Software Engineer",
+        "location": "Texas",
+        "country": "us",
+        "max_days_old": 30,
+        "results_per_page": 50
+      },
+      "cache_hit": true,
+      "captured_at": "2026-12-12T17:21:03+00:00",
+      "api_calls": 0,
+      "available_total": 4082,
+      "guardrail_notes": []
+    }
+  ],
+  "adzuna_api_calls_this_run": 0
+}

@@ -1,0 +1,1259 @@
+{
+  "attribution": "Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.com)",
+  "note": "Descriptions and raw API records are intentionally omitted; follow source_url for each ad.",
+  "postings": [
+    {
+      "id": "5996272986",
+      "title": "Confluent - Staff Software Engineer - Infrastructure",
+      "employer": "IBM",
+      "location": "Dallas, Texas",
+      "created": "2026-12-09T12:05:45Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996272986",
+      "salary": {
+        "min": 161000.0,
+        "max": 299000.0,
+        "currency": null,
+        "period": "unknown",
+        "source": "employer_disclosed",
+        "basis": "Period/currency unknown: no verified convention for country 'us'"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I4"
+      ]
+    },
+    {
+      "id": "5996272974",
+      "title": "Confluent - Staff Software Engineer - Infrastructure",
+      "employer": "IBM",
+      "location": "Austin, Travis County",
+      "created": "2026-12-09T12:05:45Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996272974",
+      "salary": {
+        "min": 161000.0,
+        "max": 299000.0,
+        "currency": null,
+        "period": "unknown",
+        "source": "employer_disclosed",
+        "basis": "Period/currency unknown: no verified convention for country 'us'"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I4"
+      ]
+    },
+    {
+      "id": "5996272946",
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "employer": "IBM",
+      "location": "Austin, Travis County",
+      "created": "2026-12-09T12:05:44Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996272946",
+      "salary": {
+        "min": 131000.0,
+        "max": 245000.0,
+        "currency": null,
+        "period": "unknown",
+        "source": "employer_disclosed",
+        "basis": "Period/currency unknown: no verified convention for country 'us'"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I4"
+      ]
+    },
+    {
+      "id": "5996272924",
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "employer": "IBM",
+      "location": "Dallas, Texas",
+      "created": "2026-12-09T12:05:44Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996272924",
+      "salary": {
+        "min": 131000.0,
+        "max": 245000.0,
+        "currency": null,
+        "period": "unknown",
+        "source": "employer_disclosed",
+        "basis": "Period/currency unknown: no verified convention for country 'us'"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I4"
+      ]
+    },
+    {
+      "id": "5992738610",
+      "title": "Full Stack Software Engineer (part-time work from home) - AI Trainer",
+      "employer": "DataAnnotation",
+      "location": "Addison, Dallas",
+      "created": "2026-12-06T19:14:17Z",
+      "source_url": "https://www.adzuna.com/land/ad/5992738610",
+      "salary": {
+        "min": 82922.02,
+        "max": 82922.02,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "machine learning"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "skill:Machine Learning"
+      ]
+    },
+    {
+      "id": "5977636638",
+      "title": "Full Stack Software Engineer (part-time work from home) - AI Trainer",
+      "employer": "DataAnnotation",
+      "location": "Dallas, Texas",
+      "created": "2026-11-24T19:02:12Z",
+      "source_url": "https://www.adzuna.com/land/ad/5977636638",
+      "salary": {
+        "min": 83683.32,
+        "max": 83683.32,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "machine learning"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "skill:Machine Learning"
+      ]
+    },
+    {
+      "id": "5984561747",
+      "title": "Software Engineering Supervisor",
+      "employer": "Powell Industries",
+      "location": "Trammells, Harris County",
+      "created": "2026-12-01T07:21:28Z",
+      "source_url": "https://www.adzuna.com/land/ad/5984561747",
+      "salary": {
+        "min": 130000.0,
+        "max": 170000.0,
+        "currency": null,
+        "period": "unknown",
+        "source": "employer_disclosed",
+        "basis": "Period/currency unknown: no verified convention for country 'us'"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I4"
+      ]
+    },
+    {
+      "id": "5982898102",
+      "title": "Mobile Software Engineer (part time work from home) - AI Trainer",
+      "employer": "DataAnnotation",
+      "location": "Georgetown, Williamson County",
+      "created": "2026-11-29T19:07:27Z",
+      "source_url": "https://www.adzuna.com/land/ad/5982898102",
+      "salary": {
+        "min": 82447.16,
+        "max": 82447.16,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "machine learning"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "skill:Machine Learning"
+      ]
+    },
+    {
+      "id": "5975947797",
+      "title": "Software Engineer",
+      "employer": "Jobot",
+      "location": "Austin, Travis County",
+      "created": "2026-11-23T03:56:45Z",
+      "source_url": "https://www.adzuna.com/land/ad/5975947797",
+      "salary": {
+        "min": 120000.0,
+        "max": 150000.0,
+        "currency": null,
+        "period": "unknown",
+        "source": "employer_disclosed",
+        "basis": "Period/currency unknown: no verified convention for country 'us'"
+      },
+      "skills_found_in_snippet": [
+        "TypeScript"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I4",
+        "title"
+      ]
+    },
+    {
+      "id": "5983535988",
+      "title": "Mobile Software Engineer (part time work from home) - AI Trainer",
+      "employer": "DataAnnotation",
+      "location": "Killeen, Bell County",
+      "created": "2026-11-30T13:07:07Z",
+      "source_url": "https://www.adzuna.com/land/ad/5983535988",
+      "salary": {
+        "min": 80784.12,
+        "max": 80784.12,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "machine learning"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "skill:Machine Learning"
+      ]
+    },
+    {
+      "id": "5989969751",
+      "title": "Software Engineer",
+      "employer": "Actalent",
+      "location": "Richardson, Dallas",
+      "created": "2026-12-04T15:14:43Z",
+      "source_url": "https://www.adzuna.com/land/ad/5989969751",
+      "salary": {
+        "min": 99906.93,
+        "max": 99906.93,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "title"
+      ]
+    },
+    {
+      "id": "5989970167",
+      "title": "Software Engineer",
+      "employer": "Judge Group, Inc.",
+      "location": "Irving, Dallas",
+      "created": "2026-12-04T15:15:06Z",
+      "source_url": "https://www.adzuna.com/land/ad/5989970167",
+      "salary": {
+        "min": 116843.59,
+        "max": 116843.59,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "React.js",
+        "JavaScript",
+        "Git"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "title"
+      ]
+    },
+    {
+      "id": "5998828794",
+      "title": "Software Engineer",
+      "employer": "Judge Group, Inc.",
+      "location": "Fort Worth, Tarrant County",
+      "created": "2026-12-10T21:42:31Z",
+      "source_url": "https://www.adzuna.com/land/ad/5998828794",
+      "salary": {
+        "min": 254390.25,
+        "max": 254390.25,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "communication skills"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I7",
+        "title",
+        "skill:Communication"
+      ]
+    },
+    {
+      "id": "5994772344",
+      "title": "Architect Software Engineer",
+      "employer": "Housecall Pro",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-08T11:16:01Z",
+      "source_url": "https://www.adzuna.com/land/ad/5994772344",
+      "salary": {
+        "min": 178099.8,
+        "max": 178099.8,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "id": "5994771972",
+      "title": "Architect Software Engineer",
+      "employer": "Housecall Pro",
+      "location": "Trammells, Harris County",
+      "created": "2026-12-08T11:15:50Z",
+      "source_url": "https://www.adzuna.com/land/ad/5994771972",
+      "salary": {
+        "min": 196615.8,
+        "max": 196615.8,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "id": "5994772531",
+      "title": "Architect Software Engineer",
+      "employer": "Housecall Pro",
+      "location": "Highland Park, Dallas",
+      "created": "2026-12-08T11:16:10Z",
+      "source_url": "https://www.adzuna.com/land/ad/5994772531",
+      "salary": {
+        "min": 189513.58,
+        "max": 189513.58,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "id": "5996233668",
+      "title": "Staff Software Engineer",
+      "employer": "dbt Labs",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-09T11:10:59Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996233668",
+      "salary": {
+        "min": 137461.94,
+        "max": 137461.94,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "id": "5996233695",
+      "title": "Staff Software Engineer",
+      "employer": "dbt Labs",
+      "location": "Trammells, Harris County",
+      "created": "2026-12-09T11:10:59Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996233695",
+      "salary": {
+        "min": 151753.2,
+        "max": 151753.2,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "id": "5996234394",
+      "title": "Staff Software Engineer",
+      "employer": "dbt Labs",
+      "location": "Highland Park, Dallas",
+      "created": "2026-12-09T11:11:26Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996234394",
+      "salary": {
+        "min": 146271.39,
+        "max": 146271.39,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "id": "5994422570",
+      "title": "Principal Software Engineer",
+      "employer": "Jobot",
+      "location": "Austin, Travis County",
+      "created": "2026-12-08T05:28:05Z",
+      "source_url": "https://www.adzuna.com/land/ad/5994422570",
+      "salary": {
+        "min": 175000.0,
+        "max": 225000.0,
+        "currency": null,
+        "period": "unknown",
+        "source": "employer_disclosed",
+        "basis": "Period/currency unknown: no verified convention for country 'us'"
+      },
+      "skills_found_in_snippet": [
+        "C++"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I4",
+        "I5",
+        "skill:C++"
+      ]
+    },
+    {
+      "id": "5996234281",
+      "title": "Java Software Engineer",
+      "employer": "Charles Schwab",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-09T11:11:24Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996234281",
+      "salary": {
+        "min": 147700.62,
+        "max": 147700.62,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "Java"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "skill:Java"
+      ]
+    },
+    {
+      "id": "5978104037",
+      "title": "Mobile Software Engineer (part time work from home) - AI Trainer",
+      "employer": "DataAnnotation",
+      "location": "The Woodlands, Montgomery County",
+      "created": "2026-11-25T03:19:19Z",
+      "source_url": "https://www.adzuna.com/land/ad/5978104037",
+      "salary": {
+        "min": 82926.13,
+        "max": 82926.13,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "machine learning"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "skill:Machine Learning"
+      ]
+    },
+    {
+      "id": "5998542776",
+      "title": "Software Engineer",
+      "employer": "Apex Systems",
+      "location": "Fort Worth, Tarrant County",
+      "created": "2026-12-10T17:37:08Z",
+      "source_url": "https://www.adzuna.com/land/ad/5998542776",
+      "salary": {
+        "min": 118841.38,
+        "max": 118841.38,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "C++"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I5",
+        "title",
+        "skill:C++"
+      ]
+    },
+    {
+      "id": "5998828680",
+      "title": "Software Engineer",
+      "employer": "Robert Half",
+      "location": "Fairview, Collin County",
+      "created": "2026-12-10T21:40:45Z",
+      "source_url": "https://www.adzuna.com/land/ad/5998828680",
+      "salary": {
+        "min": 101761.19,
+        "max": 101761.19,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "title"
+      ]
+    },
+    {
+      "id": "5992672821",
+      "title": "3D Software Engineer",
+      "employer": "Peterson Technology Partners",
+      "location": "Plano, Collin County",
+      "created": "2026-12-06T15:25:08Z",
+      "source_url": "https://www.adzuna.com/land/ad/5992672821",
+      "salary": {
+        "min": 152143.3,
+        "max": 152143.3,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "id": "5989969575",
+      "title": "Senior Software Engineer",
+      "employer": "Judge Group, Inc.",
+      "location": "South Lake, Tarrant County",
+      "created": "2026-12-04T15:14:40Z",
+      "source_url": "https://www.adzuna.com/land/ad/5989969575",
+      "salary": {
+        "min": 211146.06,
+        "max": 211146.06,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "id": "6000488072",
+      "title": "Senior Software Engineer",
+      "employer": "Judge Group, Inc.",
+      "location": "The Colony, Denton County",
+      "created": "2026-12-11T21:45:42Z",
+      "source_url": "https://www.adzuna.com/land/ad/6000488072",
+      "salary": {
+        "min": 205228.69,
+        "max": 205228.69,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "Java",
+        "AWS"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "skill:Java"
+      ]
+    },
+    {
+      "id": "5965013914",
+      "title": "Software Engineer (Starship)",
+      "employer": "SpaceX",
+      "location": "Texas, US",
+      "created": "2026-11-13T17:45:19Z",
+      "source_url": "https://www.adzuna.com/land/ad/5965013914",
+      "salary": {
+        "min": 135363.45,
+        "max": 135363.45,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "id": "5972180668",
+      "title": "Software Engineer (Starship)",
+      "employer": "SpaceX",
+      "location": "Bastrop, Bastrop County",
+      "created": "2026-11-19T18:00:43Z",
+      "source_url": "https://www.adzuna.com/land/ad/5972180668",
+      "salary": {
+        "min": 125012.12,
+        "max": 125012.12,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "id": "5991432659",
+      "title": "Specialist, Software Engineer",
+      "employer": "Harris Corporation",
+      "location": "Greenville, Hunt County",
+      "created": "2026-12-05T13:19:35Z",
+      "source_url": "https://www.adzuna.com/land/ad/5991432659",
+      "salary": {
+        "min": 85481.26,
+        "max": 85481.26,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "id": "5998727785",
+      "title": "Senior Software Engineer",
+      "employer": "Eliassen Group",
+      "location": "Westlake, Denton County",
+      "created": "2026-12-10T19:37:43Z",
+      "source_url": "https://www.adzuna.com/land/ad/5998727785",
+      "salary": {
+        "min": 114349.15,
+        "max": 114349.15,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "id": "5996789173",
+      "title": "Flight Software Engineer",
+      "employer": "Actalent",
+      "location": "Trammells, Harris County",
+      "created": "2026-12-09T21:38:10Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996789173",
+      "salary": {
+        "min": 118779.06,
+        "max": 118779.06,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "C++"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I5",
+        "skill:C++"
+      ]
+    },
+    {
+      "id": "5989976910",
+      "title": "Flight Software Engineer",
+      "employer": "Actalent",
+      "location": "Trammells, Harris County",
+      "created": "2026-12-04T15:17:39Z",
+      "source_url": "https://www.adzuna.com/land/ad/5989976910",
+      "salary": {
+        "min": 118259.7,
+        "max": 118259.7,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "C++"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I5",
+        "skill:C++"
+      ]
+    },
+    {
+      "id": "5994772122",
+      "title": "Senior Staff Software Engineer",
+      "employer": "Housecall Pro",
+      "location": "Highland Park, Dallas",
+      "created": "2026-12-08T11:15:53Z",
+      "source_url": "https://www.adzuna.com/land/ad/5994772122",
+      "salary": {
+        "min": 218033.95,
+        "max": 218033.95,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "id": "5994772126",
+      "title": "Senior Staff Software Engineer",
+      "employer": "Housecall Pro",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-08T11:15:53Z",
+      "source_url": "https://www.adzuna.com/land/ad/5994772126",
+      "salary": {
+        "min": 204903.08,
+        "max": 204903.08,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "id": "5994772110",
+      "title": "Senior Staff Software Engineer",
+      "employer": "Housecall Pro",
+      "location": "Trammells, Harris County",
+      "created": "2026-12-08T11:15:53Z",
+      "source_url": "https://www.adzuna.com/land/ad/5994772110",
+      "salary": {
+        "min": 226205.42,
+        "max": 226205.42,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "id": "5988225894",
+      "title": "Senior Software Engineer, Orchestration",
+      "employer": "dbt Labs",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-03T11:05:44Z",
+      "source_url": "https://www.adzuna.com/land/ad/5988225894",
+      "salary": {
+        "min": 98256.67,
+        "max": 98256.67,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "id": "5981327295",
+      "title": "Full Stack Software Engineer (part-time work from home) - AI Trainer",
+      "employer": "DataAnnotation",
+      "location": "Mesquite, Dallas",
+      "created": "2026-11-27T23:32:58Z",
+      "source_url": "https://www.adzuna.com/land/ad/5981327295",
+      "salary": {
+        "min": 83406.7,
+        "max": 83406.7,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "machine learning"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "skill:Machine Learning"
+      ]
+    },
+    {
+      "id": "5981845576",
+      "title": "Full Stack Software Engineer (part-time work from home) - AI Trainer",
+      "employer": "DataAnnotation",
+      "location": "New Braunfels, Comal County",
+      "created": "2026-11-28T09:21:08Z",
+      "source_url": "https://www.adzuna.com/land/ad/5981845576",
+      "salary": {
+        "min": 82026.71,
+        "max": 82026.71,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "machine learning"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "skill:Machine Learning"
+      ]
+    },
+    {
+      "id": "5978429846",
+      "title": "Full Stack Software Engineer (part-time work from home) - AI Trainer",
+      "employer": "DataAnnotation",
+      "location": "Lewisville, Denton County",
+      "created": "2026-11-25T09:06:31Z",
+      "source_url": "https://www.adzuna.com/land/ad/5978429846",
+      "salary": {
+        "min": 82916.72,
+        "max": 82916.72,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "machine learning"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I3",
+        "I6",
+        "skill:Machine Learning"
+      ]
+    },
+    {
+      "id": "5966700113",
+      "title": "Full-Stack Software Engineer",
+      "employer": "Jobot",
+      "location": "Bedford, Tarrant County",
+      "created": "2026-11-15T03:22:34Z",
+      "source_url": "https://www.adzuna.com/land/ad/5966700113",
+      "salary": {
+        "min": 140000.0,
+        "max": 155000.0,
+        "currency": null,
+        "period": "unknown",
+        "source": "employer_disclosed",
+        "basis": "Period/currency unknown: no verified convention for country 'us'"
+      },
+      "skills_found_in_snippet": [
+        ".Net",
+        ".Net"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I4"
+      ]
+    },
+    {
+      "id": "5996234345",
+      "title": "Software Engineering Technical Lead",
+      "employer": "Charles Schwab",
+      "location": "South Lake, Tarrant County",
+      "created": "2026-12-09T11:11:25Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996234345",
+      "salary": {
+        "min": 199230.0,
+        "max": 199230.0,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "id": "5973258212",
+      "title": "Principal Software Engineer",
+      "employer": "Strategic Staffing Solutions",
+      "location": "Trammells, Harris County",
+      "created": "2026-11-20T16:01:49Z",
+      "source_url": "https://www.adzuna.com/land/ad/5973258212",
+      "salary": {
+        "min": 202577.11,
+        "max": 202577.11,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "id": "5989975507",
+      "title": "Wireless Software Engineer",
+      "employer": "Congensys Corp.",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-04T15:16:59Z",
+      "source_url": "https://www.adzuna.com/land/ad/5989975507",
+      "salary": {
+        "min": 96039.34,
+        "max": 96039.34,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "communication",
+        "communication",
+        "C++",
+        "Python"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I5",
+        "I7",
+        "skill:C++",
+        "skill:Communication",
+        "skill:Python"
+      ]
+    },
+    {
+      "id": "5989973410",
+      "title": "Software Engineer III",
+      "employer": "The Intersect Group",
+      "location": "Irving, Dallas",
+      "created": "2026-12-04T15:16:12Z",
+      "source_url": "https://www.adzuna.com/land/ad/5989973410",
+      "salary": {
+        "min": 81358.19,
+        "max": 81358.19,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "C++"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I5",
+        "skill:C++"
+      ]
+    },
+    {
+      "id": "5989975869",
+      "title": "Wireless Software Engineer",
+      "employer": "Texnere Americas Inc",
+      "location": "Millheim, Austin County",
+      "created": "2026-12-04T15:17:08Z",
+      "source_url": "https://www.adzuna.com/land/ad/5989975869",
+      "salary": {
+        "min": 99175.88,
+        "max": 99175.88,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "C++",
+        "Python",
+        "communication"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I5",
+        "I7",
+        "skill:C++",
+        "skill:Communication",
+        "skill:Python"
+      ]
+    },
+    {
+      "id": "5977571764",
+      "title": "Software Engineer Lead",
+      "employer": "AGM Tech Solutions, LLC",
+      "location": "Highland Park, Dallas",
+      "created": "2026-11-24T16:26:14Z",
+      "source_url": "https://www.adzuna.com/land/ad/5977571764",
+      "salary": {
+        "min": 115882.69,
+        "max": 115882.69,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "Java",
+        "Java",
+        "Java",
+        "Git",
+        "React",
+        "communication"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I7",
+        "skill:Communication",
+        "skill:Java"
+      ]
+    },
+    {
+      "id": "5998415936",
+      "title": "Lead Software Engineer",
+      "employer": "Apex Systems",
+      "location": "Amarillo, Potter County",
+      "created": "2026-12-10T15:39:50Z",
+      "source_url": "https://www.adzuna.com/land/ad/5998415936",
+      "salary": {
+        "min": 102254.02,
+        "max": 102254.02,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        ".NET",
+        "Microsoft Azure"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "id": "5998545403",
+      "title": "LabVIEW Software Engineer",
+      "employer": "Apex Systems",
+      "location": "Fort Sam Houston, Bexar County",
+      "created": "2026-12-10T17:39:11Z",
+      "source_url": "https://www.adzuna.com/land/ad/5998545403",
+      "salary": {
+        "min": 90397.69,
+        "max": 90397.69,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "id": "5993735106",
+      "title": "Wireless Software Engineer",
+      "employer": "SIGNin Solutions Inc.",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-07T17:30:41Z",
+      "source_url": "https://www.adzuna.com/land/ad/5993735106",
+      "salary": {
+        "min": 102684.19,
+        "max": 102684.19,
+        "currency": null,
+        "period": "unknown",
+        "source": "predicted",
+        "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
+      },
+      "skills_found_in_snippet": [
+        "communication",
+        "C++",
+        "Python"
+      ],
+      "status": "analysed",
+      "supports": [
+        "I1",
+        "I2",
+        "I5",
+        "I7",
+        "skill:C++",
+        "skill:Communication",
+        "skill:Python"
+      ]
+    }
+  ]
+}

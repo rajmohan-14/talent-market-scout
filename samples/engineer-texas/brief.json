@@ -1,0 +1,1632 @@
+{
+  "data_origin": "live",
+  "role": "Software Engineer",
+  "location": "Texas",
+  "summary": "Adzuna reports 4082 matching postings for Software Engineer in Texas from the last 30 days; this run analysed 50 unique postings from 21 distinct employers. Salary figures are present, but their currency and pay period are not verified for this country, so no pay statistics are given. The most requested skills are C++ (33%), Machine Learning (33%) and Communication (21%).",
+  "hiring_outlook": {
+    "supporting_posting_ids": [
+      "5996272986",
+      "5996272974",
+      "5996272946",
+      "5996272924",
+      "5992738610",
+      "5977636638",
+      "5984561747",
+      "5982898102",
+      "5975947797",
+      "5983535988",
+      "5989969751",
+      "5989970167",
+      "5998828794",
+      "5994772344",
+      "5994771972",
+      "5994772531",
+      "5996233668",
+      "5996233695",
+      "5996234394",
+      "5994422570",
+      "5996234281",
+      "5978104037",
+      "5998542776",
+      "5998828680",
+      "5992672821",
+      "5989969575",
+      "6000488072",
+      "5965013914",
+      "5972180668",
+      "5991432659",
+      "5998727785",
+      "5996789173",
+      "5989976910",
+      "5994772122",
+      "5994772126",
+      "5994772110",
+      "5988225894",
+      "5981327295",
+      "5981845576",
+      "5978429846",
+      "5966700113",
+      "5996234345",
+      "5973258212",
+      "5989975507",
+      "5989973410",
+      "5989975869",
+      "5977571764",
+      "5998415936",
+      "5998545403",
+      "5993735106"
+    ],
+    "support_count": 50,
+    "label": "Competitive",
+    "reason": "Adzuna reports 4082 matching postings (high volume); the 50 analysed postings come from 21 distinct employers (42% distinct).",
+    "basis": "Directional demand-side rule: Hard to fill = Adzuna reports at least 300 matches AND at least 60% of analysed postings come from distinct employers AND at least 10 employers; Favourable = fewer than 50 reported matches OR fewer than 10 employers; otherwise Competitive. Adzuna's total is reported by the API and not independently verified; candidate supply is not measured.",
+    "confidence": "Medium",
+    "reported_total": 4082,
+    "volume": "high",
+    "employer_breadth": 0.42
+  },
+  "insights": [
+    {
+      "supporting_posting_ids": [
+        "5996272986",
+        "5996272974",
+        "5996272946",
+        "5996272924",
+        "5992738610",
+        "5977636638",
+        "5984561747",
+        "5982898102",
+        "5975947797",
+        "5983535988",
+        "5989969751",
+        "5989970167",
+        "5998828794",
+        "5994772344",
+        "5994771972",
+        "5994772531",
+        "5996233668",
+        "5996233695",
+        "5996234394",
+        "5994422570",
+        "5996234281",
+        "5978104037",
+        "5998542776",
+        "5998828680",
+        "5992672821",
+        "5989969575",
+        "6000488072",
+        "5965013914",
+        "5972180668",
+        "5991432659",
+        "5998727785",
+        "5996789173",
+        "5989976910",
+        "5994772122",
+        "5994772126",
+        "5994772110",
+        "5988225894",
+        "5981327295",
+        "5981845576",
+        "5978429846",
+        "5966700113",
+        "5996234345",
+        "5973258212",
+        "5989975507",
+        "5989973410",
+        "5989975869",
+        "5977571764",
+        "5998415936",
+        "5998545403",
+        "5993735106"
+      ],
+      "support_count": 50,
+      "id": "I1",
+      "dimension": "demand",
+      "derived_from": [
+        "all_postings"
+      ],
+      "kind": "calculated",
+      "statement": "This run analysed 50 unique postings for Software Engineer in Texas, from 21 distinct employers.",
+      "sample_size": 50,
+      "data_quality": "good",
+      "quality_notes": [],
+      "confidence": "High"
+    },
+    {
+      "supporting_posting_ids": [
+        "5996272986",
+        "5996272974",
+        "5996272946",
+        "5996272924",
+        "5992738610",
+        "5977636638",
+        "5984561747",
+        "5982898102",
+        "5975947797",
+        "5983535988",
+        "5989969751",
+        "5989970167",
+        "5998828794",
+        "5994772344",
+        "5994771972",
+        "5994772531",
+        "5996233668",
+        "5996233695",
+        "5996234394",
+        "5994422570",
+        "5996234281",
+        "5978104037",
+        "5998542776",
+        "5998828680",
+        "5992672821",
+        "5989969575",
+        "6000488072",
+        "5965013914",
+        "5972180668",
+        "5991432659",
+        "5998727785",
+        "5996789173",
+        "5989976910",
+        "5994772122",
+        "5994772126",
+        "5994772110",
+        "5988225894",
+        "5981327295",
+        "5981845576",
+        "5978429846",
+        "5966700113",
+        "5996234345",
+        "5973258212",
+        "5989975507",
+        "5989973410",
+        "5989975869",
+        "5977571764",
+        "5998415936",
+        "5998545403",
+        "5993735106"
+      ],
+      "support_count": 50,
+      "id": "I2",
+      "dimension": "demand",
+      "derived_from": [
+        "recent_30d"
+      ],
+      "kind": "calculated",
+      "statement": "50 of 50 dated postings (100%) were posted in the 30 days before 12 Dec 2026.",
+      "sample_size": 50,
+      "data_quality": "good",
+      "quality_notes": [],
+      "confidence": "High"
+    },
+    {
+      "supporting_posting_ids": [
+        "5992738610",
+        "5977636638",
+        "5982898102",
+        "5983535988",
+        "5978104037",
+        "5981327295",
+        "5981845576",
+        "5978429846",
+        "5994772344",
+        "5994771972",
+        "5994772531",
+        "5994772122",
+        "5994772126",
+        "5994772110",
+        "5996233668",
+        "5996233695",
+        "5996234394",
+        "5988225894",
+        "5996272986",
+        "5996272974",
+        "5996272946",
+        "5996272924",
+        "5989970167",
+        "5998828794",
+        "5989969575",
+        "6000488072"
+      ],
+      "support_count": 26,
+      "id": "I3",
+      "dimension": "demand",
+      "derived_from": [
+        "employer:DataAnnotation",
+        "employer:Housecall Pro",
+        "employer:dbt Labs",
+        "employer:IBM",
+        "employer:Judge Group, Inc."
+      ],
+      "kind": "observed",
+      "statement": "Top hiring employers by posting count: DataAnnotation (8), Housecall Pro (6), dbt Labs (4), IBM (4) and Judge Group, Inc. (4).",
+      "sample_size": 50,
+      "data_quality": "good",
+      "quality_notes": [],
+      "confidence": "Medium"
+    },
+    {
+      "supporting_posting_ids": [
+        "5996272986",
+        "5996272974",
+        "5996272946",
+        "5996272924",
+        "5984561747",
+        "5975947797",
+        "5994422570",
+        "5966700113"
+      ],
+      "support_count": 8,
+      "id": "I4",
+      "dimension": "compensation",
+      "derived_from": [
+        "salary_disclosed"
+      ],
+      "kind": "calculated",
+      "statement": "8 of 50 postings (16%) disclose an employer salary.",
+      "sample_size": 50,
+      "data_quality": "good",
+      "quality_notes": [],
+      "confidence": "Low"
+    },
+    {
+      "supporting_posting_ids": [
+        "5994422570",
+        "5998542776",
+        "5996789173",
+        "5989976910",
+        "5989975507",
+        "5989973410",
+        "5989975869",
+        "5993735106"
+      ],
+      "support_count": 8,
+      "id": "I5",
+      "dimension": "skills",
+      "derived_from": [
+        "skill:C++"
+      ],
+      "kind": "calculated",
+      "statement": "C++ is requested in 8 of 24 postings with extracted skills (33%).",
+      "sample_size": 24,
+      "data_quality": "limited",
+      "quality_notes": [
+        "Skills were found in only 24 of 50 postings (48%)."
+      ],
+      "confidence": "Low"
+    },
+    {
+      "supporting_posting_ids": [
+        "5992738610",
+        "5977636638",
+        "5982898102",
+        "5983535988",
+        "5978104037",
+        "5981327295",
+        "5981845576",
+        "5978429846"
+      ],
+      "support_count": 8,
+      "id": "I6",
+      "dimension": "skills",
+      "derived_from": [
+        "skill:Machine Learning"
+      ],
+      "kind": "calculated",
+      "statement": "Machine Learning is requested in 8 of 24 postings with extracted skills (33%).",
+      "sample_size": 24,
+      "data_quality": "limited",
+      "quality_notes": [
+        "Skills were found in only 24 of 50 postings (48%)."
+      ],
+      "confidence": "Low"
+    },
+    {
+      "supporting_posting_ids": [
+        "5998828794",
+        "5989975507",
+        "5989975869",
+        "5977571764",
+        "5993735106"
+      ],
+      "support_count": 5,
+      "id": "I7",
+      "dimension": "skills",
+      "derived_from": [
+        "skill:Communication"
+      ],
+      "kind": "calculated",
+      "statement": "Communication is requested in 5 of 24 postings with extracted skills (21%).",
+      "sample_size": 24,
+      "data_quality": "limited",
+      "quality_notes": [
+        "Skills were found in only 24 of 50 postings (48%)."
+      ],
+      "confidence": "Low"
+    }
+  ],
+  "recommendations": {
+    "job_title": {
+      "supporting_posting_ids": [
+        "5975947797",
+        "5989969751",
+        "5989970167",
+        "5998828794",
+        "5998542776",
+        "5998828680"
+      ],
+      "support_count": 6,
+      "title": "Software Engineer",
+      "rationale": "Most common title: 6 of 50 postings use it."
+    },
+    "salary_band": null,
+    "salary_band_unavailable_reason": "8 postings disclose an employer salary, but the currency and pay period of these figures are not verified for this country, so they are kept out of the statistics.",
+    "top_skills": [
+      {
+        "supporting_posting_ids": [
+          "5994422570",
+          "5998542776",
+          "5996789173",
+          "5989976910",
+          "5989975507",
+          "5989973410",
+          "5989975869",
+          "5993735106"
+        ],
+        "support_count": 8,
+        "skill": "C++",
+        "share": 0.3333
+      },
+      {
+        "supporting_posting_ids": [
+          "5992738610",
+          "5977636638",
+          "5982898102",
+          "5983535988",
+          "5978104037",
+          "5981327295",
+          "5981845576",
+          "5978429846"
+        ],
+        "support_count": 8,
+        "skill": "Machine Learning",
+        "share": 0.3333
+      },
+      {
+        "supporting_posting_ids": [
+          "5998828794",
+          "5989975507",
+          "5989975869",
+          "5977571764",
+          "5993735106"
+        ],
+        "support_count": 5,
+        "skill": "Communication",
+        "share": 0.2083
+      },
+      {
+        "supporting_posting_ids": [
+          "5996234281",
+          "6000488072",
+          "5977571764"
+        ],
+        "support_count": 3,
+        "skill": "Java",
+        "share": 0.125
+      },
+      {
+        "supporting_posting_ids": [
+          "5989975507",
+          "5989975869",
+          "5993735106"
+        ],
+        "support_count": 3,
+        "skill": "Python",
+        "share": 0.125
+      }
+    ]
+  },
+  "statistics": {
+    "posting_ids": [
+      "5996272986",
+      "5996272974",
+      "5996272946",
+      "5996272924",
+      "5992738610",
+      "5977636638",
+      "5984561747",
+      "5982898102",
+      "5975947797",
+      "5983535988",
+      "5989969751",
+      "5989970167",
+      "5998828794",
+      "5994772344",
+      "5994771972",
+      "5994772531",
+      "5996233668",
+      "5996233695",
+      "5996234394",
+      "5994422570",
+      "5996234281",
+      "5978104037",
+      "5998542776",
+      "5998828680",
+      "5992672821",
+      "5989969575",
+      "6000488072",
+      "5965013914",
+      "5972180668",
+      "5991432659",
+      "5998727785",
+      "5996789173",
+      "5989976910",
+      "5994772122",
+      "5994772126",
+      "5994772110",
+      "5988225894",
+      "5981327295",
+      "5981845576",
+      "5978429846",
+      "5966700113",
+      "5996234345",
+      "5973258212",
+      "5989975507",
+      "5989973410",
+      "5989975869",
+      "5977571764",
+      "5998415936",
+      "5998545403",
+      "5993735106"
+    ],
+    "dedupe": {
+      "input_count": 50,
+      "kept_count": 50,
+      "duplicates": []
+    },
+    "demand": {
+      "total_postings": 50,
+      "distinct_employers": 21,
+      "top_employers": [
+        {
+          "name": "DataAnnotation",
+          "n_postings": 8,
+          "posting_ids": [
+            "5992738610",
+            "5977636638",
+            "5982898102",
+            "5983535988",
+            "5978104037",
+            "5981327295",
+            "5981845576",
+            "5978429846"
+          ]
+        },
+        {
+          "name": "Housecall Pro",
+          "n_postings": 6,
+          "posting_ids": [
+            "5994772344",
+            "5994771972",
+            "5994772531",
+            "5994772122",
+            "5994772126",
+            "5994772110"
+          ]
+        },
+        {
+          "name": "dbt Labs",
+          "n_postings": 4,
+          "posting_ids": [
+            "5996233668",
+            "5996233695",
+            "5996234394",
+            "5988225894"
+          ]
+        },
+        {
+          "name": "IBM",
+          "n_postings": 4,
+          "posting_ids": [
+            "5996272986",
+            "5996272974",
+            "5996272946",
+            "5996272924"
+          ]
+        },
+        {
+          "name": "Judge Group, Inc.",
+          "n_postings": 4,
+          "posting_ids": [
+            "5989970167",
+            "5998828794",
+            "5989969575",
+            "6000488072"
+          ]
+        }
+      ],
+      "unknown_employer_ids": [],
+      "as_of": "2026-12-12T17:22:56.980544Z",
+      "newest": "2026-12-11T21:45:42Z",
+      "oldest": "2026-11-13T17:45:19Z",
+      "recent_7d_ids": [
+        "5996272986",
+        "5996272974",
+        "5996272946",
+        "5996272924",
+        "5992738610",
+        "5998828794",
+        "5994772344",
+        "5994771972",
+        "5994772531",
+        "5996233668",
+        "5996233695",
+        "5996234394",
+        "5994422570",
+        "5996234281",
+        "5998542776",
+        "5998828680",
+        "5992672821",
+        "6000488072",
+        "5998727785",
+        "5996789173",
+        "5994772122",
+        "5994772126",
+        "5994772110",
+        "5996234345",
+        "5998415936",
+        "5998545403",
+        "5993735106"
+      ],
+      "recent_30d_ids": [
+        "5996272986",
+        "5996272974",
+        "5996272946",
+        "5996272924",
+        "5992738610",
+        "5977636638",
+        "5984561747",
+        "5982898102",
+        "5975947797",
+        "5983535988",
+        "5989969751",
+        "5989970167",
+        "5998828794",
+        "5994772344",
+        "5994771972",
+        "5994772531",
+        "5996233668",
+        "5996233695",
+        "5996234394",
+        "5994422570",
+        "5996234281",
+        "5978104037",
+        "5998542776",
+        "5998828680",
+        "5992672821",
+        "5989969575",
+        "6000488072",
+        "5965013914",
+        "5972180668",
+        "5991432659",
+        "5998727785",
+        "5996789173",
+        "5989976910",
+        "5994772122",
+        "5994772126",
+        "5994772110",
+        "5988225894",
+        "5981327295",
+        "5981845576",
+        "5978429846",
+        "5966700113",
+        "5996234345",
+        "5973258212",
+        "5989975507",
+        "5989973410",
+        "5989975869",
+        "5977571764",
+        "5998415936",
+        "5998545403",
+        "5993735106"
+      ],
+      "undated_ids": []
+    },
+    "salary": {
+      "total_postings": 50,
+      "disclosed_ids": [
+        "5996272986",
+        "5996272974",
+        "5996272946",
+        "5996272924",
+        "5984561747",
+        "5975947797",
+        "5994422570",
+        "5966700113"
+      ],
+      "predicted_ids": [
+        "5992738610",
+        "5977636638",
+        "5982898102",
+        "5983535988",
+        "5989969751",
+        "5989970167",
+        "5998828794",
+        "5994772344",
+        "5994771972",
+        "5994772531",
+        "5996233668",
+        "5996233695",
+        "5996234394",
+        "5996234281",
+        "5978104037",
+        "5998542776",
+        "5998828680",
+        "5992672821",
+        "5989969575",
+        "6000488072",
+        "5965013914",
+        "5972180668",
+        "5991432659",
+        "5998727785",
+        "5996789173",
+        "5989976910",
+        "5994772122",
+        "5994772126",
+        "5994772110",
+        "5988225894",
+        "5981327295",
+        "5981845576",
+        "5978429846",
+        "5996234345",
+        "5973258212",
+        "5989975507",
+        "5989973410",
+        "5989975869",
+        "5977571764",
+        "5998415936",
+        "5998545403",
+        "5993735106"
+      ],
+      "no_salary_ids": [],
+      "disclosed_share": 0.16,
+      "predicted_share": 0.84,
+      "groups": [],
+      "excluded": [
+        {
+          "posting_id": "5996272986",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=161000 salary_max=299000 salary_is_predicted='0'\""
+        },
+        {
+          "posting_id": "5996272974",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=161000 salary_max=299000 salary_is_predicted='0'\""
+        },
+        {
+          "posting_id": "5996272946",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=131000 salary_max=245000 salary_is_predicted='0'\""
+        },
+        {
+          "posting_id": "5996272924",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=131000 salary_max=245000 salary_is_predicted='0'\""
+        },
+        {
+          "posting_id": "5992738610",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=82922.02 salary_max=82922.02 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5977636638",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=83683.32 salary_max=83683.32 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5984561747",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=130000 salary_max=170000 salary_is_predicted='0'\""
+        },
+        {
+          "posting_id": "5982898102",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=82447.16 salary_max=82447.16 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5975947797",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=120000 salary_max=150000 salary_is_predicted='0'\""
+        },
+        {
+          "posting_id": "5983535988",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=80784.12 salary_max=80784.12 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5989969751",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=99906.93 salary_max=99906.93 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5989970167",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=116843.59 salary_max=116843.59 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5998828794",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=254390.25 salary_max=254390.25 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5994772344",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=178099.8 salary_max=178099.8 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5994771972",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=196615.8 salary_max=196615.8 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5994772531",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=189513.58 salary_max=189513.58 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5996233668",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=137461.94 salary_max=137461.94 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5996233695",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=151753.2 salary_max=151753.2 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5996234394",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=146271.39 salary_max=146271.39 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5994422570",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=175000 salary_max=225000 salary_is_predicted='0'\""
+        },
+        {
+          "posting_id": "5996234281",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=147700.62 salary_max=147700.62 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5978104037",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=82926.13 salary_max=82926.13 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5998542776",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=118841.38 salary_max=118841.38 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5998828680",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=101761.19 salary_max=101761.19 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5992672821",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=152143.3 salary_max=152143.3 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5989969575",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=211146.06 salary_max=211146.06 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "6000488072",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=205228.69 salary_max=205228.69 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5965013914",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=135363.45 salary_max=135363.45 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5972180668",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=125012.12 salary_max=125012.12 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5991432659",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=85481.26 salary_max=85481.26 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5998727785",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=114349.15 salary_max=114349.15 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5996789173",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=118779.06 salary_max=118779.06 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5989976910",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=118259.7 salary_max=118259.7 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5994772122",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=218033.95 salary_max=218033.95 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5994772126",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=204903.08 salary_max=204903.08 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5994772110",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=226205.42 salary_max=226205.42 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5988225894",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=98256.67 salary_max=98256.67 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5981327295",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=83406.7 salary_max=83406.7 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5981845576",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=82026.71 salary_max=82026.71 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5978429846",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=82916.72 salary_max=82916.72 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5966700113",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=140000 salary_max=155000 salary_is_predicted='0'\""
+        },
+        {
+          "posting_id": "5996234345",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=199230 salary_max=199230 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5973258212",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=202577.11 salary_max=202577.11 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5989975507",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=96039.34 salary_max=96039.34 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5989973410",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=81358.19 salary_max=81358.19 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5989975869",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=99175.88 salary_max=99175.88 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5977571764",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=115882.69 salary_max=115882.69 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5998415936",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=102254.02 salary_max=102254.02 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5998545403",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=90397.69 salary_max=90397.69 salary_is_predicted='1'\""
+        },
+        {
+          "posting_id": "5993735106",
+          "reason": "unknown_currency",
+          "detail": "raw: \"adzuna/us: salary_min=102684.19 salary_max=102684.19 salary_is_predicted='1'\""
+        }
+      ],
+      "conversion_rules": [
+        "Currencies are never converted.",
+        "Monthly salaries converted to annual (x12).",
+        "Hourly, daily and weekly pay are reported separately, never converted."
+      ]
+    },
+    "skills": {
+      "postings_with_skills": 24,
+      "postings_without_skills_ids": [
+        "5996272986",
+        "5996272974",
+        "5996272946",
+        "5996272924",
+        "5984561747",
+        "5989969751",
+        "5994772344",
+        "5994771972",
+        "5994772531",
+        "5996233668",
+        "5996233695",
+        "5996234394",
+        "5998828680",
+        "5992672821",
+        "5989969575",
+        "5965013914",
+        "5972180668",
+        "5991432659",
+        "5998727785",
+        "5994772122",
+        "5994772126",
+        "5994772110",
+        "5988225894",
+        "5996234345",
+        "5973258212",
+        "5998545403"
+      ],
+      "skills": [
+        {
+          "skill": "C++",
+          "n_postings": 8,
+          "share": 0.3333,
+          "posting_ids": [
+            "5994422570",
+            "5998542776",
+            "5996789173",
+            "5989976910",
+            "5989975507",
+            "5989973410",
+            "5989975869",
+            "5993735106"
+          ],
+          "variants": [
+            "C++"
+          ]
+        },
+        {
+          "skill": "Machine Learning",
+          "n_postings": 8,
+          "share": 0.3333,
+          "posting_ids": [
+            "5992738610",
+            "5977636638",
+            "5982898102",
+            "5983535988",
+            "5978104037",
+            "5981327295",
+            "5981845576",
+            "5978429846"
+          ],
+          "variants": [
+            "machine learning"
+          ]
+        },
+        {
+          "skill": "Communication",
+          "n_postings": 5,
+          "share": 0.2083,
+          "posting_ids": [
+            "5998828794",
+            "5989975507",
+            "5989975869",
+            "5977571764",
+            "5993735106"
+          ],
+          "variants": [
+            "communication",
+            "communication skills"
+          ]
+        },
+        {
+          "skill": "Java",
+          "n_postings": 3,
+          "share": 0.125,
+          "posting_ids": [
+            "5996234281",
+            "6000488072",
+            "5977571764"
+          ],
+          "variants": [
+            "Java"
+          ]
+        },
+        {
+          "skill": "Python",
+          "n_postings": 3,
+          "share": 0.125,
+          "posting_ids": [
+            "5989975507",
+            "5989975869",
+            "5993735106"
+          ],
+          "variants": [
+            "Python"
+          ]
+        },
+        {
+          "skill": ".NET",
+          "n_postings": 2,
+          "share": 0.0833,
+          "posting_ids": [
+            "5966700113",
+            "5998415936"
+          ],
+          "variants": [
+            ".NET",
+            ".Net"
+          ]
+        },
+        {
+          "skill": "Git",
+          "n_postings": 2,
+          "share": 0.0833,
+          "posting_ids": [
+            "5989970167",
+            "5977571764"
+          ],
+          "variants": [
+            "Git"
+          ]
+        },
+        {
+          "skill": "React",
+          "n_postings": 2,
+          "share": 0.0833,
+          "posting_ids": [
+            "5989970167",
+            "5977571764"
+          ],
+          "variants": [
+            "React",
+            "React.js"
+          ]
+        },
+        {
+          "skill": "AWS",
+          "n_postings": 1,
+          "share": 0.0417,
+          "posting_ids": [
+            "6000488072"
+          ],
+          "variants": [
+            "AWS"
+          ]
+        },
+        {
+          "skill": "Azure",
+          "n_postings": 1,
+          "share": 0.0417,
+          "posting_ids": [
+            "5998415936"
+          ],
+          "variants": [
+            "Microsoft Azure"
+          ]
+        },
+        {
+          "skill": "JavaScript",
+          "n_postings": 1,
+          "share": 0.0417,
+          "posting_ids": [
+            "5989970167"
+          ],
+          "variants": [
+            "JavaScript"
+          ]
+        },
+        {
+          "skill": "TypeScript",
+          "n_postings": 1,
+          "share": 0.0417,
+          "posting_ids": [
+            "5975947797"
+          ],
+          "variants": [
+            "TypeScript"
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "posting_id": "5992738610",
+          "raw": "machine learning",
+          "normalized": "Machine Learning"
+        },
+        {
+          "posting_id": "5977636638",
+          "raw": "machine learning",
+          "normalized": "Machine Learning"
+        },
+        {
+          "posting_id": "5982898102",
+          "raw": "machine learning",
+          "normalized": "Machine Learning"
+        },
+        {
+          "posting_id": "5975947797",
+          "raw": "TypeScript",
+          "normalized": "TypeScript"
+        },
+        {
+          "posting_id": "5983535988",
+          "raw": "machine learning",
+          "normalized": "Machine Learning"
+        },
+        {
+          "posting_id": "5989970167",
+          "raw": "React.js",
+          "normalized": "React"
+        },
+        {
+          "posting_id": "5989970167",
+          "raw": "JavaScript",
+          "normalized": "JavaScript"
+        },
+        {
+          "posting_id": "5989970167",
+          "raw": "Git",
+          "normalized": "Git"
+        },
+        {
+          "posting_id": "5998828794",
+          "raw": "communication skills",
+          "normalized": "Communication"
+        },
+        {
+          "posting_id": "5994422570",
+          "raw": "C++",
+          "normalized": "C++"
+        },
+        {
+          "posting_id": "5996234281",
+          "raw": "Java",
+          "normalized": "Java"
+        },
+        {
+          "posting_id": "5978104037",
+          "raw": "machine learning",
+          "normalized": "Machine Learning"
+        },
+        {
+          "posting_id": "5998542776",
+          "raw": "C++",
+          "normalized": "C++"
+        },
+        {
+          "posting_id": "6000488072",
+          "raw": "Java",
+          "normalized": "Java"
+        },
+        {
+          "posting_id": "6000488072",
+          "raw": "AWS",
+          "normalized": "AWS"
+        },
+        {
+          "posting_id": "5996789173",
+          "raw": "C++",
+          "normalized": "C++"
+        },
+        {
+          "posting_id": "5989976910",
+          "raw": "C++",
+          "normalized": "C++"
+        },
+        {
+          "posting_id": "5981327295",
+          "raw": "machine learning",
+          "normalized": "Machine Learning"
+        },
+        {
+          "posting_id": "5981845576",
+          "raw": "machine learning",
+          "normalized": "Machine Learning"
+        },
+        {
+          "posting_id": "5978429846",
+          "raw": "machine learning",
+          "normalized": "Machine Learning"
+        },
+        {
+          "posting_id": "5966700113",
+          "raw": ".Net",
+          "normalized": ".NET"
+        },
+        {
+          "posting_id": "5966700113",
+          "raw": ".Net",
+          "normalized": ".NET"
+        },
+        {
+          "posting_id": "5989975507",
+          "raw": "communication",
+          "normalized": "Communication"
+        },
+        {
+          "posting_id": "5989975507",
+          "raw": "communication",
+          "normalized": "Communication"
+        },
+        {
+          "posting_id": "5989975507",
+          "raw": "C++",
+          "normalized": "C++"
+        },
+        {
+          "posting_id": "5989975507",
+          "raw": "Python",
+          "normalized": "Python"
+        },
+        {
+          "posting_id": "5989973410",
+          "raw": "C++",
+          "normalized": "C++"
+        },
+        {
+          "posting_id": "5989975869",
+          "raw": "C++",
+          "normalized": "C++"
+        },
+        {
+          "posting_id": "5989975869",
+          "raw": "Python",
+          "normalized": "Python"
+        },
+        {
+          "posting_id": "5989975869",
+          "raw": "communication",
+          "normalized": "Communication"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "Java",
+          "normalized": "Java"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "Java",
+          "normalized": "Java"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "Java",
+          "normalized": "Java"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "Git",
+          "normalized": "Git"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "React",
+          "normalized": "React"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "communication",
+          "normalized": "Communication"
+        },
+        {
+          "posting_id": "5998415936",
+          "raw": ".NET",
+          "normalized": ".NET"
+        },
+        {
+          "posting_id": "5998415936",
+          "raw": "Microsoft Azure",
+          "normalized": "Azure"
+        },
+        {
+          "posting_id": "5993735106",
+          "raw": "communication",
+          "normalized": "Communication"
+        },
+        {
+          "posting_id": "5993735106",
+          "raw": "C++",
+          "normalized": "C++"
+        },
+        {
+          "posting_id": "5993735106",
+          "raw": "Python",
+          "normalized": "Python"
+        }
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "5996272986",
+      "title": "Confluent - Staff Software Engineer - Infrastructure",
+      "company": "IBM",
+      "location": "Dallas, Texas",
+      "created": "2026-12-09T12:05:45Z",
+      "url": "https://www.adzuna.com/land/ad/5996272986",
+      "salary_text": "? 161,000 - 299,000 (period unknown), employer-disclosed",
+      "supports": [
+        "I1",
+        "I2",
+        "I4"
+      ]
+    },
+    {
+      "id": "5996272974",
+      "title": "Confluent - Staff Software Engineer - Infrastructure",
+      "company": "IBM",
+      "location": "Austin, Travis County",
+      "created": "2026-12-09T12:05:45Z",
+      "url": "https://www.adzuna.com/land/ad/5996272974",
+      "salary_text": "? 161,000 - 299,000 (period unknown), employer-disclosed",
+      "supports": [
+        "I1",
+        "I2",
+        "I4"
+      ]
+    },
+    {
+      "id": "5996272946",
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "company": "IBM",
+      "location": "Austin, Travis County",
+      "created": "2026-12-09T12:05:44Z",
+      "url": "https://www.adzuna.com/land/ad/5996272946",
+      "salary_text": "? 131,000 - 245,000 (period unknown), employer-disclosed",
+      "supports": [
+        "I1",
+        "I2",
+        "I4"
+      ]
+    },
+    {
+      "id": "5992738610",
+      "title": "Full Stack Software Engineer (part-time work from home) - AI Trainer",
+      "company": "DataAnnotation",
+      "location": "Addison, Dallas",
+      "created": "2026-12-06T19:14:17Z",
+      "url": "https://www.adzuna.com/land/ad/5992738610",
+      "salary_text": "? 82,922 - 82,922 (period unknown), estimate (not employer-disclosed)",
+      "supports": [
+        "I3",
+        "I6"
+      ]
+    },
+    {
+      "id": "5977636638",
+      "title": "Full Stack Software Engineer (part-time work from home) - AI Trainer",
+      "company": "DataAnnotation",
+      "location": "Dallas, Texas",
+      "created": "2026-11-24T19:02:12Z",
+      "url": "https://www.adzuna.com/land/ad/5977636638",
+      "salary_text": "? 83,683 - 83,683 (period unknown), estimate (not employer-disclosed)",
+      "supports": [
+        "I3",
+        "I6"
+      ]
+    },
+    {
+      "id": "5982898102",
+      "title": "Mobile Software Engineer (part time work from home) - AI Trainer",
+      "company": "DataAnnotation",
+      "location": "Georgetown, Williamson County",
+      "created": "2026-11-29T19:07:27Z",
+      "url": "https://www.adzuna.com/land/ad/5982898102",
+      "salary_text": "? 82,447 - 82,447 (period unknown), estimate (not employer-disclosed)",
+      "supports": [
+        "I3",
+        "I6"
+      ]
+    },
+    {
+      "id": "5994422570",
+      "title": "Principal Software Engineer",
+      "company": "Jobot",
+      "location": "Austin, Travis County",
+      "created": "2026-12-08T05:28:05Z",
+      "url": "https://www.adzuna.com/land/ad/5994422570",
+      "salary_text": "? 175,000 - 225,000 (period unknown), employer-disclosed",
+      "supports": [
+        "I5"
+      ]
+    },
+    {
+      "id": "5998542776",
+      "title": "Software Engineer",
+      "company": "Apex Systems",
+      "location": "Fort Worth, Tarrant County",
+      "created": "2026-12-10T17:37:08Z",
+      "url": "https://www.adzuna.com/land/ad/5998542776",
+      "salary_text": "? 118,841 - 118,841 (period unknown), estimate (not employer-disclosed)",
+      "supports": [
+        "I5"
+      ]
+    },
+    {
+      "id": "5996789173",
+      "title": "Flight Software Engineer",
+      "company": "Actalent",
+      "location": "Trammells, Harris County",
+      "created": "2026-12-09T21:38:10Z",
+      "url": "https://www.adzuna.com/land/ad/5996789173",
+      "salary_text": "? 118,779 - 118,779 (period unknown), estimate (not employer-disclosed)",
+      "supports": [
+        "I5"
+      ]
+    },
+    {
+      "id": "5998828794",
+      "title": "Software Engineer",
+      "company": "Judge Group, Inc.",
+      "location": "Fort Worth, Tarrant County",
+      "created": "2026-12-10T21:42:31Z",
+      "url": "https://www.adzuna.com/land/ad/5998828794",
+      "salary_text": "? 254,390 - 254,390 (period unknown), estimate (not employer-disclosed)",
+      "supports": [
+        "I7"
+      ]
+    },
+    {
+      "id": "5989975507",
+      "title": "Wireless Software Engineer",
+      "company": "Congensys Corp.",
+      "location": "Bee Cave, Travis County",
+      "created": "2026-12-04T15:16:59Z",
+      "url": "https://www.adzuna.com/land/ad/5989975507",
+      "salary_text": "? 96,039 - 96,039 (period unknown), estimate (not employer-disclosed)",
+      "supports": [
+        "I7"
+      ]
+    },
+    {
+      "id": "5989975869",
+      "title": "Wireless Software Engineer",
+      "company": "Texnere Americas Inc",
+      "location": "Millheim, Austin County",
+      "created": "2026-12-04T15:17:08Z",
+      "url": "https://www.adzuna.com/land/ad/5989975869",
+      "salary_text": "? 99,176 - 99,176 (period unknown), estimate (not employer-disclosed)",
+      "supports": [
+        "I7"
+      ]
+    }
+  ],
+  "run_notes": {
+    "request": "Engineer, Texas",
+    "data_source": "Adzuna API (cached response)",
+    "attribution": "Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.com)",
+    "adzuna_reported_total": 4082,
+    "relevance_exclusions": [],
+    "generated_at": "2026-12-12T17:22:56.985660Z",
+    "questions_and_answers": [
+      {
+        "round": 1,
+        "question": "'Engineer' covers several disciplines. Which kind do you mean (e.g. software, civil, mechanical, electrical, data)?",
+        "answer": "Software Engineer"
+      },
+      {
+        "round": 1,
+        "question": "Should I cover the whole of Texas, or a specific city (e.g. Austin, Dallas, Houston)? Reply 'whole state' or a city name.",
+        "answer": "Whole state of Texas"
+      }
+    ],
+    "search_log": [
+      {
+        "attempt": 1,
+        "strategy": "initial: requested title in the requested location, last 30 days",
+        "titles": [
+          "Software Engineer"
+        ],
+        "location": "Texas",
+        "max_days_old": 30,
+        "fetched": 50,
+        "duplicates_removed": 0,
+        "new_unique": 50,
+        "total_unique": 50,
+        "errors": [],
+        "dropped_too_old": 0,
+        "chosen_by": "model",
+        "tool_args": {
+          "title": "Software Engineer",
+          "location": "Texas",
+          "country": "us",
+          "max_days_old": 30,
+          "results_per_page": 50
+        },
+        "cache_hit": true,
+        "captured_at": "2026-12-12T17:21:03+00:00",
+        "api_calls": 0,
+        "available_total": 4082,
+        "guardrail_notes": []
+      }
+    ],
+    "postings_fetched": 50,
+    "duplicates_removed": 0,
+    "postings_analysed": 50,
+    "analysed_posting_ids": [
+      "5996272986",
+      "5996272974",
+      "5996272946",
+      "5996272924",
+      "5992738610",
+      "5977636638",
+      "5984561747",
+      "5982898102",
+      "5975947797",
+      "5983535988",
+      "5989969751",
+      "5989970167",
+      "5998828794",
+      "5994772344",
+      "5994771972",
+      "5994772531",
+      "5996233668",
+      "5996233695",
+      "5996234394",
+      "5994422570",
+      "5996234281",
+      "5978104037",
+      "5998542776",
+      "5998828680",
+      "5992672821",
+      "5989969575",
+      "6000488072",
+      "5965013914",
+      "5972180668",
+      "5991432659",
+      "5998727785",
+      "5996789173",
+      "5989976910",
+      "5994772122",
+      "5994772126",
+      "5994772110",
+      "5988225894",
+      "5981327295",
+      "5981845576",
+      "5978429846",
+      "5966700113",
+      "5996234345",
+      "5973258212",
+      "5989975507",
+      "5989973410",
+      "5989975869",
+      "5977571764",
+      "5998415936",
+      "5998545403",
+      "5993735106"
+    ],
+    "assumptions": [
+      "Request interpreted with structured output from the intake model; every field checked in Python.",
+      "Country 'us' inferred from location 'Texas' (not stated in the request)."
+    ],
+    "limitations": [
+      "Some postings came from a cached Adzuna response captured at 2026-12-12T17:21:03+00:00.",
+      "Skills are counted only when a known skill name literally appears in Adzuna's ~500-character description snippet; skills outside the known list or beyond the snippet's cut-off are not counted.",
+      "Postings show employer demand only; candidate supply is not observed, so the hiring outlook is a demand-side heuristic.",
+      "16% of postings disclose an employer salary; 0 postings had a known currency and period.",
+      "42 postings carry only a jobs-API salary estimate; these are reported separately and never used for the salary band.",
+      "50 salaries excluded from statistics: unknown currency.",
+      "No skills were found in 26 postings."
+    ],
+    "confidence_rules": {
+      "high_min_support": 30,
+      "medium_min_support": 10,
+      "max_relative_iqr": 0.6,
+      "min_skill_coverage": 0.5
+    }
+  }
+}
