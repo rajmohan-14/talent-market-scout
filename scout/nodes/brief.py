@@ -12,6 +12,7 @@ No LLM is involved in either node: every number comes from the postings.
 from __future__ import annotations
 
 from scout.analysis.market import analyse_market
+from scout.analysis.relevance import relevance_reason
 from scout.analysis.skill_extraction import extract_known_skills
 from scout.brief_builder import BriefContext, build_brief
 from scout.deps import Dependencies
@@ -27,14 +28,29 @@ SKILLS_LIMITATION = ("Skills are counted only when a known skill name literally 
                      "snippet's cut-off are not counted.")
 
 
+ADZUNA_DOMAINS = {"in": "https://www.adzuna.in", "gb": "https://www.adzuna.co.uk", "us": "https://www.adzuna.com"}
+
+
+def attribution_for(country: str | None) -> str:
+    site = ADZUNA_DOMAINS.get(country or "", "https://www.adzuna.com")
+    return f"Jobs by Adzuna. Vacancy and salary data from The Adzuna API ({site})"
+
+
 def analyse(state: ScoutState, deps: Dependencies) -> dict:
-    postings = []
+    postings, exclusions = [], []
     for raw in state.get("postings", []):
         p = JobPosting.model_validate(raw)
         if not p.skills_raw:
             p = p.model_copy(update={"skills_raw": extract_known_skills(p.description)})
         postings.append(p)
-    stats = analyse_market(postings, as_of=deps.now(), salary_rules=deps.settings.salary)
+    relevant = []
+    for p in postings:  # conservative: only titles sharing no word with the role are excluded
+        reason = relevance_reason(p.title, state["role"])
+        if reason:
+            exclusions.append({"posting_id": p.id, "title": p.title, "reason": reason})
+        else:
+            relevant.append(p)
+    stats = analyse_market(relevant, as_of=deps.now(), salary_rules=deps.settings.salary)
     n, target = len(stats.posting_ids), deps.settings.search.min_relevant_postings
     return {
         "postings": [p.model_dump(mode="json") for p in postings],
@@ -43,6 +59,7 @@ def analyse(state: ScoutState, deps: Dependencies) -> dict:
             "target_postings": target,
             "fetch_attempts": len(state.get("search_log", [])),
             "insufficient_data": n < target,
+            "relevance_exclusions": exclusions,
             "statistics": stats.model_dump(mode="json"),
         },
     }
@@ -51,6 +68,11 @@ def analyse(state: ScoutState, deps: Dependencies) -> dict:
 def _run_limitations(state: ScoutState, analysis: dict) -> list[str]:
     log = state.get("search_log", [])
     notes = []
+    if analysis.get("relevance_exclusions"):
+        k = len(analysis["relevance_exclusions"])
+        notes.append(f"{k} returned posting{'' if k == 1 else 's'} excluded because the title shares no word with "
+                     "the requested role (listed in the run notes); borderline titles are kept, so some "
+                     "loosely related roles remain in the analysis.")
     if analysis["insufficient_data"]:
         notes.append(f"Search ended after {len(log)} attempt(s) with {analysis['posting_count']} unique postings, "
                      f"below the target of {analysis['target_postings']}; findings are limited.")
@@ -71,7 +93,11 @@ def _run_limitations(state: ScoutState, analysis: dict) -> list[str]:
 
 def write_brief(state: ScoutState, deps: Dependencies) -> dict:
     analysis = state["analysis"]
-    postings = [JobPosting.model_validate(p) for p in state.get("postings", [])]
+    excluded = {x["posting_id"] for x in analysis.get("relevance_exclusions", [])}
+    postings = [JobPosting.model_validate(p) for p in state.get("postings", []) if p["id"] not in excluded]
+    first = log[0] if (log := state.get("search_log", [])) else None
+    reported_total = first["available_total"] if first and not first["errors"] else None
+    attribution = attribution_for(state.get("country")) if deps.data_origin == "live" else None
     qa = [QA(round=x["round"], question=x["question"], answer=x["answer"])
           for x in state.get("clarification_answers", [])]
     log = state.get("search_log", [])
@@ -79,7 +105,9 @@ def write_brief(state: ScoutState, deps: Dependencies) -> dict:
     if any(p.salary and p.salary.basis and p.salary.basis.startswith("Observed") for p in postings):
         assumptions.append(convention_assumption(state.get("country") or "", deps.settings))
     limitations = _run_limitations(state, analysis)
-    source = "Adzuna API" + (" (partly from cache)" if any(e.get("cache_hit") for e in log) else "")
+    requested = [e for e in log if e.get("chosen_by")]
+    hits = sum(1 for e in requested if e.get("cache_hit"))
+    source = "Adzuna API" + ("" if not hits else " (cached response)" if hits == len(requested) else " (partly cached)")
     location = state.get("location") or "(whole country)"
 
     if not postings:
@@ -99,5 +127,7 @@ def write_brief(state: ScoutState, deps: Dependencies) -> dict:
         postings_fetched=sum(e.get("fetched", 0) for e in log),
         questions_and_answers=[q.model_dump() for q in qa], search_log=log,
         assumptions=assumptions, extra_limitations=limitations + [SKILLS_LIMITATION],
+        reported_total=reported_total, relevance_exclusions=analysis.get("relevance_exclusions", []),
+        attribution=attribution,
     ), deps.settings)
     return {"brief": brief.model_dump(mode="json"), "report_markdown": render_markdown(brief)}

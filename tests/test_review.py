@@ -193,5 +193,6 @@ def test_report_states_supply_is_not_measured_and_shows_thresholds(brief):
     md = render_markdown(brief)
     outlook_section = md.split("## Hiring outlook")[1].split("## Key insights")[0]
     assert "candidate supply is not measured" in outlook_section.lower()
-    assert ">= 30 employers" in outlook_section and ">= 10 employers" in outlook_section
+    assert "at least 300 matches" in outlook_section and "fewer than 50 reported" in outlook_section
+    assert "not independently verified" in outlook_section
     assert any("candidate supply is not observed" in lim for lim in brief.run_notes.limitations)

@@ -45,11 +45,18 @@ class SalaryRules(BaseModel):
 
 
 class OutlookRules(BaseModel):
-    """Demand-side heuristic: postings show employer demand, not candidate supply."""
+    """Directional, demand-side rule for the hiring outlook (see scout/analysis/outlook.py).
 
-    competitive_min_employers: int = 10
-    hard_min_employers: int = 30
-    hard_min_recent_share: float = 0.6  # share of dated postings from the last 30 days
+    Inputs: Adzuna's REPORTED match count for the search (not independently
+    verified), and employer breadth in the analysed sample. Candidate supply is
+    not measured by any input. All thresholds are judgement calls, kept here so
+    they can be tuned and are stated in every brief.
+    """
+
+    low_volume_below: int = 50  # fewer reported matches than one 50-result page -> low volume
+    high_volume_from: int = 300  # six or more pages of recent postings -> high volume
+    broad_employer_share: float = 0.6  # distinct employers / analysed postings
+    min_employers: int = 10  # fewer distinct employers -> little competition for candidates
 
 
 class SearchLimits(BaseModel):

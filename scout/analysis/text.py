@@ -31,3 +31,8 @@ def company_key(name: str | None) -> str:
         previous = key
         key = _COMPANY_SUFFIX.sub("", key).strip(" .")
     return key
+
+
+def pl(n: int, singular: str, plural: str | None = None) -> str:
+    """pl(1, 'posting') -> '1 posting'; pl(3, 'posting') -> '3 postings'."""
+    return f"{n} {singular if n == 1 else (plural or singular + 's')}"

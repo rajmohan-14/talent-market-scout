@@ -19,20 +19,16 @@ planned arguments are used and the log says why.
 from __future__ import annotations
 
 import json
-import re
 from typing import Any
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import ValidationError
 
+from scout.analysis.relevance import generalize_title
 from scout.config import Settings
 from scout.deps import Dependencies
 from scout.sources.adzuna_tool import MAX_DAYS_OLD, MAX_RESULTS_PER_CALL, SearchJobsArgs
 from scout.state import ScoutState, SearchLogEntry, SearchPlan
-
-_SENIORITY = re.compile(
-    r"\b(senior|sr\.?|junior|jr\.?|lead|principal|staff|entry[- ]level|mid[- ]level|"
-    r"associate|trainee|i{1,3}|iv)\b", re.IGNORECASE)
 
 FETCH_SYSTEM_PROMPT = (
     "You are the search step of a talent-market research agent. Call the search_jobs tool exactly once "
@@ -40,12 +36,6 @@ FETCH_SYSTEM_PROMPT = (
     "title this role (no seniority words unless the plan has them). Keep the plan's country and location. "
     "Do not answer in text; only call the tool."
 )
-
-
-def generalize_title(title: str) -> str:
-    """'Senior Data Analyst II' -> 'Data Analyst'. Returns the input if nothing is removed."""
-    general = " ".join(_SENIORITY.sub(" ", title).split())
-    return general or title
 
 
 def plan_search(state: ScoutState, settings: Settings) -> dict:

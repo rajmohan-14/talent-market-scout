@@ -6,7 +6,7 @@ new, so every number shown has passed MarketBrief validation.
 
 from __future__ import annotations
 
-from scout.analysis.text import fmt_pct
+from scout.analysis.text import fmt_pct, pl
 from scout.models.brief import MarketBrief, NoResultsReport, SearchAttempt
 
 PERIOD_WORD = {"annual": "per year", "monthly": "per month", "weekly": "per week",
@@ -32,15 +32,15 @@ def _ids(ids: list[str], limit: int = 5) -> str:
 
 def _attempt_line(a: SearchAttempt) -> str:
     where = a.location or "whole country"
-    source = ("cache" if a.cache_hit else f"{a.api_calls} API call(s)") if a.chosen_by else "no request"
+    source = ("cache" if a.cache_hit else pl(a.api_calls, "API call")) if a.chosen_by else "no request"
     line = (f"Attempt {a.attempt} ({a.strategy}): query '{a.titles[0] if a.titles else '-'}' in {where}, "
             f"last {a.max_days_old} days → {a.fetched} returned, {a.dropped_too_old} older than "
-            f"{a.max_days_old} days dropped, {a.duplicates_removed} duplicates, {a.new_unique} new, "
+            f"{a.max_days_old} days dropped, {pl(a.duplicates_removed, 'duplicate')}, {a.new_unique} new, "
             f"{a.total_unique} unique so far [{source}")
     if a.chosen_by:
         line += f"; arguments chosen by {a.chosen_by}"
     if a.available_total is not None:
-        line += f"; Adzuna reported {a.available_total} matches"
+        line += f"; Adzuna reported {pl(a.available_total, 'match', 'matches')}"
     line += "]"
     if a.guardrail_notes:
         line += f" Guardrails: {'; '.join(a.guardrail_notes)}."
@@ -78,7 +78,10 @@ def render_markdown(brief: MarketBrief) -> str:
         w(SYNTHETIC_BANNER)
         w("")
     w(f"*Generated {rn.generated_at:%d %b %Y %H:%M} UTC · Source: {rn.data_source} · "
-      f"{rn.postings_analysed} unique postings analysed*")
+      f"{pl(rn.postings_analysed, 'unique posting')} analysed*")
+    if rn.attribution:
+        w("")
+        w(f"*{rn.attribution}*")
     w("")
 
     w("## Summary")
@@ -89,10 +92,11 @@ def render_markdown(brief: MarketBrief) -> str:
     o = b.hiring_outlook
     w(f"## Hiring outlook: **{o.label}**")
     w("")
-    w(f"{o.reason} *(Confidence: {o.confidence}; based on {o.support_count} postings.)*")
+    w(f"{o.reason} *(Confidence: {o.confidence}; based on {pl(o.support_count, 'analysed posting')}.)*")
     w("")
-    w("> **Note:** this outlook is based on employer demand signals in job postings only. "
-      "Candidate supply is not measured, so treat the label as directional.")
+    w("> **Note:** this outlook is directional. It uses employer demand signals only: Adzuna's reported "
+      "match count (an API figure, not independently verified) and employer breadth in the analysed sample. "
+      "Candidate supply is not measured.")
     w("")
     w(f"How the label is chosen: {o.basis}")
     w("")
@@ -118,15 +122,17 @@ def render_markdown(brief: MarketBrief) -> str:
     else:
         w(f"- **Salary band:** not recommended - {r.salary_band_unavailable_reason}")
     if r.top_skills:
-        skills = ", ".join(f"{k.skill} ({k.support_count} postings, {fmt_pct(k.share)})" for k in r.top_skills)
+        skills = ", ".join(f"{k.skill} ({pl(k.support_count, 'posting')}, {fmt_pct(k.share)})" for k in r.top_skills)
         w(f"- **Lead the job description with:** {skills}")
     w("")
 
     w("## Compensation detail")
     w("")
     sa = st.salary
-    w(f"{len(sa.disclosed_ids)} of {sa.total_postings} postings disclose an employer salary; "
-      f"{len(sa.predicted_ids)} have only a jobs-API estimate; {len(sa.no_salary_ids)} have no salary.")
+    w(f"{len(sa.disclosed_ids)} of {pl(sa.total_postings, 'posting')} "
+      f"{'discloses' if len(sa.disclosed_ids) == 1 else 'disclose'} an employer salary; "
+      f"{len(sa.predicted_ids)} {'has' if len(sa.predicted_ids) == 1 else 'have'} only a jobs-API estimate; "
+      f"{len(sa.no_salary_ids)} {'has' if len(sa.no_salary_ids) == 1 else 'have'} no salary.")
     w("")
     if sa.groups:
         w("| Source | Currency | Period | Postings | Median | Middle 50% | Range |")
@@ -147,7 +153,7 @@ def render_markdown(brief: MarketBrief) -> str:
     w("")
     sk = st.skills
     if sk.skills:
-        w(f"Counted once per posting, across {sk.postings_with_skills} postings with extracted skills.")
+        w(f"Counted once per posting, across {pl(sk.postings_with_skills, 'posting')} with extracted skills.")
         w("")
         w("| Skill | Postings | Share | Spellings merged |")
         w("|---|---|---|---|")
@@ -160,11 +166,14 @@ def render_markdown(brief: MarketBrief) -> str:
     w("## Top employers")
     w("")
     for e in st.demand.top_employers:
-        w(f"- {e.name}: {e.n_postings} postings ({_ids(e.posting_ids, 3)})")
+        w(f"- {e.name}: {pl(e.n_postings, 'posting')} ({_ids(e.posting_ids, 3)})")
     w("")
 
     w("## Evidence: representative postings")
     w("")
+    if rn.attribution:
+        w(f"{rn.attribution}. Each posting links to its source page.")
+        w("")
     w("| Posting | Title | Employer | Location | Salary | Supports |")
     w("|---|---|---|---|---|---|")
     for e in b.evidence:
@@ -182,8 +191,15 @@ def render_markdown(brief: MarketBrief) -> str:
             w(f"  - (round {qa.round}) {qa.question} → *{qa.answer}*")
     else:
         w("- **Clarifying questions:** none (request was clear)")
-    w(f"- **Postings:** {rn.postings_fetched} fetched, {rn.duplicates_removed} duplicates removed, "
-      f"{rn.postings_analysed} analysed")
+    if rn.adzuna_reported_total is not None:
+        w(f"- **Adzuna-reported matches:** {rn.adzuna_reported_total} for the requested search "
+          "(reported by the API, not counted or verified by this run)")
+    w(f"- **Postings in this run:** {rn.postings_fetched} fetched, {pl(rn.duplicates_removed, 'duplicate')} removed, "
+      f"{len(rn.relevance_exclusions)} excluded as unrelated titles, {rn.postings_analysed} analysed")
+    if rn.relevance_exclusions:
+        w("- **Excluded as unrelated titles:**")
+        for x in rn.relevance_exclusions:
+            w(f"  - `{x.posting_id}` {x.title}: {x.reason}")
     if rn.search_log:
         w("- **Search log:**")
         for a in rn.search_log:

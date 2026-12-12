@@ -44,10 +44,11 @@ class ScriptedClient:
         i = len(self.calls)
         self.calls.append((country, dict(params)))
         batch = self.batches[min(i, len(self.batches) - 1)]
+        title = params.get("what", "Data Analyst")  # like Adzuna, results match the query
         if isinstance(batch, int):
-            results = [raw_job(f"c{i}-{k}") for k in range(batch)]
+            results = [raw_job(f"c{i}-{k}", title=title) for k in range(batch)]
         else:
-            results = [raw_job(b) if isinstance(b, str) else b for b in batch]
+            results = [raw_job(b, title=title) if isinstance(b, str) else b for b in batch]
         return FetchOutcome(data={"count": len(results), "results": results}, cache_hit=False,
                             captured_at=NOW.isoformat(), api_calls=1)
 

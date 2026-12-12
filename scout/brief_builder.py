@@ -13,11 +13,12 @@ from datetime import datetime
 
 from scout.analysis.confidence import DataQuality, confidence_for
 from scout.analysis.salary import primary_disclosed_group
-from scout.analysis.text import clean, fmt_pct
+from scout.analysis.outlook import decide_outlook, describe_rule
+from scout.analysis.text import clean, fmt_pct, pl
 from scout.config import Settings
 from scout.evidence_check import verify_evidence
 from scout.models.brief import (
-    QA, EvidencePosting, HiringOutlook, Insight, MarketBrief, Recommendations,
+    QA, EvidencePosting, HiringOutlook, Insight, MarketBrief, Recommendations, RelevanceExclusion,
     RunNotes, SalaryBand, SearchAttempt, SkillRecommendation, TitleRecommendation,
 )
 from scout.models.posting import JobPosting
@@ -42,6 +43,9 @@ class BriefContext:
     search_log: list[dict] = field(default_factory=list)
     assumptions: list[str] = field(default_factory=list)
     extra_limitations: list[str] = field(default_factory=list)  # e.g. search widened, cache used
+    reported_total: int | None = None  # Adzuna's reported match count for the requested search
+    relevance_exclusions: list[dict] = field(default_factory=list)  # {posting_id, title, reason}
+    attribution: str | None = None
 
 
 def money(v: float) -> str:
@@ -101,14 +105,14 @@ class _Builder:
     def demand_insights(self):
         d = self.s.demand
         self._add("demand", "calculated",
-                  f"{self.n} unique postings for {self.ctx.role} in {self.ctx.location} were analysed, "
-                  f"from {d.distinct_employers} distinct employers.",
+                  f"This run analysed {pl(self.n, 'unique posting')} for {self.ctx.role} in {self.ctx.location}, "
+                  f"from {pl(d.distinct_employers, 'distinct employer')}.",
                   self.s.posting_ids, self.n, ["all_postings"])
         dated = self.n - len(d.undated_ids)
         if d.recent_30d_ids:
             self._add("demand", "calculated",
-                      f"{len(d.recent_30d_ids)} of {dated} dated postings ({pct(len(d.recent_30d_ids), dated)}) "
-                      f"were posted in the 30 days before {d.as_of:%d %b %Y}.",
+                      f"{len(d.recent_30d_ids)} of {pl(dated, 'dated posting')} ({pct(len(d.recent_30d_ids), dated)}) "
+                      f"{'was' if len(d.recent_30d_ids) == 1 else 'were'} posted in the 30 days before {d.as_of:%d %b %Y}.",
                       d.recent_30d_ids, dated, ["recent_30d"])
         if d.top_employers:
             cutoff = d.top_employers[min(2, len(d.top_employers) - 1)].n_postings
@@ -116,7 +120,7 @@ class _Builder:
             ids = [i for e in top for i in e.posting_ids]
             names = join_and([f"{e.name} ({e.n_postings})" for e in top])
             unknown_share = len(d.unknown_employer_ids) / self.n if self.n else 0
-            notes = [f"{len(d.unknown_employer_ids)} postings ({fmt_pct(unknown_share)}) have no employer name."] if unknown_share > 0.3 else []
+            notes = [f"{pl(len(d.unknown_employer_ids), 'posting')} ({fmt_pct(unknown_share)}) without an employer name."] if unknown_share > 0.3 else []
             self._add("demand", "observed", f"Top hiring employers by posting count: {names}.",
                       ids, self.n, [f"employer:{e.name}" for e in top], "limited" if notes else "good", notes)
 
@@ -124,8 +128,8 @@ class _Builder:
         sa = self.s.salary
         if sa.disclosed_ids:
             self._add("compensation", "calculated",
-                      f"{len(sa.disclosed_ids)} of {self.n} postings ({pct(len(sa.disclosed_ids), self.n)}) "
-                      "disclose an employer salary.",
+                      f"{len(sa.disclosed_ids)} of {pl(self.n, 'posting')} ({pct(len(sa.disclosed_ids), self.n)}) "
+                      f"{'discloses' if len(sa.disclosed_ids) == 1 else 'disclose'} an employer salary.",
                       sa.disclosed_ids, self.n, ["salary_disclosed"])
         for g in sa.groups:
             quality, notes = self._salary_quality(g)
@@ -136,10 +140,10 @@ class _Builder:
                 text = f"One {who} salary is {g.currency} {money(g.median)} {per}{conv}."
             elif g.n_postings < 4:  # quartiles of 2-3 values are not meaningful
                 text = (f"Median {who} pay is {g.currency} {money(g.median)} {per}, range "
-                        f"{g.currency} {money(g.min)} - {money(g.max)}, from {g.n_postings} postings{conv}.")
+                        f"{g.currency} {money(g.min)} - {money(g.max)}, from {pl(g.n_postings, 'posting')}{conv}.")
             else:
                 text = (f"Median {who} pay is {g.currency} {money(g.median)} {per}, middle 50% "
-                        f"{g.currency} {money(g.p25)} - {money(g.p75)}, from {g.n_postings} postings{conv}.")
+                        f"{g.currency} {money(g.p25)} - {money(g.p75)}, from {pl(g.n_postings, 'posting')}{conv}.")
             self._add("compensation", "calculated", text, g.posting_ids, self.n,
                       [f"salary_group:{g.source}/{g.currency}/{g.period}"], quality, notes)
 
@@ -148,11 +152,11 @@ class _Builder:
         if not sk.skills:
             return
         coverage = sk.postings_with_skills / self.n if self.n else 0
-        notes = ([f"Skills were found in only {sk.postings_with_skills} of {self.n} postings ({fmt_pct(coverage)})."]
+        notes = ([f"Skills were found in only {sk.postings_with_skills} of {pl(self.n, 'posting')} ({fmt_pct(coverage)})."]
                  if coverage < self.cfg.confidence.min_skill_coverage else [])
         for st in sk.skills[:top_n]:
             self._add("skills", "calculated",
-                      f"{st.skill} is requested in {st.n_postings} of {sk.postings_with_skills} postings "
+                      f"{st.skill} is requested in {st.n_postings} of {pl(sk.postings_with_skills, 'posting')} "
                       f"with extracted skills ({fmt_pct(st.share)}).",
                       st.posting_ids, sk.postings_with_skills, [f"skill:{st.skill}"],
                       "limited" if notes else "good", notes)
@@ -168,7 +172,7 @@ class _Builder:
         key, ids = max(titles.items(), key=lambda kv: (len(kv[1]), -list(titles).index(kv[0])))
         title = TitleRecommendation(
             title=display[key], supporting_posting_ids=ids, support_count=len(ids),
-            rationale=f"Most common title: {len(ids)} of {self.n} postings use it.")
+            rationale=f"Most common title: {len(ids)} of {pl(self.n, 'posting')} {'uses' if len(ids) == 1 else 'use'} it.")
         self.claims["title"] = ids[:EXAMPLES_PER_CLAIM]
 
         band, reason = None, None
@@ -176,13 +180,13 @@ class _Builder:
         if g is None:
             reason = "No posting disclosed an employer salary with a known currency and period."
         elif g.n_postings < self.cfg.salary.min_band_sample:
-            reason = (f"Only {g.n_postings} employer-disclosed salaries with a known period; "
+            reason = (f"Only {pl(g.n_postings, 'employer-disclosed salary', 'employer-disclosed salaries')} with a known period; "
                       f"at least {self.cfg.salary.min_band_sample} are needed for a band.")
         else:
             quality, _ = self._salary_quality(g)
             band = SalaryBand(
                 currency=g.currency, period=g.period, low=g.p25, high=g.p75,
-                basis=f"Middle 50% of {g.n_postings} employer-disclosed {g.currency} salaries ({PERIOD_WORD[g.period]}).",
+                basis=f"Middle 50% of {pl(g.n_postings, 'employer-disclosed ' + g.currency + ' salary', 'employer-disclosed ' + g.currency + ' salaries')} ({PERIOD_WORD[g.period]}).",
                 supporting_posting_ids=g.posting_ids, support_count=g.n_postings,
                 confidence=confidence_for(g.n_postings, quality, self.cfg.confidence))
             self.claims["salary band"] = g.posting_ids[:EXAMPLES_PER_CLAIM]
@@ -194,22 +198,16 @@ class _Builder:
                                salary_band_unavailable_reason=reason, top_skills=skills)
 
     def outlook(self) -> HiringOutlook:
-        d, r = self.s.demand, self.cfg.outlook
-        dated = self.n - len(d.undated_ids)
-        recent_share = len(d.recent_30d_ids) / dated if dated else 0.0
-        e = d.distinct_employers
-        if e >= r.hard_min_employers and recent_share >= r.hard_min_recent_share:
-            label, why = "Hard to fill", f"{e} employers are hiring and {fmt_pct(recent_share)} of postings are from the last 30 days."
-        elif e >= r.competitive_min_employers:
-            label, why = "Competitive", f"{e} distinct employers are advertising for this profile."
-        else:
-            label, why = "Favourable", f"Only {e} distinct employers are advertising, so competition for candidates looks limited."
-        basis = (f"Demand-side rule: Hard to fill if >= {r.hard_min_employers} employers and >= "
-                 f"{fmt_pct(r.hard_min_recent_share)} recent postings; Competitive if >= {r.competitive_min_employers} employers; "
-                 "else Favourable. Candidate supply is not observed.")
-        return HiringOutlook(label=label, reason=why, basis=basis,
+        d = self.s.demand
+        dec = decide_outlook(self.ctx.reported_total, self.n, d.distinct_employers, self.cfg.outlook)
+        reported = (f"Adzuna reports {pl(dec.reported_total, 'matching posting')} ({dec.volume} volume)"
+                    if dec.reported_total is not None else "Adzuna's total match count was unavailable")
+        why = (f"{reported}; the {pl(self.n, 'analysed posting')} come from "
+               f"{pl(dec.employers, 'distinct employer')} ({fmt_pct(dec.breadth)} distinct).")
+        return HiringOutlook(label=dec.label, reason=why, basis=describe_rule(self.cfg.outlook),
                              supporting_posting_ids=list(self.s.posting_ids), support_count=self.n,
-                             confidence=confidence_for(self.n, "limited", self.cfg.confidence))
+                             confidence=confidence_for(self.n, "limited", self.cfg.confidence),
+                             reported_total=dec.reported_total, volume=dec.volume, employer_breadth=dec.breadth)
 
     # -- notes ----------------------------------------------------------------------
     def build_limitations(self, rec: Recommendations):
@@ -217,20 +215,21 @@ class _Builder:
         self.limitations.append("Postings show employer demand only; candidate supply is not observed, "
                                 "so the hiring outlook is a demand-side heuristic.")
         if self.n < self.cfg.confidence.medium_min_support:
-            self.limitations.append(f"Only {self.n} postings were found; all findings are directional.")
+            self.limitations.append(f"Only {pl(self.n, 'posting')} {'was' if self.n == 1 else 'were'} analysed; all findings are directional.")
         disclosed_groups = [g for g in sa.groups if g.source == "employer_disclosed"]
         usable = sum(g.n_postings for g in disclosed_groups)
         self.limitations.append(
             f"{pct(len(sa.disclosed_ids), self.n)} of postings disclose an employer salary; "
-            f"{plural(usable, 'posting')} had a known currency and period, split into "
-            f"{plural(len(disclosed_groups), 'separate currency/period group')} that are never combined.")
+            f"{pl(usable, 'posting')} had a known currency and period"
+            + (f", in {len(disclosed_groups)} separate currency/period groups that are never combined."
+               if len(disclosed_groups) > 1 else "."))
         if sa.predicted_ids:
-            self.limitations.append(f"{len(sa.predicted_ids)} postings carry only a jobs-API salary estimate; "
+            self.limitations.append(f"{pl(len(sa.predicted_ids), 'posting')} carry only a jobs-API salary estimate; "
                                     "these are reported separately and never used for the salary band.")
         for reason in ("unknown_period", "unknown_currency"):
             ids = [x.posting_id for x in sa.excluded if x.reason == reason]
             if ids:
-                self.limitations.append(f"{len(ids)} salaries excluded from statistics: {reason.replace('_', ' ')}.")
+                self.limitations.append(f"{pl(len(ids), 'salary', 'salaries')} excluded from statistics: {reason.replace('_', ' ')}.")
         currencies = sorted({g.currency for g in sa.groups})
         if len(currencies) > 1:
             self.limitations.append(f"Pay was advertised in several currencies ({', '.join(currencies)}); "
@@ -240,17 +239,22 @@ class _Builder:
             self.limitations.append(f"Pay quoted {', '.join(PERIOD_WORD[p] for p in periods)} is reported "
                                     "separately; it is not converted to annual.")
         if sk.postings_without_skills_ids:
-            self.limitations.append(f"No skills were found in {len(sk.postings_without_skills_ids)} postings.")
+            self.limitations.append(f"No skills were found in {pl(len(sk.postings_without_skills_ids), 'posting')}.")
         if d.undated_ids:
             self.limitations.append(f"{plural(len(d.undated_ids), 'posting')} without a posting date.")
 
     def summary(self, rec: Recommendations) -> str:
         sk = self.s.skills
-        parts = [f"We analysed {self.n} unique {self.ctx.role} postings in {self.ctx.location} "
-                 f"from {self.s.demand.distinct_employers} distinct employers."]
+        sample = (f"this run analysed {pl(self.n, 'unique posting')} from "
+                  f"{pl(self.s.demand.distinct_employers, 'distinct employer')}")
+        if self.ctx.reported_total is not None:
+            parts = [f"Adzuna reports {pl(self.ctx.reported_total, 'matching posting')} for {self.ctx.role} in "
+                     f"{self.ctx.location} from the last 30 days; {sample}."]
+        else:
+            parts = [f"For {self.ctx.role} in {self.ctx.location}, {sample}."]
         if rec.salary_band:
             b = rec.salary_band
-            parts.append(f"Employer-disclosed pay from {b.support_count} postings puts the middle 50% at "
+            parts.append(f"Employer-disclosed pay from {pl(b.support_count, 'posting')} puts the middle 50% at "
                          f"{b.currency} {money(b.low)} - {money(b.high)} {PERIOD_WORD[b.period]}.")
         else:
             parts.append("Too few postings disclosed an employer salary with a known period to recommend a pay band.")
@@ -285,6 +289,8 @@ def build_brief(stats: MarketStatistics, postings: list[JobPosting], ctx: BriefC
 
     run_notes = RunNotes(
         request=ctx.request, data_source=ctx.data_source, generated_at=ctx.generated_at,
+        attribution=ctx.attribution, adzuna_reported_total=ctx.reported_total,
+        relevance_exclusions=[RelevanceExclusion(**x) for x in ctx.relevance_exclusions],
         questions_and_answers=[QA(**qa) for qa in ctx.questions_and_answers],
         search_log=[SearchAttempt(**e) for e in ctx.search_log],
         postings_fetched=ctx.postings_fetched,

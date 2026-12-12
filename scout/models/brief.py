@@ -110,9 +110,12 @@ class Recommendations(BaseModel):
 
 class HiringOutlook(_Evidence):
     label: OutlookLabel
-    reason: str = Field(min_length=10, max_length=240)
+    reason: str = Field(min_length=10, max_length=300)
     basis: str = Field(description="The rule or signals the label was derived from")
     confidence: Confidence
+    reported_total: int | None = Field(None, description="Adzuna-reported matches (API figure, not verified)")
+    volume: Literal["low", "medium", "high", "unknown"] = "unknown"
+    employer_breadth: float = Field(0.0, ge=0, le=1, description="distinct employers / analysed postings")
 
     @field_validator("reason")
     @classmethod
@@ -164,9 +167,19 @@ class NoResultsReport(BaseModel):
     limitations: list[str] = Field(default_factory=list)
 
 
+class RelevanceExclusion(BaseModel):
+    posting_id: str
+    title: str
+    reason: str
+
+
 class RunNotes(BaseModel):
     request: str
     data_source: str
+    attribution: str | None = Field(None, description="Required source credit, e.g. 'Jobs by Adzuna'")
+    adzuna_reported_total: int | None = Field(
+        None, description="Matches Adzuna REPORTED for the requested search; not counted or verified by this run")
+    relevance_exclusions: list[RelevanceExclusion] = Field(default_factory=list)
     generated_at: datetime
     questions_and_answers: list[QA] = Field(default_factory=list)
     search_log: list[SearchAttempt] = Field(default_factory=list)
@@ -184,6 +197,8 @@ class RunNotes(BaseModel):
             raise ValueError("analysed_posting_ids contains duplicates")
         if self.postings_analysed != len(self.analysed_posting_ids):
             raise ValueError("postings_analysed != number of analysed_posting_ids")
+        if {x.posting_id for x in self.relevance_exclusions} & set(self.analysed_posting_ids):
+            raise ValueError("a posting cannot be both excluded as irrelevant and analysed")
         return self
 
 
