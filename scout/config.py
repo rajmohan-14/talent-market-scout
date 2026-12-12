@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import Literal
 
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field, SecretStr
@@ -68,6 +69,38 @@ class ClarifyLimits(BaseModel):
     max_questions: int = 3  # assessment: 1-3 questions per pause
 
 
+class AdzunaSalaryConvention(BaseModel):
+    """An OBSERVED salary convention for one Adzuna country endpoint.
+
+    Adzuna's API documentation does not state the period or currency of
+    salary_min / salary_max. A convention is only added after checking Adzuna's
+    own public job pages for postings returned by the API. It is configurable,
+    recorded in every brief, and is NOT an official Adzuna guarantee.
+    """
+
+    period: Literal["annual", "monthly", "weekly", "daily", "hourly"]
+    currency: str
+    applies_to: Literal["employer_disclosed"] = "employer_disclosed"  # never predicted salaries
+    period_evidence: str
+    currency_evidence: str
+    verified_on: str
+    verified_posting_ids: list[str]
+
+
+DEFAULT_ADZUNA_CONVENTIONS: dict[str, AdzunaSalaryConvention] = {
+    "in": AdzunaSalaryConvention(
+        period="annual",
+        currency="INR",
+        period_evidence=("Explicitly observed on 4/4 adzuna.in job pages: two show 'INR per year', "
+                         "two show 'lacs/annum'; all four ranges match the API salary_min/salary_max."),
+        currency_evidence=("Explicitly stated ('INR') on 2/4 pages; inferred for the other 2 from "
+                           "lakh-denominated displays ('lacs/annum') on the India endpoint."),
+        verified_on="2026-12-12",
+        verified_posting_ids=["5955041425", "5918133861", "1712428599", "2853927974"],
+    ),
+}
+
+
 class Settings(BaseModel):
     adzuna_app_id: SecretStr | None = None
     adzuna_app_key: SecretStr | None = None
@@ -79,6 +112,9 @@ class Settings(BaseModel):
     clarify: ClarifyLimits = ClarifyLimits()
     salary: SalaryRules = SalaryRules()
     outlook: OutlookRules = OutlookRules()
+    use_adzuna_salary_conventions: bool = True  # False -> every Adzuna salary period/currency stays unknown
+    adzuna_salary_conventions: dict[str, AdzunaSalaryConvention] = Field(
+        default_factory=lambda: dict(DEFAULT_ADZUNA_CONVENTIONS))
 
 
 def _secret(name: str) -> SecretStr | None:

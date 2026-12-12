@@ -11,7 +11,7 @@ Optional fields:  everything else (None / empty when the source does not provide
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -34,6 +34,7 @@ class Salary(BaseModel):
         description="employer_disclosed = stated in the ad; predicted = estimated by the jobs API"
     )
     raw_text: str | None = Field(None, description="Original representation, for traceability")
+    basis: str | None = Field(None, description="Why period/currency were set (or left unknown)")
 
     @field_validator("currency")
     @classmethod
@@ -81,4 +82,7 @@ class JobPosting(BaseModel):
     salary: Salary | None = None
     skills_raw: list[str] = Field(
         default_factory=list, description="Skills as extracted from this posting, un-normalized"
+    )
+    raw: dict[str, Any] = Field(
+        default_factory=dict, description="Original source fields (tracking data removed), for traceability"
     )
