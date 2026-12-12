@@ -217,3 +217,23 @@ def test_notes_are_not_duplicated_across_intake_passes():
     final = resume_run(graph, "r2", {"role": "Civil Engineer", "location": "whole state"})
     notes = final["brief"]["run_notes"]["assumptions"]
     assert len(notes) == len(set(notes))
+
+
+@pytest.mark.parametrize("answer", ["whole state", "Whole state of Texas", "the entire state", "all of Texas",
+                                    "statewide", "Entire state of Texas."])
+def test_statewide_answers_keep_the_state_as_location(answer):
+    m = model(role="Engineer", location="Texas", country_code="us")
+    graph, client = graph_with(m)
+    run(graph, "Engineer, Texas", f"sw-{answer}")
+    final = resume_run(graph, f"sw-{answer}", {"role": "Software Engineer", "location": answer})
+    assert (final["role"], final["location"], final["country"]) == ("Software Engineer", "Texas", "us")
+    assert client.calls[0][1]["where"] == "Texas"
+
+
+@pytest.mark.parametrize("answer", ["Austin", "Dallas, TX", "Houston"])
+def test_city_answers_replace_the_state(answer):
+    m = model(role="Engineer", location="Texas", country_code="us")
+    graph, _ = graph_with(m)
+    run(graph, "Engineer, Texas", f"city-{answer}")
+    final = resume_run(graph, f"city-{answer}", {"role": "Software Engineer", "location": answer})
+    assert final["location"] == answer

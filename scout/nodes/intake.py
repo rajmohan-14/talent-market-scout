@@ -44,6 +44,16 @@ VAGUE_ANSWERS = {
     "whatever", "n/a", "na", "none", "skip",
 }
 STATEWIDE_ANSWERS = {"whole state", "entire state", "statewide", "state-wide", "all of it", "everywhere"}
+_STATEWIDE = re.compile(r"^(?:the\s+)?(?:whole|entire|all(?:\s+of)?)(?:\s+the)?\s+(?:state\b|of\s+\w+)|statewide|state-wide",
+                        re.IGNORECASE)
+
+
+def is_statewide(answer: str, location: str | None) -> bool:
+    """'whole state', 'Whole state of Texas', 'all of Texas', 'the entire state' -> True."""
+    a = answer.strip().lower().rstrip(".!")
+    if a in STATEWIDE_ANSWERS or _STATEWIDE.search(a):
+        return location is None or location.lower() in a or "state" in a
+    return False
 
 # Minimal lookup tables for the rule-based path.
 US_STATES = {
@@ -167,7 +177,7 @@ def interpret(request: str, extraction: dict, answers: dict[str, str]) -> tuple[
         role = answers["role"].strip()
     if not is_vague(answers.get("location")):
         ans = answers["location"].strip()
-        if ans.lower() in STATEWIDE_ANSWERS:
+        if is_statewide(ans, location):
             statewide = True
         else:
             location = ans
