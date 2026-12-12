@@ -13,8 +13,9 @@ from datetime import datetime
 
 from scout.analysis.confidence import DataQuality, confidence_for
 from scout.analysis.salary import primary_disclosed_group
-from scout.analysis.text import clean
+from scout.analysis.text import clean, fmt_pct
 from scout.config import Settings
+from scout.evidence_check import verify_evidence
 from scout.models.brief import (
     QA, EvidencePosting, HiringOutlook, Insight, MarketBrief, Recommendations,
     RunNotes, SalaryBand, SearchAttempt, SkillRecommendation, TitleRecommendation,
@@ -47,7 +48,7 @@ def money(v: float) -> str:
 
 
 def pct(part: int, whole: int) -> str:
-    return f"{(100 * part / whole):.0f}%" if whole else "n/a"
+    return fmt_pct(part / whole) if whole else "n/a"
 
 
 def plural(n: int, word: str) -> str:
@@ -77,10 +78,10 @@ class _Builder:
         self.claims: dict[str, list[str]] = defaultdict(list)  # claim id -> example posting ids
 
     # -- helpers --------------------------------------------------------------
-    def _add(self, dimension, kind, statement, ids, sample, quality: DataQuality = "good", notes=()):
+    def _add(self, dimension, kind, statement, ids, sample, refs, quality: DataQuality = "good", notes=()):
         iid = f"I{len(self.insights) + 1}"
         self.insights.append(Insight(
-            id=iid, dimension=dimension, kind=kind, statement=statement,
+            id=iid, dimension=dimension, kind=kind, statement=statement, derived_from=list(refs),
             supporting_posting_ids=list(ids), support_count=len(ids), sample_size=sample,
             data_quality=quality, quality_notes=list(notes),
             confidence=confidence_for(len(ids), quality, self.cfg.confidence),
@@ -92,7 +93,7 @@ class _Builder:
         if g.source == "predicted":
             notes.append("Jobs-API salary estimate, not stated by the employer.")
         if g.n_postings >= 2 and g.relative_iqr > self.cfg.confidence.max_relative_iqr:
-            notes.append(f"Mixed evidence: middle 50% spans {g.relative_iqr:.0%} of the median.")
+            notes.append(f"Mixed evidence: middle 50% spans {fmt_pct(g.relative_iqr)} of the median.")
         return ("limited" if notes else "good"), notes
 
     # -- insights ---------------------------------------------------------------
@@ -101,22 +102,22 @@ class _Builder:
         self._add("demand", "calculated",
                   f"{self.n} unique postings for {self.ctx.role} in {self.ctx.location} were analysed, "
                   f"from {d.distinct_employers} distinct employers.",
-                  self.s.posting_ids, self.n)
+                  self.s.posting_ids, self.n, ["all_postings"])
         dated = self.n - len(d.undated_ids)
         if d.recent_30d_ids:
             self._add("demand", "calculated",
                       f"{len(d.recent_30d_ids)} of {dated} dated postings ({pct(len(d.recent_30d_ids), dated)}) "
                       f"were posted in the 30 days before {d.as_of:%d %b %Y}.",
-                      d.recent_30d_ids, dated)
+                      d.recent_30d_ids, dated, ["recent_30d"])
         if d.top_employers:
             cutoff = d.top_employers[min(2, len(d.top_employers) - 1)].n_postings
             top = [e for e in d.top_employers if e.n_postings >= cutoff]  # top 3, plus anyone tied with #3
             ids = [i for e in top for i in e.posting_ids]
             names = join_and([f"{e.name} ({e.n_postings})" for e in top])
             unknown_share = len(d.unknown_employer_ids) / self.n if self.n else 0
-            notes = [f"{len(d.unknown_employer_ids)} postings ({unknown_share:.0%}) have no employer name."] if unknown_share > 0.3 else []
+            notes = [f"{len(d.unknown_employer_ids)} postings ({fmt_pct(unknown_share)}) have no employer name."] if unknown_share > 0.3 else []
             self._add("demand", "observed", f"Top hiring employers by posting count: {names}.",
-                      ids, self.n, "limited" if notes else "good", notes)
+                      ids, self.n, [f"employer:{e.name}" for e in top], "limited" if notes else "good", notes)
 
     def compensation_insights(self):
         sa = self.s.salary
@@ -124,7 +125,7 @@ class _Builder:
             self._add("compensation", "calculated",
                       f"{len(sa.disclosed_ids)} of {self.n} postings ({pct(len(sa.disclosed_ids), self.n)}) "
                       "disclose an employer salary.",
-                      sa.disclosed_ids, self.n)
+                      sa.disclosed_ids, self.n, ["salary_disclosed"])
         for g in sa.groups:
             quality, notes = self._salary_quality(g)
             who = "employer-disclosed" if g.source == "employer_disclosed" else "jobs-API estimated (not employer-disclosed)"
@@ -138,20 +139,22 @@ class _Builder:
             else:
                 text = (f"Median {who} pay is {g.currency} {money(g.median)} {per}, middle 50% "
                         f"{g.currency} {money(g.p25)} - {money(g.p75)}, from {g.n_postings} postings{conv}.")
-            self._add("compensation", "calculated", text, g.posting_ids, self.n, quality, notes)
+            self._add("compensation", "calculated", text, g.posting_ids, self.n,
+                      [f"salary_group:{g.source}/{g.currency}/{g.period}"], quality, notes)
 
     def skill_insights(self, top_n: int = 3):
         sk = self.s.skills
         if not sk.skills:
             return
         coverage = sk.postings_with_skills / self.n if self.n else 0
-        notes = ([f"Skills were found in only {sk.postings_with_skills} of {self.n} postings ({coverage:.0%})."]
+        notes = ([f"Skills were found in only {sk.postings_with_skills} of {self.n} postings ({fmt_pct(coverage)})."]
                  if coverage < self.cfg.confidence.min_skill_coverage else [])
         for st in sk.skills[:top_n]:
             self._add("skills", "calculated",
                       f"{st.skill} is requested in {st.n_postings} of {sk.postings_with_skills} postings "
-                      f"with extracted skills ({st.share:.0%}).",
-                      st.posting_ids, sk.postings_with_skills, "limited" if notes else "good", notes)
+                      f"with extracted skills ({fmt_pct(st.share)}).",
+                      st.posting_ids, sk.postings_with_skills, [f"skill:{st.skill}"],
+                      "limited" if notes else "good", notes)
 
     # -- recommendations ----------------------------------------------------------
     def recommendations(self) -> Recommendations:
@@ -195,13 +198,13 @@ class _Builder:
         recent_share = len(d.recent_30d_ids) / dated if dated else 0.0
         e = d.distinct_employers
         if e >= r.hard_min_employers and recent_share >= r.hard_min_recent_share:
-            label, why = "Hard to fill", f"{e} employers are hiring and {recent_share:.0%} of postings are from the last 30 days."
+            label, why = "Hard to fill", f"{e} employers are hiring and {fmt_pct(recent_share)} of postings are from the last 30 days."
         elif e >= r.competitive_min_employers:
             label, why = "Competitive", f"{e} distinct employers are advertising for this profile."
         else:
             label, why = "Favourable", f"Only {e} distinct employers are advertising, so competition for candidates looks limited."
         basis = (f"Demand-side rule: Hard to fill if >= {r.hard_min_employers} employers and >= "
-                 f"{r.hard_min_recent_share:.0%} recent postings; Competitive if >= {r.competitive_min_employers} employers; "
+                 f"{fmt_pct(r.hard_min_recent_share)} recent postings; Competitive if >= {r.competitive_min_employers} employers; "
                  "else Favourable. Candidate supply is not observed.")
         return HiringOutlook(label=label, reason=why, basis=basis,
                              supporting_posting_ids=list(self.s.posting_ids), support_count=self.n,
@@ -252,7 +255,7 @@ class _Builder:
             parts.append("Too few postings disclosed an employer salary with a known period to recommend a pay band.")
         if sk.skills:
             top = sk.skills[:3]
-            parts.append("The most requested skills are " + join_and([f"{s.skill} ({s.share:.0%})" for s in top]) + ".")
+            parts.append("The most requested skills are " + join_and([f"{s.skill} ({fmt_pct(s.share)})" for s in top]) + ".")
         return " ".join(parts)
 
     def evidence(self) -> list[EvidencePosting]:
@@ -290,8 +293,10 @@ def build_brief(stats: MarketStatistics, postings: list[JobPosting], ctx: BriefC
         assumptions=list(ctx.assumptions), limitations=b.limitations,
         confidence_rules=settings.confidence,
     )
-    return MarketBrief(
+    brief = MarketBrief(
         data_origin=ctx.data_origin, role=ctx.role, location=ctx.location,
         summary=b.summary(rec), hiring_outlook=outlook, insights=b.insights,
         recommendations=rec, statistics=stats, evidence=b.evidence(), run_notes=run_notes,
     )
+    verify_evidence(brief, postings)  # every cited posting must contain the cited data
+    return brief

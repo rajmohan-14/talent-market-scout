@@ -72,6 +72,7 @@ def analyse_salaries(postings: list[JobPosting], rules: SalaryRules) -> SalaryAn
             min=values[0], max=values[-1],
             posting_ids=[pid for pid, _, _ in rows],
             converted_from=sorted({orig for _, _, orig in rows if orig != period}),
+            converted_posting_ids=[pid for pid, _, orig in rows if orig != period],
         ))
     stats.sort(key=lambda g: (g.source != "employer_disclosed", -g.n_postings))
 

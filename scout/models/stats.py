@@ -28,6 +28,8 @@ class DuplicateRecord(BaseModel):
     duplicate_id: str
     kept_id: str
     reason: Literal["same_id", "same_content"]
+    filled_fields: list[str] = Field(default_factory=list, description="Empty fields filled from the duplicate")
+    conflicting_fields: list[str] = Field(default_factory=list, description="Differing values; first copy kept")
 
 
 class DedupeReport(BaseModel):
@@ -80,10 +82,17 @@ class SalaryGroupStat(BaseModel):
     converted_from: list[str] = Field(
         default_factory=list, description="Original periods converted into this group, e.g. ['monthly']"
     )
+    converted_posting_ids: list[str] = Field(
+        default_factory=list, description="Postings whose pay was converted; their original Salary is unchanged"
+    )
 
     @model_validator(mode="after")
     def _consistent(self) -> "SalaryGroupStat":
         _check_count(self.n_postings, self.posting_ids, f"salary group {self.source}/{self.currency}/{self.period}")
+        if not set(self.converted_posting_ids) <= set(self.posting_ids):
+            raise ValueError("converted_posting_ids must be a subset of posting_ids")
+        if bool(self.converted_posting_ids) != bool(self.converted_from):
+            raise ValueError("converted_from and converted_posting_ids must both be set or both empty")
         if not (self.min <= self.p25 <= self.median <= self.p75 <= self.max):
             raise ValueError("salary group quantiles out of order")
         return self

@@ -6,6 +6,7 @@ new, so every number shown has passed MarketBrief validation.
 
 from __future__ import annotations
 
+from scout.analysis.text import fmt_pct
 from scout.models.brief import MarketBrief
 
 PERIOD_WORD = {"annual": "per year", "monthly": "per month", "weekly": "per week",
@@ -53,7 +54,10 @@ def render_markdown(brief: MarketBrief) -> str:
     w("")
     w(f"{o.reason} *(Confidence: {o.confidence}; based on {o.support_count} postings.)*")
     w("")
-    w(f"<sub>{o.basis}</sub>")
+    w("> **Note:** this outlook is based on employer demand signals in job postings only. "
+      "Candidate supply is not measured, so treat the label as directional.")
+    w("")
+    w(f"How the label is chosen: {o.basis}")
     w("")
 
     w("## Key insights")
@@ -77,7 +81,7 @@ def render_markdown(brief: MarketBrief) -> str:
     else:
         w(f"- **Salary band:** not recommended - {r.salary_band_unavailable_reason}")
     if r.top_skills:
-        skills = ", ".join(f"{k.skill} ({k.support_count} postings, {k.share:.0%})" for k in r.top_skills)
+        skills = ", ".join(f"{k.skill} ({k.support_count} postings, {fmt_pct(k.share)})" for k in r.top_skills)
         w(f"- **Lead the job description with:** {skills}")
     w("")
 
@@ -111,7 +115,7 @@ def render_markdown(brief: MarketBrief) -> str:
         w("| Skill | Postings | Share | Spellings merged |")
         w("|---|---|---|---|")
         for s in sk.skills[:10]:
-            w(f"| {_cell(s.skill)} | {s.n_postings} | {s.share:.0%} | {_cell(', '.join(s.variants))} |")
+            w(f"| {_cell(s.skill)} | {s.n_postings} | {fmt_pct(s.share)} | {_cell(', '.join(s.variants))} |")
     else:
         w("No skills were extracted.")
     w("")
@@ -159,7 +163,7 @@ def render_markdown(brief: MarketBrief) -> str:
     c = rn.confidence_rules
     w(f"- **Confidence rules:** High = at least {c.high_min_support} supporting postings and good data quality; "
       f"Medium = at least {c.medium_min_support}, or High-sized evidence with limited quality; Low = fewer. "
-      f"Limited quality = estimated salaries, salary middle-50% wider than {c.max_relative_iqr:.0%} of the median, "
-      f"or skills found in under {c.min_skill_coverage:.0%} of postings.")
+      f"Limited quality = estimated salaries, salary middle-50% wider than {fmt_pct(c.max_relative_iqr)} of the median, "
+      f"or skills found in under {fmt_pct(c.min_skill_coverage)} of postings.")
     w("")
     return "\n".join(out)

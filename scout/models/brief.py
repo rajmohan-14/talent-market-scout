@@ -44,6 +44,11 @@ class _Evidence(BaseModel):
 class Insight(_Evidence):
     id: str
     dimension: Literal["demand", "compensation", "skills"]
+    derived_from: list[str] = Field(
+        min_length=1,
+        description="Statistics this insight is computed from, e.g. 'skill:SQL', "
+                    "'salary_group:employer_disclosed/INR/annual'. Its posting ids must equal theirs.",
+    )
     kind: Literal["observed", "calculated"] = Field(
         description="observed = read directly off postings (e.g. employer names); calculated = a statistic"
     )
@@ -218,6 +223,74 @@ class MarketBrief(BaseModel):
         refs["evidence"] = [e.id for e in self.evidence]
         return refs
 
+    def resolve_ref(self, ref: str) -> list[str]:
+        """Posting ids behind a statistic reference used in Insight.derived_from."""
+        st = self.statistics
+        kind, _, arg = ref.partition(":")
+        if ref == "all_postings":
+            return st.posting_ids
+        if ref == "recent_30d":
+            return st.demand.recent_30d_ids
+        if ref == "salary_disclosed":
+            return st.salary.disclosed_ids
+        if kind == "employer":
+            for e in st.demand.top_employers:
+                if e.name == arg:
+                    return e.posting_ids
+        elif kind == "salary_group":
+            for g in st.salary.groups:
+                if f"{g.source}/{g.currency}/{g.period}" == arg:
+                    return g.posting_ids
+        elif kind == "skill":
+            for sk in st.skills.skills:
+                if sk.skill == arg:
+                    return sk.posting_ids
+        raise ValueError(f"unknown statistic reference {ref!r}")
+
+    def claim_ids(self) -> dict[str, set[str]]:
+        """Claim name (as used in EvidencePosting.supports) -> its supporting ids."""
+        claims = {i.id: set(i.supporting_posting_ids) for i in self.insights}
+        claims["title"] = set(self.recommendations.job_title.supporting_posting_ids)
+        if self.recommendations.salary_band:
+            claims["salary band"] = set(self.recommendations.salary_band.supporting_posting_ids)
+        return claims
+
+    def _check_relevance(self) -> None:
+        """Each claim's ids must be exactly the ids of the statistic it comes from."""
+        st = self.statistics
+        for ins in self.insights:
+            expected: set[str] = set()
+            for ref in ins.derived_from:
+                expected |= set(self.resolve_ref(ref))
+            if set(ins.supporting_posting_ids) != expected:
+                raise ValueError(f"insight {ins.id}: supporting ids do not match its source statistics {ins.derived_from}")
+
+        band = self.recommendations.salary_band
+        if band is not None:
+            match = [g for g in st.salary.groups if g.source == "employer_disclosed"
+                     and g.currency == band.currency and g.period == band.period]
+            if not match or set(match[0].posting_ids) != set(band.supporting_posting_ids):
+                raise ValueError("salary band ids must equal an employer-disclosed salary group with the same currency and period")
+            if (band.low, band.high) != (match[0].p25, match[0].p75):
+                raise ValueError("salary band must be the middle 50% (p25-p75) of its salary group")
+
+        skill_stats = {sk.skill: sk for sk in st.skills.skills}
+        for rec in self.recommendations.top_skills:
+            sk = skill_stats.get(rec.skill)
+            if sk is None or set(sk.posting_ids) != set(rec.supporting_posting_ids) or sk.share != rec.share:
+                raise ValueError(f"skill recommendation {rec.skill!r} does not match its skill statistic")
+
+        if set(self.hiring_outlook.supporting_posting_ids) != set(st.posting_ids):
+            raise ValueError("hiring outlook must be based on all analysed postings")
+
+        claims = self.claim_ids()
+        for ev in self.evidence:
+            for claim in ev.supports:
+                if claim not in claims:
+                    raise ValueError(f"evidence {ev.id} supports unknown claim {claim!r}")
+                if ev.id not in claims[claim]:
+                    raise ValueError(f"evidence {ev.id} is not among the postings behind claim {claim!r}")
+
     @model_validator(mode="after")
     def _traceable(self) -> "MarketBrief":
         known = set(self.run_notes.analysed_posting_ids)
@@ -240,4 +313,5 @@ class MarketBrief(BaseModel):
                     f"insight {ins.id}: confidence {ins.confidence} breaks the rules "
                     f"(support {ins.support_count}, quality {ins.data_quality} -> {expected})"
                 )
+        self._check_relevance()
         return self

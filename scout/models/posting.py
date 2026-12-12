@@ -24,8 +24,8 @@ class Salary(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    min: float | None = Field(None, gt=0)
-    max: float | None = Field(None, gt=0)
+    min: float | None = Field(None, gt=0, allow_inf_nan=False)
+    max: float | None = Field(None, gt=0, allow_inf_nan=False)
     currency: str | None = Field(None, description="ISO 4217 code; None = unknown")
     period: SalaryPeriod = Field(
         "unknown", description="Set only from explicit data; never inferred from magnitude"

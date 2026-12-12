@@ -145,7 +145,11 @@ def test_same_content_with_identical_description_is_a_duplicate():
     b = posting("b", description="  analyse SALES data. ", company="ACME")
     kept, rep = dedupe([a, b])
     assert [p.id for p in kept] == ["SYN-a"]
-    assert rep.duplicates[0].model_dump() == {"duplicate_id": "SYN-b", "kept_id": "SYN-a", "reason": "same_content"}
+    assert rep.duplicates[0].model_dump() == {
+        "duplicate_id": "SYN-b", "kept_id": "SYN-a", "reason": "same_content",
+        "filled_fields": [], "conflicting_fields": ["company", "description"],  # first copy's values kept
+    }
+    assert kept[0].company == "Acme Pvt. Ltd."
 
 
 def test_identical_openings_without_description_are_kept():
