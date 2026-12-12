@@ -150,7 +150,7 @@ def test_convention_can_be_disabled():
     assert convention_assumption("in", s) is None
 
 
-@pytest.mark.parametrize("country", ["us", "gb", "au"])
+@pytest.mark.parametrize("country", ["gb", "au", "ca"])
 def test_convention_does_not_leak_to_other_countries(country):
     p, outcome = map_job(raw(salary_min=50000, salary_max=70000), country, Settings())
     assert (p.salary.source, p.salary.period, p.salary.currency) == ("employer_disclosed", "unknown", None)
@@ -161,7 +161,7 @@ def test_convention_does_not_leak_to_other_countries(country):
 def test_unknown_period_salaries_are_excluded_from_statistics():
     postings, _ = map_response({"results": [raw(id=str(i), description=f"Distinct snippet {i}…",
                                                 salary_min=50000, salary_max=70000) for i in range(3)]},
-                               "us", Settings())
+                               "gb", Settings())
     sa = analyse_market(postings, datetime(2026, 12, 12, tzinfo=timezone.utc)).salary
     assert sa.groups == [] and len(sa.disclosed_ids) == 3
     assert {x.reason for x in sa.excluded} == {"unknown_currency"}
@@ -170,7 +170,7 @@ def test_unknown_period_salaries_are_excluded_from_statistics():
 def test_assumption_text_separates_period_and_currency_evidence():
     text = convention_assumption("in", Settings())
     assert "4/4" in text and "2/4" in text and "inferred" in text
-    assert "not an official Adzuna guarantee" in text and "Predicted salaries are not covered" in text
+    assert "not an official Adzuna guarantee" in text and "predicted salaries are not covered" in text
 
 
 # --- robustness and tracking ---------------------------------------------------
@@ -190,3 +190,62 @@ def test_tracking_parameters_and_adref_removed():
     assert p.url == "https://www.adzuna.in/details/1"
     assert "SECRETAPPID" not in dumped and "adref" not in dumped and "eyJ.tok.en" not in dumped
     assert strip_tracking(None) is None
+
+
+# --- the observed US convention -------------------------------------------------------
+
+def test_us_disclosed_salary_becomes_annual_usd_with_basis_and_raw_kept():
+    p, outcome = map_job(raw(salary_min=120000, salary_max=150000, salary_is_predicted="0"), "us", Settings())
+    s = p.salary
+    assert (s.period, s.currency, s.source, outcome) == ("annual", "USD", "employer_disclosed", "disclosed_with_convention")
+    assert "salary_min=120000" in s.raw_text and "not an official Adzuna guarantee" in s.basis
+    assert p.raw["salary_min"] == 120000
+
+
+def test_us_predicted_salary_stays_unknown_and_separate():
+    p, outcome = map_job(raw(salary_min=118841.38, salary_max=118841.38, salary_is_predicted="1"), "us", Settings())
+    assert (p.salary.source, p.salary.period, p.salary.currency, outcome) == ("predicted", "unknown", None, "predicted")
+
+
+@pytest.mark.parametrize("flag", ["0", "1"])
+def test_us_missing_salary_values_give_no_salary(flag):
+    p, outcome = map_job(raw(salary_is_predicted=flag), "us", Settings())
+    assert p.salary is None and outcome == "missing"
+
+
+def test_us_convention_disabled_leaves_period_and_currency_unknown():
+    p, _ = map_job(raw(salary_min=120000, salary_max=150000), "us", Settings(use_adzuna_salary_conventions=False))
+    assert (p.salary.period, p.salary.currency) == ("unknown", None)
+    assert convention_assumption("us", Settings(use_adzuna_salary_conventions=False)) is None
+
+
+def test_us_convention_can_be_removed_without_touching_india():
+    custom = Settings()
+    custom.adzuna_salary_conventions.pop("us")
+    us, _ = map_job(raw(salary_min=1, salary_max=2), "us", custom)
+    india, _ = map_job(raw(salary_min=1, salary_max=2), "in", custom)
+    assert us.salary.currency is None and india.salary.currency == "INR"
+    assert "us" in Settings().adzuna_salary_conventions  # default unchanged
+
+
+def test_us_assumption_states_inference_and_coverage():
+    text = convention_assumption("us", Settings())
+    assert "annual USD" in text and "7/7 readable" in text
+    assert "Inferred, not stated" in text and "'USD' is not written" in text
+    assert "7/8 employer-disclosed pages" in text and "1 was unavailable" in text
+    assert "not an official Adzuna guarantee" in text
+
+
+def test_us_statistics_use_only_disclosed_salaries():
+    from datetime import datetime, timezone
+    records = [raw(id=f"d{i}", description=f"d{i}", salary_min=100000 + i * 10000, salary_max=120000 + i * 10000,
+                   salary_is_predicted="0") for i in range(7)]
+    records += [raw(id=f"p{i}", description=f"p{i}", salary_min=90000, salary_max=90000, salary_is_predicted="1")
+                for i in range(5)]
+    postings, _ = map_response({"results": records}, "us", Settings())
+    sa = analyse_market(postings, datetime(2026, 12, 12, tzinfo=timezone.utc)).salary
+    groups = {(g.source, g.currency, g.period): g for g in sa.groups}
+    assert set(groups) == {("employer_disclosed", "USD", "annual")}
+    g = groups[("employer_disclosed", "USD", "annual")]
+    assert g.n_postings == 7 and set(g.posting_ids) == {f"d{i}" for i in range(7)}
+    assert len(sa.predicted_ids) == 5 and {x.posting_id for x in sa.excluded} == {f"p{i}" for i in range(5)}

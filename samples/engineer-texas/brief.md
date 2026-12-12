@@ -1,12 +1,12 @@
 # Talent Market Brief: Software Engineer - Texas
 
-*Generated 12 Dec 2026 17:22 UTC · Source: Adzuna API (cached response) · 50 unique postings analysed*
+*Generated 12 Dec 2026 17:32 UTC · Source: Adzuna API (cached response) · 50 unique postings analysed*
 
 *Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.com)*
 
 ## Summary
 
-Adzuna reports 4082 matching postings for Software Engineer in Texas from the last 30 days; this run analysed 50 unique postings from 21 distinct employers. Salary figures are present, but their currency and pay period are not verified for this country, so no pay statistics are given. The most requested skills are C++ (33%), Machine Learning (33%) and Communication (21%).
+Adzuna reports 4082 matching postings for Software Engineer in Texas from the last 30 days; this run analysed 50 unique postings from 21 distinct employers. Employer-disclosed pay from 8 postings puts the middle 50% at USD 149,375 - 207,500 per year. The most requested skills are C++ (33%), Machine Learning (33%) and Communication (21%).
 
 ## Hiring outlook: **Competitive**
 
@@ -24,21 +24,26 @@ How the label is chosen: Directional demand-side rule: Hard to fill = Adzuna rep
 | I2 | 50 of 50 dated postings (100%) were posted in the 30 days before 12 Dec 2026. | calculated | **High** | 50 of 50 |
 | I3 | Top hiring employers by posting count: DataAnnotation (8), Housecall Pro (6), dbt Labs (4), IBM (4) and Judge Group, Inc. (4). | observed | **Medium** | 26 of 50 |
 | I4 | 8 of 50 postings (16%) disclose an employer salary. | calculated | **Low** | 8 of 50 |
-| I5 | C++ is requested in 8 of 24 postings with extracted skills (33%). ⚠ Skills were found in only 24 of 50 postings (48%). | calculated | **Low** | 8 of 24 |
-| I6 | Machine Learning is requested in 8 of 24 postings with extracted skills (33%). ⚠ Skills were found in only 24 of 50 postings (48%). | calculated | **Low** | 8 of 24 |
-| I7 | Communication is requested in 5 of 24 postings with extracted skills (21%). ⚠ Skills were found in only 24 of 50 postings (48%). | calculated | **Low** | 5 of 24 |
+| I5 | Median employer-disclosed pay is USD 188,000 per year, middle 50% USD 149,375 - 207,500, from 8 postings. | calculated | **Low** | 8 of 50 |
+| I6 | C++ is requested in 8 of 24 postings with extracted skills (33%). ⚠ Skills were found in only 24 of 50 postings (48%). | calculated | **Low** | 8 of 24 |
+| I7 | Machine Learning is requested in 8 of 24 postings with extracted skills (33%). ⚠ Skills were found in only 24 of 50 postings (48%). | calculated | **Low** | 8 of 24 |
+| I8 | Communication is requested in 5 of 24 postings with extracted skills (21%). ⚠ Skills were found in only 24 of 50 postings (48%). | calculated | **Low** | 5 of 24 |
 
 ## Recommendations
 
 - **Job title:** Software Engineer - Most common title: 6 of 50 postings use it.
-- **Salary band:** not recommended - 8 postings disclose an employer salary, but the currency and pay period of these figures are not verified for this country, so they are kept out of the statistics.
+- **Salary band:** USD 149,375 - 207,500 per year (confidence Low). Middle 50% of 8 employer-disclosed USD salaries (per year).
 - **Lead the job description with:** C++ (8 postings, 33%), Machine Learning (8 postings, 33%), Communication (5 postings, 21%), Java (3 postings, 13%), Python (3 postings, 13%)
 
 ## Compensation detail
 
 8 of 50 postings disclose an employer salary; 42 have only a jobs-API estimate; 0 have no salary.
 
-Excluded from statistics (unknown currency): 50 salaries, e.g. `5996272986`, `5996272974`, `5996272946`, `5996272924`, `5992738610` +45 more. Full list in brief.json.
+| Source | Currency | Period | Postings | Median | Middle 50% | Range |
+|---|---|---|---|---|---|---|
+| Employer-disclosed | USD | annual | 8 | 188,000 | 149,375 - 207,500 | 135,000 - 230,000 |
+
+Excluded from statistics (unknown currency): 42 salaries, e.g. `5992738610`, `5977636638`, `5982898102`, `5983535988`, `5989969751` +37 more. Full list in brief.json.
 
 Rules: Currencies are never converted. Monthly salaries converted to annual (x12). Hourly, daily and weekly pay are reported separately, never converted.
 
@@ -73,18 +78,18 @@ Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.
 
 | Posting | Title | Employer | Location | Salary | Supports |
 |---|---|---|---|---|---|
-| [`5996272986`](https://www.adzuna.com/land/ad/5996272986) | Confluent - Staff Software Engineer - Infrastructure | IBM | Dallas, Texas | ? 161,000 - 299,000 (period unknown), employer-disclosed | I1, I2, I4 |
-| [`5996272974`](https://www.adzuna.com/land/ad/5996272974) | Confluent - Staff Software Engineer - Infrastructure | IBM | Austin, Travis County | ? 161,000 - 299,000 (period unknown), employer-disclosed | I1, I2, I4 |
-| [`5996272946`](https://www.adzuna.com/land/ad/5996272946) | Confluent Senior Software Engineer II, Secure Compute | IBM | Austin, Travis County | ? 131,000 - 245,000 (period unknown), employer-disclosed | I1, I2, I4 |
-| [`5992738610`](https://www.adzuna.com/land/ad/5992738610) | Full Stack Software Engineer (part-time work from home) - AI Trainer | DataAnnotation | Addison, Dallas | ? 82,922 - 82,922 (period unknown), estimate (not employer-disclosed) | I3, I6 |
-| [`5977636638`](https://www.adzuna.com/land/ad/5977636638) | Full Stack Software Engineer (part-time work from home) - AI Trainer | DataAnnotation | Dallas, Texas | ? 83,683 - 83,683 (period unknown), estimate (not employer-disclosed) | I3, I6 |
-| [`5982898102`](https://www.adzuna.com/land/ad/5982898102) | Mobile Software Engineer (part time work from home) - AI Trainer | DataAnnotation | Georgetown, Williamson County | ? 82,447 - 82,447 (period unknown), estimate (not employer-disclosed) | I3, I6 |
-| [`5994422570`](https://www.adzuna.com/land/ad/5994422570) | Principal Software Engineer | Jobot | Austin, Travis County | ? 175,000 - 225,000 (period unknown), employer-disclosed | I5 |
-| [`5998542776`](https://www.adzuna.com/land/ad/5998542776) | Software Engineer | Apex Systems | Fort Worth, Tarrant County | ? 118,841 - 118,841 (period unknown), estimate (not employer-disclosed) | I5 |
-| [`5996789173`](https://www.adzuna.com/land/ad/5996789173) | Flight Software Engineer | Actalent | Trammells, Harris County | ? 118,779 - 118,779 (period unknown), estimate (not employer-disclosed) | I5 |
-| [`5998828794`](https://www.adzuna.com/land/ad/5998828794) | Software Engineer | Judge Group, Inc. | Fort Worth, Tarrant County | ? 254,390 - 254,390 (period unknown), estimate (not employer-disclosed) | I7 |
-| [`5989975507`](https://www.adzuna.com/land/ad/5989975507) | Wireless Software Engineer | Congensys Corp. | Bee Cave, Travis County | ? 96,039 - 96,039 (period unknown), estimate (not employer-disclosed) | I7 |
-| [`5989975869`](https://www.adzuna.com/land/ad/5989975869) | Wireless Software Engineer | Texnere Americas Inc | Millheim, Austin County | ? 99,176 - 99,176 (period unknown), estimate (not employer-disclosed) | I7 |
+| [`5996272986`](https://www.adzuna.com/land/ad/5996272986) | Confluent - Staff Software Engineer - Infrastructure | IBM | Dallas, Texas | USD 161,000 - 299,000 per year, employer-disclosed | I1, I2, I4, I5, salary band |
+| [`5996272974`](https://www.adzuna.com/land/ad/5996272974) | Confluent - Staff Software Engineer - Infrastructure | IBM | Austin, Travis County | USD 161,000 - 299,000 per year, employer-disclosed | I1, I2, I4, I5, salary band |
+| [`5996272946`](https://www.adzuna.com/land/ad/5996272946) | Confluent Senior Software Engineer II, Secure Compute | IBM | Austin, Travis County | USD 131,000 - 245,000 per year, employer-disclosed | I1, I2, I4, I5, salary band |
+| [`5992738610`](https://www.adzuna.com/land/ad/5992738610) | Full Stack Software Engineer (part-time work from home) - AI Trainer | DataAnnotation | Addison, Dallas | ? 82,922 - 82,922 (period unknown), estimate (not employer-disclosed) | I3, I7 |
+| [`5977636638`](https://www.adzuna.com/land/ad/5977636638) | Full Stack Software Engineer (part-time work from home) - AI Trainer | DataAnnotation | Dallas, Texas | ? 83,683 - 83,683 (period unknown), estimate (not employer-disclosed) | I3, I7 |
+| [`5982898102`](https://www.adzuna.com/land/ad/5982898102) | Mobile Software Engineer (part time work from home) - AI Trainer | DataAnnotation | Georgetown, Williamson County | ? 82,447 - 82,447 (period unknown), estimate (not employer-disclosed) | I3, I7 |
+| [`5994422570`](https://www.adzuna.com/land/ad/5994422570) | Principal Software Engineer | Jobot | Austin, Travis County | USD 175,000 - 225,000 per year, employer-disclosed | I6 |
+| [`5998542776`](https://www.adzuna.com/land/ad/5998542776) | Software Engineer | Apex Systems | Fort Worth, Tarrant County | ? 118,841 - 118,841 (period unknown), estimate (not employer-disclosed) | I6 |
+| [`5996789173`](https://www.adzuna.com/land/ad/5996789173) | Flight Software Engineer | Actalent | Trammells, Harris County | ? 118,779 - 118,779 (period unknown), estimate (not employer-disclosed) | I6 |
+| [`5998828794`](https://www.adzuna.com/land/ad/5998828794) | Software Engineer | Judge Group, Inc. | Fort Worth, Tarrant County | ? 254,390 - 254,390 (period unknown), estimate (not employer-disclosed) | I8 |
+| [`5989975507`](https://www.adzuna.com/land/ad/5989975507) | Wireless Software Engineer | Congensys Corp. | Bee Cave, Travis County | ? 96,039 - 96,039 (period unknown), estimate (not employer-disclosed) | I8 |
+| [`5989975869`](https://www.adzuna.com/land/ad/5989975869) | Wireless Software Engineer | Texnere Americas Inc | Millheim, Austin County | ? 99,176 - 99,176 (period unknown), estimate (not employer-disclosed) | I8 |
 
 ## Run notes
 
@@ -99,12 +104,13 @@ Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.
 - **Assumptions:**
   - Request interpreted with structured output from the intake model; every field checked in Python.
   - Country 'us' inferred from location 'Texas' (not stated in the request).
+  - Adzuna 'us' employer-disclosed salaries treated as annual USD: an observed, configurable convention (checked 2026-12-12 on 7 postings), not an official Adzuna guarantee. Period: Explicitly observed on 7/7 readable adzuna.com job pages of employer-disclosed postings ('$... per year'); all seven ranges match the API salary_min/salary_max. Currency: Inferred, not stated: the pages show a '$' sign on Adzuna's US website; 'USD' is not written on any of them. Coverage: 7/8 employer-disclosed pages from one search were readable; 1 was unavailable (HTTP 429 rate limit on adzuna.com). Adzuna-predicted salaries are not covered and stay out of employer-disclosed statistics.
 - **Limitations:**
   - Some postings came from a cached Adzuna response captured at 2026-12-12T17:21:03+00:00.
   - Skills are counted only when a known skill name literally appears in Adzuna's ~500-character description snippet; skills outside the known list or beyond the snippet's cut-off are not counted.
   - Postings show employer demand only; candidate supply is not observed, so the hiring outlook is a demand-side heuristic.
-  - 16% of postings disclose an employer salary; 0 postings had a known currency and period.
+  - 16% of postings disclose an employer salary; 8 postings had a known currency and period.
   - 42 postings carry only a jobs-API salary estimate; these are reported separately and never used for the salary band.
-  - 50 salaries excluded from statistics: unknown currency.
+  - 42 salaries excluded from statistics: unknown currency.
   - No skills were found in 26 postings.
 - **Confidence rules:** High = at least 30 supporting postings and good data quality; Medium = at least 10, or High-sized evidence with limited quality; Low = fewer. Limited quality = estimated salaries, salary middle-50% wider than 60% of the median, or skills found in under 50% of postings.

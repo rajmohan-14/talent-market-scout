@@ -153,10 +153,10 @@ def test_attribution_present_only_for_live_data():
 
 def test_unverified_country_salaries_are_explained_not_called_too_few():
     batch = [raw_job(f"u{i}", title="Software Engineer", salary=(100000, 150000)) for i in range(8)]
-    for b in batch:
-        b["location"] = {"display_name": "Austin, Texas", "area": ["US", "Texas", "Austin"]}
+    for b in batch:  # gb has no verified salary convention
+        b["location"] = {"display_name": "London", "area": ["UK", "London"]}
     graph, _ = make_graph([batch, [], []])
-    graph.invoke({"request": "Software Engineer, Austin"}, cfg("us-sal"))
+    graph.invoke({"request": "Software Engineer, London"}, cfg("us-sal"))
     state = graph.get_state(cfg("us-sal")).values
     b = state["brief"]
     assert "not verified for this country" in b["summary"]

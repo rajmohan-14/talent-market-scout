@@ -182,4 +182,5 @@ def convention_assumption(country: str, settings: Settings) -> str | None:
     return (f"Adzuna '{country}' employer-disclosed salaries treated as {c.period} {c.currency}: an observed, "
             f"configurable convention (checked {c.verified_on} on {len(c.verified_posting_ids)} postings), "
             f"not an official Adzuna guarantee. Period: {c.period_evidence} Currency: {c.currency_evidence} "
-            "Predicted salaries are not covered.")
+            + (f"Coverage: {c.coverage} " if c.coverage else "")
+            + "Adzuna-predicted salaries are not covered and stay out of employer-disclosed statistics.")

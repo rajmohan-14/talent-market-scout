@@ -92,6 +92,8 @@ class AdzunaSalaryConvention(BaseModel):
     currency_evidence: str
     verified_on: str
     verified_posting_ids: list[str]
+    coverage: str = ""  # how much of the available evidence could actually be checked
+    evidence_file: str | None = None
 
 
 DEFAULT_ADZUNA_CONVENTIONS: dict[str, AdzunaSalaryConvention] = {
@@ -104,6 +106,21 @@ DEFAULT_ADZUNA_CONVENTIONS: dict[str, AdzunaSalaryConvention] = {
                            "lakh-denominated displays ('lacs/annum') on the India endpoint."),
         verified_on="2026-12-12",
         verified_posting_ids=["5955041425", "5918133861", "1712428599", "2853927974"],
+        coverage="4/4 employer-disclosed postings from one search checked.",
+    ),
+    "us": AdzunaSalaryConvention(
+        period="annual",
+        currency="USD",
+        period_evidence=("Explicitly observed on 7/7 readable adzuna.com job pages of employer-disclosed postings "
+                         "('$... per year'); all seven ranges match the API salary_min/salary_max."),
+        currency_evidence=("Inferred, not stated: the pages show a '$' sign on Adzuna's US website; 'USD' is not "
+                           "written on any of them."),
+        verified_on="2026-12-12",
+        verified_posting_ids=["5996272986", "5996272974", "5996272946", "5996272924",
+                              "5984561747", "5975947797", "5994422570"],
+        coverage=("7/8 employer-disclosed pages from one search were readable; 1 was unavailable "
+                  "(HTTP 429 rate limit on adzuna.com)."),
+        evidence_file="docs/evidence/us_salary_page_check_2026-12-12.json",
     ),
 }
 
