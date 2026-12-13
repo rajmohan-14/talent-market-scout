@@ -33,7 +33,7 @@ def test_clarification_lifecycle_end_to_end():
     resumed_path = [node for upd in graph.stream(
         Command(resume={"role": "Software Engineer", "location": "Austin"}), cfg("life"), stream_mode="updates")
         for node in upd]
-    assert resumed_path == ["ask_user", "intake", "plan_search", "fetch", "analyse", "write_brief"]
+    assert resumed_path == ["ask_user", "intake", "plan_search", "fetch", "prepare_analysis", "extract_skills", "analyse", "write_brief"]
     country, params = client.calls[0]
     assert (country, params["what"], params["where"]) == ("us", "Software Engineer", "Austin")
 

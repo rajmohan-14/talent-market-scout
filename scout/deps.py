@@ -26,5 +26,7 @@ class Dependencies:
     search_tool: BaseTool  # the search_jobs @tool
     llm: Any | None = None  # chat model with bind_tools(); None -> planned arguments are used
     intake_llm: Any | None = None  # chat model with with_structured_output(); None -> rule-based intake
+    skills_llm: Any | None = None  # batched skill extraction; None -> rule-based matching
+    skills_fallback_llm: Any | None = None  # tried when skills_llm fails or returns malformed output
     data_origin: str = "live"  # "live" | "synthetic_fixture"
     now: Callable[[], datetime] = field(default=_utc_now)

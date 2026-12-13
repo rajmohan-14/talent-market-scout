@@ -46,6 +46,8 @@ class BriefContext:
     reported_total: int | None = None  # Adzuna's reported match count for the requested search
     relevance_exclusions: list[dict] = field(default_factory=list)  # {posting_id, title, reason}
     attribution: str | None = None
+    skill_extraction: dict | None = None  # batch summary from extract_skills
+    skill_quality_notes: list[str] = field(default_factory=list)  # e.g. failed batches -> limited quality
 
 
 def money(v: float) -> str:
@@ -154,6 +156,7 @@ class _Builder:
         coverage = sk.postings_with_skills / self.n if self.n else 0
         notes = ([f"Skills were found in only {sk.postings_with_skills} of {pl(self.n, 'posting')} ({fmt_pct(coverage)})."]
                  if coverage < self.cfg.confidence.min_skill_coverage else [])
+        notes += list(self.ctx.skill_quality_notes)
         for st in sk.skills[:top_n]:
             self._add("skills", "calculated",
                       f"{st.skill} is requested in {st.n_postings} of {pl(sk.postings_with_skills, 'posting')} "
@@ -299,6 +302,7 @@ def build_brief(stats: MarketStatistics, postings: list[JobPosting], ctx: BriefC
         request=ctx.request, data_source=ctx.data_source, generated_at=ctx.generated_at,
         attribution=ctx.attribution, adzuna_reported_total=ctx.reported_total,
         relevance_exclusions=[RelevanceExclusion(**x) for x in ctx.relevance_exclusions],
+        skill_extraction=ctx.skill_extraction,
         questions_and_answers=[QA(**qa) for qa in ctx.questions_and_answers],
         search_log=[SearchAttempt(**e) for e in ctx.search_log],
         postings_fetched=ctx.postings_fetched,

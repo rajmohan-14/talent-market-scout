@@ -66,6 +66,7 @@ class SearchLimits(BaseModel):
     min_relevant_postings: int = 20  # below this, the search counts as insufficient
     max_postings: int = 300  # hard cap on postings fetched per run
     analysis_batch_size: int = 50  # postings per LLM extraction batch
+    skill_batch_concurrency: int = 2  # batches in flight at once (Groq free tier: ~8k tokens per batch)
     request_timeout_s: float = 15.0
 
 

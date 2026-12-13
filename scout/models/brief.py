@@ -180,6 +180,7 @@ class RunNotes(BaseModel):
     adzuna_reported_total: int | None = Field(
         None, description="Matches Adzuna REPORTED for the requested search; not counted or verified by this run")
     relevance_exclusions: list[RelevanceExclusion] = Field(default_factory=list)
+    skill_extraction: dict | None = Field(None, description="Batch extraction summary: batches, statuses, failures, rejections")
     generated_at: datetime
     questions_and_answers: list[QA] = Field(default_factory=list)
     search_log: list[SearchAttempt] = Field(default_factory=list)

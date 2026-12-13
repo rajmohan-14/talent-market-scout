@@ -12,8 +12,7 @@ No LLM is involved in either node: every number comes from the postings.
 from __future__ import annotations
 
 from scout.analysis.market import analyse_market
-from scout.analysis.relevance import relevance_reason
-from scout.analysis.skill_extraction import extract_known_skills
+from scout.nodes.skills import merge_skill_batches
 from scout.brief_builder import BriefContext, build_brief
 from scout.deps import Dependencies
 from scout.models.brief import QA, NoResultsReport, SearchAttempt
@@ -23,9 +22,36 @@ from scout.report.markdown import render_markdown, render_no_results
 from scout.sources.adzuna_mapper import convention_assumption
 from scout.state import ScoutState
 
-SKILLS_LIMITATION = ("Skills are counted only when a known skill name literally appears in Adzuna's "
-                     "~500-character description snippet; skills outside the known list or beyond the "
-                     "snippet's cut-off are not counted.")
+SKILLS_RULES_LIMITATION = ("Skills are counted only when a known skill name literally appears in Adzuna's "
+                           "~500-character description snippet; skills outside the known list or beyond the "
+                           "snippet's cut-off are not counted.")
+SKILLS_MODEL_LIMITATION = ("Skills were extracted by the LLM in batches from Adzuna's ~500-character description "
+                           "snippets, plus a fixed list of known skills, and kept only if they literally appear in "
+                           "that posting's text (documented aliases such as Postgres/PostgreSQL allowed; single "
+                           "generic words such as 'analytics' rejected); skills beyond the snippet's cut-off are "
+                           "not counted.")
+
+
+def skills_notes(extraction: dict) -> tuple[str, list[str], list[str]]:
+    """Return (limitation sentence, extra limitations, quality notes that cap skill confidence)."""
+    statuses = extraction.get("statuses", {})
+    used_model = any(k in statuses for k in ("model", "fallback model"))
+    limitation = SKILLS_MODEL_LIMITATION if used_model else SKILLS_RULES_LIMITATION
+    extra, quality = [], []
+    if extraction.get("failed_batches"):
+        idx = ", ".join(str(b["batch_index"] + 1) for b in extraction["failed_batches"])
+        extra.append(f"Skill extraction failed for batch(es) {idx} of {extraction['batches']} "
+                     f"({'; '.join(e for b in extraction['failed_batches'] for e in b['errors'])}); "
+                     "those postings' skills come from rule-based matching.")
+    fallback = extraction.get("rule_fallback_posting_ids", [])
+    if fallback:  # failed batches or postings the model skipped: always lowers skill confidence
+        quality.append(f"Skills for {len(fallback)} posting(s) came from the rule-based fallback, not the model.")
+    if statuses.get("fallback model"):
+        extra.append(f"{statuses['fallback model']} batch(es) used the fallback model after the primary model failed.")
+    if extraction.get("rejected_count"):
+        extra.append(f"{extraction['rejected_count']} model-suggested skill mention(s) were rejected because they "
+                     "do not appear in the posting text (examples in brief.json).")
+    return limitation, extra, quality
 
 
 ADZUNA_DOMAINS = {"in": "https://www.adzuna.in", "gb": "https://www.adzuna.co.uk", "us": "https://www.adzuna.com"}
@@ -37,19 +63,17 @@ def attribution_for(country: str | None) -> str:
 
 
 def analyse(state: ScoutState, deps: Dependencies) -> dict:
-    postings, exclusions = [], []
+    """Merge the batch skill results (in batch order) and run the deterministic statistics."""
+    excluded = {x["posting_id"] for x in state.get("relevance_exclusions", [])}
+    skills_by_id, extraction = merge_skill_batches(state.get("skill_batches", []),
+                                                   deps.settings.search.analysis_batch_size)
+    postings = []
     for raw in state.get("postings", []):
         p = JobPosting.model_validate(raw)
-        if not p.skills_raw:
-            p = p.model_copy(update={"skills_raw": extract_known_skills(p.description)})
+        if p.id in skills_by_id:
+            p = p.model_copy(update={"skills_raw": skills_by_id[p.id]})
         postings.append(p)
-    relevant = []
-    for p in postings:  # conservative: only titles sharing no word with the role are excluded
-        reason = relevance_reason(p.title, state["role"])
-        if reason:
-            exclusions.append({"posting_id": p.id, "title": p.title, "reason": reason})
-        else:
-            relevant.append(p)
+    relevant = [p for p in postings if p.id not in excluded]
     stats = analyse_market(relevant, as_of=deps.now(), salary_rules=deps.settings.salary)
     n, target = len(stats.posting_ids), deps.settings.search.min_relevant_postings
     return {
@@ -59,7 +83,8 @@ def analyse(state: ScoutState, deps: Dependencies) -> dict:
             "target_postings": target,
             "fetch_attempts": len(state.get("search_log", [])),
             "insufficient_data": n < target,
-            "relevance_exclusions": exclusions,
+            "relevance_exclusions": state.get("relevance_exclusions", []),
+            "skill_extraction": extraction,
             "statistics": stats.model_dump(mode="json"),
         },
     }
@@ -120,14 +145,16 @@ def write_brief(state: ScoutState, deps: Dependencies) -> dict:
             assumptions=assumptions, limitations=limitations)
         return {"brief": None, "report_markdown": render_no_results(report)}
 
+    extraction = analysis.get("skill_extraction") or {}
+    skill_limitation, skill_extra, skill_quality = skills_notes(extraction)
     stats = MarketStatistics.model_validate(analysis["statistics"])
     brief = build_brief(stats, postings, BriefContext(
         request=state["request"], role=state["role"], location=location,
         data_origin=deps.data_origin, data_source=source, generated_at=deps.now(),
         postings_fetched=sum(e.get("fetched", 0) for e in log),
         questions_and_answers=[q.model_dump() for q in qa], search_log=log,
-        assumptions=assumptions, extra_limitations=limitations + [SKILLS_LIMITATION],
+        assumptions=assumptions, extra_limitations=limitations + skill_extra + [skill_limitation],
         reported_total=reported_total, relevance_exclusions=analysis.get("relevance_exclusions", []),
-        attribution=attribution,
+        attribution=attribution, skill_extraction=extraction, skill_quality_notes=skill_quality,
     ), deps.settings)
     return {"brief": brief.model_dump(mode="json"), "report_markdown": render_markdown(brief)}

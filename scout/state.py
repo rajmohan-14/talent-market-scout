@@ -89,6 +89,11 @@ class ScoutState(TypedDict, total=False):
     search_log: Annotated[list[SearchLogEntry], operator.add]  # one entry per fetch
     postings: list[dict[str, Any]]  # cumulative unique postings
 
+    # --- Batched skill extraction (Send API) ------------------------------------
+    relevance_exclusions: list[dict[str, Any]]  # {posting_id, title, reason}
+    analysis_batches: list[dict[str, Any]]  # inputs sent to extract_skills, ~50 postings each
+    skill_batches: Annotated[list[dict[str, Any]], operator.add]  # one result per batch, appended in parallel
+
     # --- Outputs -------------------------------------------------------------
     analysis: dict[str, Any]  # summary + MarketStatistics (JSON)
     brief: dict[str, Any] | None  # validated MarketBrief (JSON); None when no postings were found

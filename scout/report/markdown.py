@@ -205,6 +205,13 @@ def render_markdown(brief: MarketBrief) -> str:
         w("- **Excluded as unrelated titles:**")
         for x in rn.relevance_exclusions:
             w(f"  - `{x.posting_id}` {x.title}: {x.reason}")
+    se = rn.skill_extraction
+    if se and se.get("batches"):
+        statuses = ", ".join(f"{v} {k}" for k, v in se["statuses"].items())
+        w(f"- **Skill extraction:** {pl(se['postings'], 'posting')} in {pl(se['batches'], 'batch', 'batches')} of up to "
+          f"{se['batch_size']} ({statuses}); {se['rejected_count']} model suggestion(s) rejected; "
+          f"{se.get('dictionary_added', 0)} added by the known-skill list"
+          + (f"; {len(se['failed_batches'])} batch(es) failed" if se["failed_batches"] else ""))
     if rn.search_log:
         w("- **Search log:**")
         for a in rn.search_log:

@@ -22,7 +22,7 @@ from pathlib import Path
 from scout.config import PROJECT_ROOT, load_settings
 from scout.deps import Dependencies
 from scout.graph import build_graph
-from scout.llm import DEFAULT_MODEL, make_llm
+from scout.llm import DEFAULT_MODEL, make_llm, make_skills_fallback_llm, make_skills_llm
 from scout.runner import pending_questions, resume_run, start_run
 from scout.sources.adzuna_client import AdzunaClient, CallBudget, FetchOutcome
 from scout.sources.adzuna_tool import make_search_jobs_tool
@@ -106,13 +106,16 @@ def main() -> int:
                               settings.adzuna_app_key.get_secret_value(), budget)
     llm = None if args.no_llm else make_llm(settings)
     deps = Dependencies(settings=settings, search_tool=make_search_jobs_tool(client, settings), llm=llm,
-                        intake_llm=llm)
+                        intake_llm=llm,
+                        skills_llm=None if args.no_llm else make_skills_llm(settings),
+                        skills_fallback_llm=None if args.no_llm else make_skills_fallback_llm(settings))
     graph = build_graph(deps)
     thread_id = f"run-{uuid.uuid4().hex[:8]}"
 
-    result = start_run(graph, request, thread_id)
+    limit = settings.search.skill_batch_concurrency
+    result = start_run(graph, request, thread_id, max_concurrency=limit)
     while (payload := pending_questions(graph, thread_id)) is not None:
-        result = resume_run(graph, thread_id, ask(payload))
+        result = resume_run(graph, thread_id, ask(payload), max_concurrency=limit)
 
     print("\n" + result["report_markdown"])
     calls = budget.used() - used_before

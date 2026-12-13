@@ -17,8 +17,11 @@ class NoPendingQuestionError(RuntimeError):
     """Raised when resuming a thread that is not waiting for clarification."""
 
 
-def _config(thread_id: str) -> dict:
-    return {"configurable": {"thread_id": thread_id}}
+def _config(thread_id: str, max_concurrency: int | None = None) -> dict:
+    config: dict = {"configurable": {"thread_id": thread_id}}
+    if max_concurrency:
+        config["max_concurrency"] = max_concurrency  # caps parallel Send batches (LLM rate limits)
+    return config
 
 
 def pending_questions(graph, thread_id: str) -> dict | None:
@@ -30,14 +33,14 @@ def pending_questions(graph, thread_id: str) -> dict | None:
     return None
 
 
-def start_run(graph, request: str, thread_id: str) -> dict[str, Any]:
-    return graph.invoke({"request": request}, _config(thread_id))
+def start_run(graph, request: str, thread_id: str, max_concurrency: int | None = None) -> dict[str, Any]:
+    return graph.invoke({"request": request}, _config(thread_id, max_concurrency))
 
 
-def resume_run(graph, thread_id: str, answers: Any) -> dict[str, Any]:
+def resume_run(graph, thread_id: str, answers: Any, max_concurrency: int | None = None) -> dict[str, Any]:
     if pending_questions(graph, thread_id) is None:
         raise NoPendingQuestionError(
             f"Thread '{thread_id}' is not waiting for answers; "
             "resume with the thread_id of the paused run."
         )
-    return graph.invoke(Command(resume=answers), _config(thread_id))
+    return graph.invoke(Command(resume=answers), _config(thread_id, max_concurrency))

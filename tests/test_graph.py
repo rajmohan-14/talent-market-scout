@@ -14,7 +14,7 @@ from tests.graph_helpers import cfg, make_graph, nodes_visited
 def test_clear_request_skips_clarification():
     graph, client = make_graph([25])
     path = nodes_visited(graph, {"request": "Data Analyst, Bangalore"}, "t-clear")
-    assert path == ["intake", "plan_search", "fetch", "analyse", "write_brief"]
+    assert path == ["intake", "plan_search", "fetch", "prepare_analysis", "extract_skills", "analyse", "write_brief"]
     state = graph.get_state(cfg("t-clear")).values
     assert (state["role"], state["location"], state["country"]) == ("Data Analyst", "Bangalore", "in")
     assert state.get("clarification_rounds", 0) == 0
@@ -96,8 +96,8 @@ def test_enough_postings_first_time_means_no_broadening():
 def test_too_few_postings_broadens_twice_title_then_location():
     graph, client = make_graph([5, 5, 5])
     path = nodes_visited(graph, {"request": "Senior Data Analyst, Bangalore"}, "t-thin")
-    assert path == ["intake", "plan_search", "fetch", "broaden", "fetch",
-                    "broaden", "fetch", "analyse", "write_brief"]
+    assert path == ["intake", "plan_search", "fetch", "broaden", "fetch", "broaden", "fetch",
+                    "prepare_analysis", "extract_skills", "analyse", "write_brief"]
     log = graph.get_state(cfg("t-thin")).values["search_log"]
     assert [c[1]["what"] for c in client.calls] == ["Senior Data Analyst", "Data Analyst", "Data Analyst"]
     assert [c[1].get("where") for c in client.calls] == ["Bangalore", "Bangalore", None]  # last = whole country

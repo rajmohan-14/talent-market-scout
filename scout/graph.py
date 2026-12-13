@@ -1,6 +1,7 @@
 """Builds the Talent Market Scout StateGraph.
 
-    START -> intake --(clear?)--> plan_search -> fetch --(enough?)--> analyse -> write_brief -> END
+    START -> intake --(clear?)--> plan_search -> fetch --(enough?)--> prepare_analysis
+             --Send x N--> extract_skills (parallel) --> analyse -> write_brief -> END
                ^         | no                    ^         | no, retries left
                |         v                       |         v
            ask_user <- generate_questions        +----- broaden
@@ -24,6 +25,7 @@ from scout.nodes.brief import analyse, write_brief
 from scout.nodes.clarify import ask_user, generate_questions
 from scout.nodes.intake import intake
 from scout.nodes.search import broaden, fetch, plan_search
+from scout.nodes.skills import dispatch_batches, extract_skills, prepare_analysis
 from scout.state import ScoutState
 
 
@@ -53,6 +55,8 @@ def build_graph(deps: Dependencies, checkpointer: BaseCheckpointSaver | None = N
     g.add_node("plan_search", partial(plan_search, settings=s))
     g.add_node("fetch", partial(fetch, deps=deps))  # model-driven search_jobs tool call
     g.add_node("broaden", broaden)
+    g.add_node("prepare_analysis", partial(prepare_analysis, deps=deps))  # relevance + batches of 50
+    g.add_node("extract_skills", partial(extract_skills, deps=deps))  # one run per Send (parallel)
     g.add_node("analyse", partial(analyse, deps=deps))
     g.add_node("write_brief", partial(write_brief, deps=deps))
 
@@ -68,9 +72,12 @@ def build_graph(deps: Dependencies, checkpointer: BaseCheckpointSaver | None = N
     g.add_conditional_edges(
         "fetch",
         partial(route_after_fetch, limits=s.search),
-        {"broaden": "broaden", "analyse": "analyse"},
+        {"broaden": "broaden", "analyse": "prepare_analysis"},
     )
     g.add_edge("broaden", "fetch")
+    # Fan-out: one Send("extract_skills", batch) per batch; fan-in: analyse runs once after all of them.
+    g.add_conditional_edges("prepare_analysis", dispatch_batches, ["extract_skills", "analyse"])
+    g.add_edge("extract_skills", "analyse")
     g.add_edge("analyse", "write_brief")
     g.add_edge("write_brief", END)
 
