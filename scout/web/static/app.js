@@ -158,12 +158,32 @@
 
   // ---------- run lifecycle ----------
   function attachRun(run) {
-    S.threadId = run.thread_id;
+    S.threadId = run.thread_id;  // set first, so route() sees this run as already attached
     S.postings = null; S.postingsFor = null; S.renderedFinal = null;
-    history.replaceState(null, "", `#run=${encodeURIComponent(run.thread_id)}`);
+    navigate(`#run=${encodeURIComponent(run.thread_id)}`);
     setView("research");
     renderRun(run);
     schedulePoll(run);
+  }
+
+  // ---------- routing ----------
+  // The URL hash decides the view: "#examples", "#run=<thread_id>", or anything else for Research.
+  // navigate() adds a history entry, so back/forward and hand-edited hashes all go through route().
+  function navigate(hash) {
+    if (location.hash !== hash) location.hash = hash;  // fires "hashchange" -> route()
+  }
+
+  function route() {
+    const hash = location.hash;
+    if (hash === "#examples") return setView("examples");
+    setView("research");
+    const m = hash.match(/^#run=(.+)$/);
+    if (!m) return;
+    const id = decodeURIComponent(m[1]);
+    if (id === S.threadId && S.run) return;  // already showing this run
+    clearTimeout(S.pollTimer);
+    S.threadId = id; S.run = null; S.postings = null; S.renderedFinal = null;
+    poll();  // re-attach to a run this server still holds (404 -> explained)
   }
 
   function schedulePoll(run) {
@@ -797,29 +817,23 @@
     $("#research-form").addEventListener("submit", onSubmit);
     FIELDS.forEach((f) => $(`#${f}`).addEventListener("input", () => setFieldError(f, "")));
     $$(".tab").forEach((t) => t.addEventListener("click", () => {
-      setView(t.dataset.view);
-      if (t.dataset.view === "examples") history.replaceState(null, "", "#examples");
-      else history.replaceState(null, "", S.threadId ? `#run=${encodeURIComponent(S.threadId)}` : "#");
+      if (t.dataset.view === "examples") navigate("#examples");
+      else navigate(S.threadId ? `#run=${encodeURIComponent(S.threadId)}` : "#research");
     }));
     document.addEventListener("click", (ev) => {
       const t = ev.target.closest("[data-action],[data-goto],[data-sample]");
       if (!t) return;
       if (t.dataset.action === "reset") resetRun();
-      if (t.dataset.goto) { setView(t.dataset.goto); history.replaceState(null, "", "#examples"); }
+      if (t.dataset.goto) navigate(`#${t.dataset.goto}`);
       if (t.dataset.sample) showSample(t.dataset.sample);
     });
     $("#drawer-close").addEventListener("click", closeDrawer);
     $("#drawer-backdrop").addEventListener("click", closeDrawer);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#drawer").hidden) closeDrawer(); });
 
+    window.addEventListener("hashchange", route);
     loadStatus();
-    const m = location.hash.match(/^#run=(.+)$/);
-    if (m) {
-      S.threadId = decodeURIComponent(m[1]);
-      poll();  // re-attach to a run this server still holds (404 -> explained)
-    } else if (location.hash === "#examples") {
-      setView("examples");
-    }
+    route();
   }
   init();
 })();

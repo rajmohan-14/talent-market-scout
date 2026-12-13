@@ -284,3 +284,80 @@ def test_mobile_layout_has_no_horizontal_overflow(browser, base_url):
     ctx.close()
     assert overflow <= 0 and overflow_live <= 0
     assert height < 9000  # stacked insights + paginated postings keep the page readable
+
+
+# --- routing: the URL hash decides the view (direct edits, back/forward) ---------------------
+
+def visible_view(page):
+    return "examples" if page.is_visible("#view-examples") else "research" if page.is_visible("#view-research") else None
+
+
+def test_direct_hash_changes_in_an_open_tab_switch_views(page, base_url):
+    page.goto(base_url)
+    page.wait_for_selector("#empty-state")
+    page.evaluate("location.hash = 'examples'")
+    page.wait_for_selector(".example-flag")
+    assert visible_view(page) == "examples" and page.get_attribute("#tab-examples", "aria-selected") == "true"
+    page.evaluate("location.hash = 'research'")
+    page.wait_for_selector("#empty-state")
+    assert visible_view(page) == "research" and page.get_attribute("#tab-research", "aria-selected") == "true"
+
+
+def test_back_and_forward_move_between_research_and_examples(page, base_url):
+    page.goto(base_url)
+    page.wait_for_selector("#empty-state")
+    page.click("#tab-examples")
+    page.wait_for_selector(".example-flag")
+    assert page.evaluate("location.hash") == "#examples"
+    page.go_back()
+    page.wait_for_selector("#empty-state")
+    assert visible_view(page) == "research"
+    page.go_forward()
+    page.wait_for_selector(".example-flag")
+    assert visible_view(page) == "examples"
+    page.click("#tab-research")
+    page.wait_for_selector("#empty-state")  # the view follows the hashchange event
+    assert page.evaluate("location.hash") == "#research" and visible_view(page) == "research"
+    page.go_back()
+    page.wait_for_selector(".example-flag")
+    assert page.evaluate("location.hash") == "#examples" and visible_view(page) == "examples"
+
+
+def test_empty_state_shortcut_adds_a_history_entry(page, base_url):
+    page.goto(base_url)
+    page.click("[data-goto=examples]")
+    page.wait_for_selector(".example-flag")
+    page.go_back()
+    page.wait_for_selector("#empty-state")
+    assert visible_view(page) == "research"
+
+
+def test_back_from_examples_returns_to_the_same_run_without_starting_another(page, base_url):
+    page.goto(base_url)
+    page.fill("#role", "Data Analyst")
+    page.fill("#location", "Bangalore")
+    page.click("#start-btn")
+    page.wait_for_selector(".result-title", timeout=20000)
+    run_hash = page.evaluate("location.hash")
+    starts = []
+    page.on("request", lambda r: starts.append(r.url) if r.method == "POST" and r.url.endswith("/api/runs") else None)
+    page.click("#tab-examples")
+    page.wait_for_selector(".example-flag")
+    page.go_back()
+    page.wait_for_function(f"location.hash === {run_hash!r}")
+    page.wait_for_selector("#view-research .result-title")
+    assert visible_view(page) == "research" and "Bangalore" in page.inner_text("#result-slot .result-title")
+    page.go_forward()
+    page.wait_for_selector(".example-flag")
+    page.click("#tab-research")  # the Research tab returns to the run, not an empty form
+    assert page.evaluate("location.hash") == run_hash
+    page.wait_for_selector("#result-slot .result-title")
+    assert starts == []  # navigation never starts a new run
+
+
+def test_unknown_run_hash_typed_into_an_open_tab_is_explained(page, base_url):
+    page.goto(base_url)
+    page.wait_for_selector("#empty-state")
+    page.evaluate("location.hash = 'run=web-gone'")
+    page.wait_for_selector(".banner.is-error")
+    assert "no longer available" in page.inner_text(".banner.is-error")
