@@ -148,3 +148,22 @@ def test_route_after_fetch():
     assert route_after_fetch({"postings": [], "broaden_count": 0}, limits) == "broaden"
     assert route_after_fetch({"postings": [], "broaden_count": 1}, limits) == "broaden"
     assert route_after_fetch({"postings": [], "broaden_count": 2}, limits) == "analyse"
+
+
+# --- streaming runner (used by the web UI) ---------------------------------------------
+
+def test_stream_run_reports_each_node_and_the_pause_then_resumes_same_thread():
+    import pytest as _pytest
+    from scout.runner import NoPendingQuestionError, pending_questions, stream_resume, stream_run
+    graph, _ = make_graph()
+    seen = []
+    state = stream_run(graph, "Engineer, Texas", "stream-1", lambda node, upd: seen.append(node))
+    assert seen[:3] == ["intake", "generate_questions", "__interrupt__"]
+    assert pending_questions(graph, "stream-1") is not None and state.get("brief") is None
+    seen.clear()
+    final = stream_resume(graph, "stream-1", {"role": "Software Engineer", "location": "Austin"},
+                          lambda node, upd: seen.append(node))
+    assert seen[0] == "ask_user" and "fetch" in seen and seen[-1] == "write_brief"
+    assert final["brief"] is not None and final["role"] == "Software Engineer"
+    with _pytest.raises(NoPendingQuestionError):
+        stream_resume(graph, "stream-1", {}, lambda *a: None)  # finished, not paused

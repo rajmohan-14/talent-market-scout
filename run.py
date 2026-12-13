@@ -19,60 +19,19 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from scout.config import PROJECT_ROOT, load_settings
-from scout.deps import Dependencies
+from scout.app_support import (  # noqa: F401  (FixtureClient/public_postings re-exported for callers)
+    LEDGER,
+    FixtureClient,
+    MissingCredentialsError,
+    build_dependencies,
+    credential_values,
+    make_budget,
+    public_postings,
+)
+from scout.config import load_settings
 from scout.graph import build_graph
-from scout.llm import DEFAULT_MODEL, make_llm, make_skills_fallback_llm, make_skills_llm
+from scout.llm import DEFAULT_MODEL
 from scout.runner import pending_questions, resume_run, start_run
-from scout.sources.adzuna_client import AdzunaClient, CallBudget, FetchOutcome
-from scout.sources.adzuna_tool import make_search_jobs_tool
-
-LEDGER = PROJECT_ROOT / "runs" / "api_usage.log"
-
-
-class FixtureClient:
-    """Serves a saved Adzuna response instead of calling the API (0 calls)."""
-
-    def __init__(self, path: Path):
-        self.data = json.loads(path.read_text())
-
-    def search(self, country, params, use_cache=True):
-        return FetchOutcome(self.data, cache_hit=True, captured_at="saved fixture", api_calls=0)
-
-
-def public_postings(result: dict) -> dict:
-    """Minimum metadata needed to trace the brief: no descriptions, no raw API records."""
-    brief = result.get("brief") or {}
-    claims: dict[str, list[str]] = {}
-    for ins in brief.get("insights", []):
-        for pid in ins["supporting_posting_ids"]:
-            claims.setdefault(pid, []).append(ins["id"])
-    rec = brief.get("recommendations") or {}
-    for pid in (rec.get("job_title") or {}).get("supporting_posting_ids", []):
-        claims.setdefault(pid, []).append("title")
-    for pid in (rec.get("salary_band") or {}).get("supporting_posting_ids", []):
-        claims.setdefault(pid, []).append("salary band")
-    for sk in rec.get("top_skills", []):
-        for pid in sk["supporting_posting_ids"]:
-            claims.setdefault(pid, []).append(f"skill:{sk['skill']}")
-    analysed = set((brief.get("run_notes") or {}).get("analysed_posting_ids", []))
-    excluded = {x["posting_id"]: x["reason"] for x in (result.get("analysis") or {}).get("relevance_exclusions", [])}
-    rows = []
-    for p in result.get("postings", []):
-        sal = p.get("salary")
-        rows.append({
-            "id": p["id"], "title": p["title"], "employer": p.get("company"), "location": p.get("location"),
-            "created": p.get("created"), "source_url": p.get("url"),
-            "salary": None if not sal else {k: sal.get(k) for k in ("min", "max", "currency", "period", "source", "basis")},
-            "skills_found_in_snippet": p.get("skills_raw", []),
-            "status": "analysed" if p["id"] in analysed else (f"excluded: {excluded[p['id']]}" if p["id"] in excluded
-                                                              else "not analysed (duplicate)"),
-            "supports": claims.get(p["id"], []),
-        })
-    return {"attribution": (brief.get("run_notes") or {}).get("attribution"),
-            "note": "Descriptions and raw API records are intentionally omitted; follow source_url for each ad.",
-            "postings": rows}
-
 
 def ask(payload: dict) -> dict:
     print(f"\nClarification needed (round {payload['round']}):")
@@ -94,21 +53,14 @@ def main() -> int:
 
     request = args.request or input("Hiring request (role, location): ").strip()
     settings = load_settings()
-    budget = CallBudget(ledger=LEDGER, run_cap=args.max_api_calls, allow_reserve=args.allow_reserve)
+    budget = make_budget(args.max_api_calls, args.allow_reserve, LEDGER)
     used_before = budget.used()
-    if args.fixture:
-        client = FixtureClient(Path(args.fixture))
-    else:
-        if not (settings.adzuna_app_id and settings.adzuna_app_key):
-            print("ADZUNA_APP_ID / ADZUNA_APP_KEY not set (see .env.example).", file=sys.stderr)
-            return 1
-        client = AdzunaClient(settings.adzuna_app_id.get_secret_value(),
-                              settings.adzuna_app_key.get_secret_value(), budget)
-    llm = None if args.no_llm else make_llm(settings)
-    deps = Dependencies(settings=settings, search_tool=make_search_jobs_tool(client, settings), llm=llm,
-                        intake_llm=llm,
-                        skills_llm=None if args.no_llm else make_skills_llm(settings),
-                        skills_fallback_llm=None if args.no_llm else make_skills_fallback_llm(settings))
+    try:
+        deps = build_dependencies(settings, budget, fixture=Path(args.fixture) if args.fixture else None,
+                                  use_llm=not args.no_llm)
+    except MissingCredentialsError as e:
+        print(str(e), file=sys.stderr)
+        return 1
     graph = build_graph(deps)
     thread_id = f"run-{uuid.uuid4().hex[:8]}"
 
@@ -140,8 +92,7 @@ def main() -> int:
                 "adzuna_api_calls_this_run": calls,
             }, indent=2, ensure_ascii=False),
         }
-        secrets = [s.get_secret_value() for s in (settings.adzuna_app_id, settings.adzuna_app_key,
-                                                  settings.groq_api_key) if s]
+        secrets = credential_values(settings)
         if any(sec in text for text in files.values() for sec in secrets):
             print("Refusing to save: a credential value appeared in the output.", file=sys.stderr)
             return 2

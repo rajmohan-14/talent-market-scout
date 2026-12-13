@@ -77,8 +77,13 @@ def is_vague(answer: str | None) -> bool:
 
 
 def parse_request(request: str) -> tuple[str | None, str | None]:
-    """Rule-based split of 'Role, Location' or 'Role in Location'."""
-    text = request.strip()
+    """Rule-based split of 'Role, Location' or 'Role in Location'.
+
+    Optional details after ' | ' (e.g. 'Data Analyst, Bangalore | Work mode: remote | Currency: INR',
+    as the web form sends them) are not part of the role or location. They are still read from the
+    full request by the seniority, work-mode and currency checks.
+    """
+    text = request.split(" | ", 1)[0].strip()
     if "," in text:
         role, location = (p.strip() for p in text.split(",", 1))
     elif re.search(r"\s+in\s+", text, re.I):

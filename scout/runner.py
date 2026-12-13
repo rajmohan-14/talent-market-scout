@@ -8,7 +8,7 @@ against that by checking that the thread is actually paused.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Callable
 
 from langgraph.types import Command
 
@@ -44,3 +44,30 @@ def resume_run(graph, thread_id: str, answers: Any, max_concurrency: int | None 
             "resume with the thread_id of the paused run."
         )
     return graph.invoke(Command(resume=answers), _config(thread_id, max_concurrency))
+
+
+def _stream(graph, graph_input: Any, thread_id: str, on_update: Callable[[str, Any], None],
+            max_concurrency: int | None) -> dict[str, Any]:
+    """Run until the graph finishes or pauses, reporting each node's update as it completes."""
+    config = _config(thread_id, max_concurrency)
+    for chunk in graph.stream(graph_input, config, stream_mode="updates"):
+        for node, update in chunk.items():
+            on_update(node, update)  # "__interrupt__" is reported too when the graph pauses
+    return graph.get_state(_config(thread_id)).values
+
+
+def stream_run(graph, request: str, thread_id: str, on_update: Callable[[str, Any], None],
+               max_concurrency: int | None = None) -> dict[str, Any]:
+    """Like start_run, but calls on_update(node, update) after every node (used by the web UI)."""
+    return _stream(graph, {"request": request}, thread_id, on_update, max_concurrency)
+
+
+def stream_resume(graph, thread_id: str, answers: Any, on_update: Callable[[str, Any], None],
+                  max_concurrency: int | None = None) -> dict[str, Any]:
+    """Like resume_run, with per-node updates. Refuses a thread that is not paused."""
+    if pending_questions(graph, thread_id) is None:
+        raise NoPendingQuestionError(
+            f"Thread '{thread_id}' is not waiting for answers; "
+            "resume with the thread_id of the paused run."
+        )
+    return _stream(graph, Command(resume=answers), thread_id, on_update, max_concurrency)

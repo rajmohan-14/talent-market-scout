@@ -237,3 +237,28 @@ def test_city_answers_replace_the_state(answer):
     run(graph, "Engineer, Texas", f"city-{answer}")
     final = resume_run(graph, f"city-{answer}", {"role": "Software Engineer", "location": answer})
     assert final["location"] == answer
+
+
+# --- optional details sent by the web form after ' | ' ---------------------------------
+
+def test_details_after_separator_are_not_part_of_role_or_location():
+    from scout.nodes.intake import parse_request
+    assert parse_request("Data Analyst, Bangalore | Work mode: remote | Currency: INR") == ("Data Analyst", "Bangalore")
+    assert parse_request("Data Analyst, St. Louis") == ("Data Analyst", "St. Louis")  # unchanged otherwise
+
+
+def test_form_details_are_read_by_the_rule_path_without_a_model():
+    graph, client = graph_with(None)
+    result = run(graph, "Senior Data Analyst, Bangalore | Work mode: remote | Currency: INR", "form-rules")
+    assert questions(result) == []
+    assert (result["role"], result["location"], result["country"]) == ("Senior Data Analyst", "Bangalore", "in")
+    assert (result["seniority"], result["work_mode"], result["currency"]) == ("senior", "remote", "INR")
+    assert client.calls[0][1]["where"] == "Bangalore"
+
+
+def test_form_details_are_validated_when_the_model_extracts_them():
+    m = model(role="Senior Data Analyst", location="Bangalore", country_code="in", work_mode="remote",
+              currency="INR", seniority="senior")
+    graph, _ = graph_with(m)
+    result = run(graph, "Senior Data Analyst, Bangalore | Work mode: remote | Currency: INR", "form-model")
+    assert (result["work_mode"], result["currency"], result["seniority"]) == ("remote", "INR", "senior")
