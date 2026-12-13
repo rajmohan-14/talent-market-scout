@@ -138,3 +138,31 @@ def test_real_adzuna_fixture_through_the_graph():
     assert not any("convention" in a for a in brief.run_notes.assumptions)
     assert log[0]["dropped_too_old"] == 6
     assert "utm_" not in state["report_markdown"] and "REDACTED" not in state["report_markdown"]
+
+
+# ---- a response without a capture time is disclosed in the brief -------------------
+
+def test_missing_capture_time_is_stated_in_the_brief_run_notes():
+    from scout.sources.adzuna_client import FetchOutcome
+    from scout.sources.adzuna_tool import make_search_jobs_tool
+    from tests.graph_helpers import NOW, cfg, make_deps, raw_job
+    from scout.graph import build_graph
+
+    class NoCaptureTimeClient:
+        def search(self, country, params):
+            jobs = [raw_job(f"nc{i:02d}") for i in range(25)]
+            return FetchOutcome({"count": 25, "results": jobs}, cache_hit=False, captured_at=None, api_calls=1)
+
+    deps, _ = make_deps()
+    deps.search_tool = make_search_jobs_tool(NoCaptureTimeClient(), deps.settings, now=NOW)
+    graph = build_graph(deps)
+    graph.invoke({"request": "Data Analyst, Bangalore"}, cfg("no-capture"))
+    brief = graph.get_state(cfg("no-capture")).values["brief"]
+    attempt = brief["run_notes"]["search_log"][0]
+    assert "has no capture time" in attempt["window_note"]
+    assert any("Attempt 1: the response has no capture time" in x for x in brief["run_notes"]["limitations"])
+    # recency statistics use the same, disclosed reference, and the insight says "this run"
+    assert brief["statistics"]["demand"]["as_of"].startswith(NOW.isoformat()[:19])
+    assert any("Recency figures are measured from the run time" in x for x in brief["run_notes"]["limitations"])
+    assert any("before this run" in i["statement"] for i in brief["insights"])
+    assert not any("before the data was captured" in i["statement"] for i in brief["insights"])

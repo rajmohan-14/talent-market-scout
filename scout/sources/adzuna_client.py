@@ -122,9 +122,29 @@ class AdzunaClient:
         path = self._cache_path(key)
         if not path.exists():
             return None
-        entry = json.loads(path.read_text())
-        captured = datetime.fromisoformat(entry["captured_at"])
-        if datetime.now(timezone.utc) - captured > timedelta(hours=self.cache_ttl_hours):
+        problem = None
+        try:
+            entry = json.loads(path.read_text())
+            raw = entry.get("captured_at") if isinstance(entry, dict) else None
+            captured = datetime.fromisoformat(raw) if isinstance(raw, str) else None
+        except ValueError:  # corrupt JSON or an unparseable timestamp
+            problem, captured = "is not readable", None
+        else:
+            if raw is None:
+                problem = "has no capture time"
+            elif captured is None:
+                problem = "has an unreadable capture time"
+        now = datetime.now(timezone.utc)
+        if problem is None and captured.tzinfo is None:
+            problem = "has a capture time without a timezone"
+        if problem is None and captured - now > timedelta(minutes=5):
+            problem = "has a capture time in the future"
+        if problem:
+            # Without a trustworthy capture time the entry's age and 30-day window cannot be checked.
+            # Refuse rather than guess, and do not fall through to a paid request.
+            raise AdzunaError(f"Cached Adzuna response {path.name} {problem}; it was not used and no request "
+                              f"was sent. Delete that file to fetch fresh data.")
+        if now - captured > timedelta(hours=self.cache_ttl_hours):
             return None
         return entry
 

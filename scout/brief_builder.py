@@ -48,6 +48,7 @@ class BriefContext:
     attribution: str | None = None
     skill_extraction: dict | None = None  # batch summary from extract_skills
     skill_quality_notes: list[str] = field(default_factory=list)  # e.g. failed batches -> limited quality
+    recency_from_capture: bool = True  # False when recency had to be measured from the run time instead
 
 
 def money(v: float) -> str:
@@ -114,7 +115,8 @@ class _Builder:
         if d.recent_30d_ids:
             self._add("demand", "calculated",
                       f"{len(d.recent_30d_ids)} of {pl(dated, 'dated posting')} ({pct(len(d.recent_30d_ids), dated)}) "
-                      f"{'was' if len(d.recent_30d_ids) == 1 else 'were'} posted in the 30 days before the data was captured ({d.as_of:%d %b %Y}).",
+                      f"{'was' if len(d.recent_30d_ids) == 1 else 'were'} posted in the 30 days before "
+                      f"{'the data was captured' if self.ctx.recency_from_capture else 'this run'} ({d.as_of:%d %b %Y}).",
                       d.recent_30d_ids, dated, ["recent_30d"])
         if d.top_employers:
             cutoff = d.top_employers[min(2, len(d.top_employers) - 1)].n_postings

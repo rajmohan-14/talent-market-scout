@@ -64,22 +64,35 @@ def attribution_for(country: str | None) -> str:
     return f"Jobs by Adzuna. Vacancy and salary data from The Adzuna API ({site})"
 
 
-def data_as_of(log: list[dict], now: datetime) -> datetime:
-    """Reference time for recency statistics: when the data was captured.
+def data_as_of(log: list[dict], now: datetime) -> tuple[datetime, str | None]:
+    """Reference time for recency statistics, and a note if it is not the data's capture time.
 
-    Uses the earliest capture time among the fetch attempts, matching the
-    30-day filter in the search tool, so a cached rerun reports the same
-    recency figures as the original run. Falls back to `now`.
+    Uses the earliest 30-day window reference the search tool recorded for an
+    attempt that returned data, so the recency statistics agree with the filter.
+    That reference is normally the capture time; when the tool had to fall back
+    to the run time (its window_note says why), or no reference was recorded,
+    the returned note says the figures are measured from the run time.
     """
-    times = []
+    refs = []
     for e in log:
+        if not e.get("fetched"):
+            continue
         try:
-            t = datetime.fromisoformat(e.get("captured_at") or "")
+            t = datetime.fromisoformat(e.get("window_reference") or "")
         except ValueError:
             continue
-        times.append(t if t.tzinfo else t.replace(tzinfo=timezone.utc))
+        refs.append((t if t.tzinfo else t.replace(tzinfo=timezone.utc), e.get("window_note")))
     aware_now = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
-    return min([*times, aware_now])
+    if refs:
+        t, note = min(refs, key=lambda r: r[0])
+        if note and "run time" in note:
+            return t, (f"Recency figures are measured from the run time ({t:%Y-%m-%d %H:%M} UTC) because the "
+                       "data's capture time was not usable (see the attempt notes).")
+        return t, None
+    if any(e.get("fetched") for e in log):
+        return aware_now, ("No capture time was recorded for the fetched data, so recency figures are measured "
+                           f"from the run time ({aware_now:%Y-%m-%d %H:%M} UTC).")
+    return aware_now, None
 
 
 def analyse(state: ScoutState, deps: Dependencies) -> dict:
@@ -94,8 +107,8 @@ def analyse(state: ScoutState, deps: Dependencies) -> dict:
             p = p.model_copy(update={"skills_raw": skills_by_id[p.id]})
         postings.append(p)
     relevant = [p for p in postings if p.id not in excluded]
-    stats = analyse_market(relevant, as_of=data_as_of(state.get("search_log", []), deps.now()),
-                           salary_rules=deps.settings.salary)
+    as_of, as_of_note = data_as_of(state.get("search_log", []), deps.now())
+    stats = analyse_market(relevant, as_of=as_of, salary_rules=deps.settings.salary)
     n, target = len(stats.posting_ids), deps.settings.search.min_relevant_postings
     return {
         "postings": [p.model_dump(mode="json") for p in postings],
@@ -106,17 +119,10 @@ def analyse(state: ScoutState, deps: Dependencies) -> dict:
             "insufficient_data": n < target,
             "relevance_exclusions": state.get("relevance_exclusions", []),
             "skill_extraction": extraction,
+            "recency_note": as_of_note,
             "statistics": stats.model_dump(mode="json"),
         },
     }
-
-
-def _is_timestamp(value: str | None) -> bool:
-    try:
-        datetime.fromisoformat(value or "")
-    except ValueError:
-        return False
-    return True
 
 
 def _run_limitations(state: ScoutState, analysis: dict) -> list[str]:
@@ -136,11 +142,20 @@ def _run_limitations(state: ScoutState, analysis: dict) -> list[str]:
     old = sum(e.get("dropped_too_old", 0) for e in log)
     if old:
         notes.append(f"{old} returned postings were older than 30 days and were discarded.")
-    cached = [e["captured_at"] for e in log if e.get("cache_hit")]
+    cached = [e for e in log if e.get("cache_hit")]
     if cached:
-        timed = all(_is_timestamp(c) for c in cached)
-        notes.append(f"Some postings came from a cached Adzuna response captured at {', '.join(cached)}"
-                     + ("; the 30-day window is measured from that capture time." if timed else "."))
+        labels = ", ".join(dict.fromkeys(str(e.get("captured_at")) for e in cached))
+        if all(e.get("window_reference") and not e.get("window_note") for e in cached):
+            notes.append(f"Some postings came from a cached Adzuna response captured at {labels}; "
+                         "the 30-day window is measured from that capture time.")
+        else:
+            notes.append(f"Some postings came from a saved Adzuna response ({labels}); see the attempt notes "
+                         "for how the 30-day window was measured.")
+    for e in log:
+        if e.get("window_note"):
+            notes.append(f"Attempt {e['attempt']}: {e['window_note']}.")
+    if analysis.get("recency_note"):
+        notes.append(analysis["recency_note"])
     for e in log:
         for err in e.get("errors", []):
             notes.append(f"Attempt {e['attempt']}: {err}")
@@ -187,5 +202,6 @@ def write_brief(state: ScoutState, deps: Dependencies) -> dict:
         assumptions=assumptions, extra_limitations=limitations + skill_extra + [skill_limitation],
         reported_total=reported_total, relevance_exclusions=analysis.get("relevance_exclusions", []),
         attribution=attribution, skill_extraction=extraction, skill_quality_notes=skill_quality,
+        recency_from_capture=not analysis.get("recency_note"),
     ), deps.settings)
     return {"brief": brief.model_dump(mode="json"), "report_markdown": render_markdown(brief)}

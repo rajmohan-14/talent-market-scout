@@ -173,16 +173,24 @@ def test_markdown_has_no_banner_for_live_data():
 
 # ---- recency is measured from when the data was captured ---------------------------
 
-def test_data_as_of_uses_earliest_capture_time_and_falls_back_to_now():
+def test_data_as_of_uses_the_earliest_recorded_window_reference():
     from datetime import datetime, timedelta, timezone
     from scout.nodes.brief import data_as_of
     now = datetime(2026, 12, 13, 6, 0, tzinfo=timezone.utc)
     t1 = datetime(2026, 12, 12, 16, 32, tzinfo=timezone.utc)
-    log = [{"captured_at": t1.isoformat()}, {"captured_at": (t1 + timedelta(hours=1)).isoformat()}]
-    assert data_as_of(log, now) == t1
-    assert data_as_of([], now) == now
-    assert data_as_of([{"captured_at": "saved fixture"}, {"captured_at": None}], now) == now
-    assert data_as_of([{"captured_at": "2026-12-12T16:32:00"}], now) == t1  # naive -> UTC
+    log = [{"fetched": 50, "window_reference": t1.isoformat()},
+           {"fetched": 10, "window_reference": (t1 + timedelta(hours=1)).isoformat()},
+           {"fetched": 0, "window_reference": None}]  # an attempt with no data is ignored
+    assert data_as_of(log, now) == (t1, None)
+
+
+def test_data_as_of_says_so_when_no_reference_was_recorded():
+    from datetime import datetime, timezone
+    from scout.nodes.brief import data_as_of
+    now = datetime(2026, 12, 13, 6, 0, tzinfo=timezone.utc)
+    ref, note = data_as_of([{"fetched": 50, "window_reference": None}], now)
+    assert ref == now and "No capture time was recorded" in note and "run time" in note
+    assert data_as_of([], now) == (now, None)  # nothing fetched: nothing to explain
 
 
 # ---- skill coverage is stated in the summary ----------------------------------------
@@ -199,3 +207,21 @@ def test_summary_names_the_skill_base_when_coverage_is_adequate(brief):
     k = brief.statistics.skills.postings_with_skills
     assert k / len(brief.statistics.posting_ids) >= 0.5
     assert f"Among the {k} postings that name a specific skill" in brief.summary
+
+
+def test_data_as_of_flags_a_run_time_fallback_recorded_by_the_tool():
+    from datetime import datetime, timezone
+    from scout.nodes.brief import data_as_of
+    now = datetime(2026, 12, 13, 6, 0, tzinfo=timezone.utc)
+    log = [{"fetched": 10, "window_reference": now.isoformat(),
+            "window_note": "the response has no capture time, so the 30-day window was measured from the run time"}]
+    ref, note = data_as_of(log, now)
+    assert ref == now and "measured from the run time" in note
+
+
+def test_recency_insight_names_the_run_time_when_capture_time_was_not_usable():
+    ps = market_dataset()
+    b = build_brief(analyse_market(ps, AS_OF), ps, ctx(recency_from_capture=False))
+    assert any("in the 30 days before this run" in i.statement for i in b.insights)
+    b2 = build_brief(analyse_market(ps, AS_OF), ps, ctx())
+    assert any("before the data was captured" in i.statement for i in b2.insights)

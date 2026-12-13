@@ -55,24 +55,34 @@ class SearchJobsArgs(BaseModel):
         return " ".join(v.split())
 
 
-def recency_reference(captured_at: str | None, now: Any = None) -> datetime:
-    """Point in time the 30-day window counts back from.
+def recency_reference(captured_at: str | None, now: Any = None) -> tuple[datetime, str | None]:
+    """Point in time the 30-day window counts back from, and a note if it is not the capture time.
 
-    It is the moment Adzuna returned the response (its capture time). For a live
-    call that is effectively now; for a cached response it is the original
-    capture, so rerunning later does not drop postings the response held.
-    Falls back to the current time when no usable capture time is available.
+    Normally this is the moment Adzuna returned the response (its capture time):
+    effectively now for a live call, the original capture for a cached one, so a
+    rerun does not drop postings the response held. If the capture time is
+    missing, unreadable or in the future, the current time is used instead and
+    the returned note says so; the caller records it. It is never replaced silently.
     """
     current = now or datetime.now(timezone.utc)
-    if captured_at:
-        try:
-            captured = datetime.fromisoformat(captured_at)
-        except ValueError:
-            return current
-        if captured.tzinfo is None:
-            captured = captured.replace(tzinfo=timezone.utc)
-        return min(captured, current)
-    return current
+    stamp = current.isoformat(timespec="seconds")
+    if not captured_at:
+        return current, f"the response has no capture time, so the 30-day window was measured from the run time ({stamp})"
+    try:
+        captured = datetime.fromisoformat(captured_at)
+    except ValueError:
+        return current, (f"the response's capture time ({captured_at!r}) is not a timestamp, so the 30-day "
+                         f"window was measured from the run time ({stamp})")
+    if captured.tzinfo is None:
+        captured = captured.replace(tzinfo=timezone.utc)  # stored without zone: read as UTC, and say so
+        if captured > current:
+            return current, (f"the response's capture time ({captured_at}) is later than the run time, so the "
+                             f"30-day window was measured from the run time ({stamp})")
+        return captured, f"the response's capture time ({captured_at}) has no timezone and was read as UTC"
+    if captured > current:
+        return current, (f"the response's capture time ({captured_at}) is later than the run time, so the "
+                         f"30-day window was measured from the run time ({stamp})")
+    return captured, None
 
 
 def make_search_jobs_tool(client: AdzunaClient, settings: Settings, now: Any = None):
@@ -88,7 +98,8 @@ def make_search_jobs_tool(client: AdzunaClient, settings: Settings, now: Any = N
         artifact: dict[str, Any] = {"params": params, "country": country, "postings": [],
                                     "available_total": None, "cache_hit": False, "captured_at": None,
                                     "api_calls": 0, "fetched": 0, "dropped_too_old": 0,
-                                    "mapping_skipped": 0, "error": None}
+                                    "mapping_skipped": 0, "error": None,
+                                    "window_reference": None, "window_note": None}
         try:
             outcome = client.search(country, params)
         except AdzunaError as e:  # includes BudgetExceeded: nothing was sent
@@ -103,7 +114,8 @@ def make_search_jobs_tool(client: AdzunaClient, settings: Settings, now: Any = N
         # Second layer of the 30-day rule: enforce it on `created` ourselves,
         # measured from when Adzuna returned the data, so a cached rerun keeps
         # exactly the postings the original response held.
-        cutoff = recency_reference(outcome.captured_at, now) - timedelta(days=max_days_old)
+        reference, window_note = recency_reference(outcome.captured_at, now)
+        cutoff = reference - timedelta(days=max_days_old)
         recent = [p for p in postings if p.created is not None and p.created >= cutoff]
         artifact.update(
             postings=[p.model_dump(mode="json") for p in recent],
@@ -111,6 +123,7 @@ def make_search_jobs_tool(client: AdzunaClient, settings: Settings, now: Any = N
             fetched=len(outcome.data.get("results") or []),
             dropped_too_old=len(postings) - len(recent),
             mapping_skipped=len(report.skipped),
+            window_reference=reference.isoformat(timespec="seconds"), window_note=window_note,
         )
         source = "cache" if outcome.cache_hit else "Adzuna API"
         return (f"{len(recent)} postings from the last {max_days_old} days for '{title}' in "

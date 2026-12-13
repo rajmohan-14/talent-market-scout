@@ -62,6 +62,8 @@ class SearchLogEntry(TypedDict):
     api_calls: int  # outbound Adzuna requests actually sent
     available_total: int | None  # Adzuna's total match count
     guardrail_notes: list[str]  # model arguments that were overridden, and why
+    window_reference: str | None  # time the 30-day window counted back from (normally captured_at)
+    window_note: str | None  # set when that was not the capture time, and why
 
 
 class ScoutState(TypedDict, total=False):

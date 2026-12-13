@@ -150,6 +150,8 @@ class SearchAttempt(BaseModel):
     api_calls: int = 0
     available_total: int | None = None
     guardrail_notes: list[str] = Field(default_factory=list)
+    window_reference: str | None = None  # time the 30-day window counted back from
+    window_note: str | None = None  # why that was not the capture time, if it was not
 
 
 class NoResultsReport(BaseModel):

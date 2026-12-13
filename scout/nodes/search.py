@@ -120,6 +120,7 @@ def fetch(state: ScoutState, deps: Dependencies) -> dict:
         "dropped_too_old": 0, "duplicates_removed": 0, "new_unique": 0, "total_unique": len(existing),
         "errors": [], "chosen_by": None, "tool_args": None, "cache_hit": False, "captured_at": None,
         "api_calls": 0, "available_total": None, "guardrail_notes": [],
+        "window_reference": None, "window_note": None,
     }
     if plan.get("exhausted"):
         entry["errors"] = ["nothing left to broaden; no request sent"]
@@ -143,5 +144,6 @@ def fetch(state: ScoutState, deps: Dependencies) -> dict:
         new_unique=len(new), total_unique=len(postings), errors=[art["error"]] if art["error"] else [],
         chosen_by=chosen_by, tool_args=args, cache_hit=art["cache_hit"], captured_at=art["captured_at"],
         api_calls=art["api_calls"], available_total=art["available_total"], guardrail_notes=notes,
+        window_reference=art.get("window_reference"), window_note=art.get("window_note"),
     )
     return {"postings": postings, "search_log": [entry]}

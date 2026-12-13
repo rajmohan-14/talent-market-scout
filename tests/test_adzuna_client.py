@@ -261,14 +261,64 @@ def _kept(captured_at, now):
     return msg.artifact
 
 
-def test_recency_reference_uses_capture_time_and_falls_back_to_now():
+def test_recency_reference_uses_the_capture_time_when_it_is_valid():
     later = NOW + timedelta(days=3)
-    assert recency_reference(NOW.isoformat(), later) == NOW
-    assert recency_reference(None, later) == later
-    assert recency_reference("saved fixture", later) == later      # not a timestamp
-    assert recency_reference("2026-12-12T00:00:00", later) == NOW   # naive -> UTC
-    # a capture time in the future (clock skew) never moves the window forward
-    assert recency_reference((later + timedelta(days=1)).isoformat(), later) == later
+    assert recency_reference(NOW.isoformat(), later) == (NOW, None)
+
+
+@pytest.mark.parametrize("captured_at,expected_words", [
+    (None, "has no capture time"),
+    ("", "has no capture time"),
+    ("saved fixture", "is not a timestamp"),
+    ("12/12/2026", "is not a timestamp"),
+    ((NOW + timedelta(days=4)).isoformat(), "later than the run time"),
+])
+def test_missing_or_unreadable_capture_time_falls_back_to_run_time_with_a_note(captured_at, expected_words):
+    later = NOW + timedelta(days=3)
+    ref, note = recency_reference(captured_at, later)
+    assert ref == later
+    assert note and expected_words in note and "measured from the run time" in note
+
+
+def test_capture_time_without_timezone_is_read_as_utc_and_noted():
+    ref, note = recency_reference("2026-12-12T00:00:00", NOW + timedelta(days=3))
+    assert ref == NOW and "no timezone" in note and "UTC" in note
+
+
+def test_tool_records_the_window_reference_and_any_fallback():
+    ok = _kept(NOW.isoformat(), NOW + timedelta(days=1))
+    assert ok["window_reference"] == NOW.isoformat(timespec="seconds") and ok["window_note"] is None
+    missing = _kept(None, NOW)
+    assert missing["window_reference"] == NOW.isoformat(timespec="seconds")
+    assert "has no capture time" in missing["window_note"]
+
+
+def _write_entry(client, params, entry_text):
+    key = client.cache_key("in", params)
+    client.cache_dir.mkdir(parents=True, exist_ok=True)
+    (client.cache_dir / f"{key}.json").write_text(entry_text)
+
+
+@pytest.mark.parametrize("entry,problem", [
+    ({"country": "in", "response": {"results": []}}, "has no capture time"),
+    ({"captured_at": None, "response": {"results": []}}, "has no capture time"),
+    ({"captured_at": "yesterday", "response": {"results": []}}, "is not readable"),
+    ({"captured_at": 1765497600, "response": {"results": []}}, "unreadable capture time"),
+    ({"captured_at": "2026-12-12T00:00:00", "response": {"results": []}}, "without a timezone"),
+    ({"captured_at": "2099-01-01T00:00:00+00:00", "response": {"results": []}}, "in the future"),
+    ("{not json", "is not readable"),
+])
+def test_cache_entry_without_a_usable_capture_time_is_refused_and_no_request_is_sent(tmp_path, entry, problem):
+    reqs = []
+    client = make_client(tmp_path, ok_handler(reqs))
+    params = {"what": "Data Analyst", "results_per_page": 50, "max_days_old": 30, "where": "Bangalore"}
+    _write_entry(client, params, entry if isinstance(entry, str) else json.dumps(entry))
+    t = make_search_jobs_tool(client, Settings(), now=NOW)
+    msg = t.invoke({"type": "tool_call", "id": "c", "name": "search_jobs",
+                    "args": {"title": "Data Analyst", "location": "Bangalore", "country": "in"}})
+    assert problem in msg.artifact["error"] and "no request was sent" in msg.artifact["error"]
+    assert msg.artifact["postings"] == [] and msg.artifact["api_calls"] == 0 and reqs == []
+    assert client.budget.used() == 0  # nothing recorded in the call ledger
 
 
 def test_cached_rerun_days_later_keeps_the_same_postings_as_the_original_run():
