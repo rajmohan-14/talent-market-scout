@@ -12,14 +12,24 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 from scout.analysis.confidence import DataQuality, confidence_for
-from scout.analysis.salary import primary_disclosed_group
 from scout.analysis.outlook import decide_outlook, describe_rule
+from scout.analysis.salary import primary_disclosed_group
 from scout.analysis.text import clean, fmt_pct, pl
 from scout.config import Settings
 from scout.evidence_check import verify_evidence
 from scout.models.brief import (
-    QA, EvidencePosting, HiringOutlook, Insight, MarketBrief, Recommendations, RelevanceExclusion,
-    RunNotes, SalaryBand, SearchAttempt, SkillRecommendation, TitleRecommendation,
+    QA,
+    EvidencePosting,
+    HiringOutlook,
+    Insight,
+    MarketBrief,
+    Recommendations,
+    RelevanceExclusion,
+    RunNotes,
+    SalaryBand,
+    SearchAttempt,
+    SkillRecommendation,
+    TitleRecommendation,
 )
 from scout.models.posting import JobPosting
 from scout.models.stats import MarketStatistics, SalaryGroupStat
@@ -124,7 +134,8 @@ class _Builder:
             ids = [i for e in top for i in e.posting_ids]
             names = join_and([f"{e.name} ({e.n_postings})" for e in top])
             unknown_share = len(d.unknown_employer_ids) / self.n if self.n else 0
-            notes = [f"{pl(len(d.unknown_employer_ids), 'posting')} ({fmt_pct(unknown_share)}) without an employer name."] if unknown_share > 0.3 else []
+            notes = ([f"{pl(len(d.unknown_employer_ids), 'posting')} ({fmt_pct(unknown_share)}) without an employer name."]
+                     if unknown_share > 0.3 else [])
             self._add("demand", "observed", f"Top hiring employers by posting count: {names}.",
                       ids, self.n, [f"employer:{e.name}" for e in top], "limited" if notes else "good", notes)
 
@@ -194,9 +205,10 @@ class _Builder:
                       f"at least {self.cfg.salary.min_band_sample} are needed for a band.")
         else:
             quality, _ = self._salary_quality(g)
+            kind = f"employer-disclosed {g.currency}"
             band = SalaryBand(
                 currency=g.currency, period=g.period, low=g.p25, high=g.p75,
-                basis=f"Middle 50% of {pl(g.n_postings, 'employer-disclosed ' + g.currency + ' salary', 'employer-disclosed ' + g.currency + ' salaries')} ({PERIOD_WORD[g.period]}).",
+                basis=f"Middle 50% of {pl(g.n_postings, kind + ' salary', kind + ' salaries')} ({PERIOD_WORD[g.period]}).",
                 supporting_posting_ids=g.posting_ids, support_count=g.n_postings,
                 confidence=confidence_for(g.n_postings, quality, self.cfg.confidence))
             self.claims["salary band"] = g.posting_ids[:EXAMPLES_PER_CLAIM]
@@ -225,7 +237,8 @@ class _Builder:
         self.limitations.append("Postings show employer demand only; candidate supply is not observed, "
                                 "so the hiring outlook is a demand-side heuristic.")
         if self.n < self.cfg.confidence.medium_min_support:
-            self.limitations.append(f"Only {pl(self.n, 'posting')} {'was' if self.n == 1 else 'were'} analysed; all findings are directional.")
+            self.limitations.append(f"Only {pl(self.n, 'posting')} {'was' if self.n == 1 else 'were'} analysed; "
+                                    "all findings are directional.")
         disclosed_groups = [g for g in sa.groups if g.source == "employer_disclosed"]
         usable = sum(g.n_postings for g in disclosed_groups)
         self.limitations.append(

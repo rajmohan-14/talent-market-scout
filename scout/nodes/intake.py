@@ -28,8 +28,14 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from scout.config import Settings
 from scout.deps import Dependencies
 from scout.intake_validation import (
-    adzuna_supported, currency_in_text, grounded, normalize_country, seniority_in_text,
-    validate_currency, work_mode_conflict, work_modes_in_text,
+    adzuna_supported,
+    currency_in_text,
+    grounded,
+    normalize_country,
+    seniority_in_text,
+    validate_currency,
+    work_mode_conflict,
+    work_modes_in_text,
 )
 from scout.models.intake import INTAKE_SYSTEM_PROMPT, IntakeExtraction
 from scout.state import Ambiguity, QAPair, ScoutState

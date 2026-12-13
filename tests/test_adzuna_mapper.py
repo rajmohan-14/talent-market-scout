@@ -12,7 +12,11 @@ from scout.brief_builder import BriefContext, build_brief
 from scout.config import Settings
 from scout.evidence_check import find_evidence_problems
 from scout.sources.adzuna_mapper import (
-    convention_assumption, map_job, map_response, parse_predicted_flag, strip_tracking,
+    convention_assumption,
+    map_job,
+    map_response,
+    parse_predicted_flag,
+    strip_tracking,
 )
 
 FIXTURE = Path(__file__).parent / "fixtures" / "adzuna" / "in_data_analyst_bangalore_p1.json"

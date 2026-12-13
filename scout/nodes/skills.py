@@ -27,8 +27,8 @@ from langgraph.types import Send
 
 from scout.analysis.relevance import relevance_reason
 from scout.analysis.skill_extraction import extract_known_skills
-from scout.analysis.skills import normalize_skill, skill_key
 from scout.analysis.skill_validation import validate_batch
+from scout.analysis.skills import normalize_skill, skill_key
 from scout.deps import Dependencies
 from scout.models.skills import SKILLS_SYSTEM_PROMPT, SkillBatchExtraction
 from scout.state import ScoutState

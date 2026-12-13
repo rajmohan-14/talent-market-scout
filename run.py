@@ -33,6 +33,7 @@ from scout.graph import build_graph
 from scout.llm import DEFAULT_MODEL
 from scout.runner import pending_questions, resume_run, start_run
 
+
 def ask(payload: dict) -> dict:
     print(f"\nClarification needed (round {payload['round']}):")
     answers = {}

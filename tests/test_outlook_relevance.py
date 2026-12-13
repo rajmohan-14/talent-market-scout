@@ -1,7 +1,6 @@
 """Hiring outlook rule (every threshold and boundary), title relevance, reported-total
 wording, attribution and singular/plural wording."""
 
-import json
 import re
 
 import pytest

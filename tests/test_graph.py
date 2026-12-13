@@ -8,7 +8,6 @@ from scout.graph import route_after_fetch, route_after_intake
 from scout.runner import NoPendingQuestionError, pending_questions, resume_run, start_run
 from tests.graph_helpers import cfg, make_graph, nodes_visited
 
-
 # --- Decision 1: clarify or skip ------------------------------------------
 
 def test_clear_request_skips_clarification():
@@ -154,6 +153,7 @@ def test_route_after_fetch():
 
 def test_stream_run_reports_each_node_and_the_pause_then_resumes_same_thread():
     import pytest as _pytest
+
     from scout.runner import NoPendingQuestionError, pending_questions, stream_resume, stream_run
     graph, _ = make_graph()
     seen = []

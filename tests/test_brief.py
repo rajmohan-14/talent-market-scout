@@ -175,6 +175,7 @@ def test_markdown_has_no_banner_for_live_data():
 
 def test_data_as_of_uses_the_earliest_recorded_window_reference():
     from datetime import datetime, timedelta, timezone
+
     from scout.nodes.brief import data_as_of
     now = datetime(2026, 12, 13, 6, 0, tzinfo=timezone.utc)
     t1 = datetime(2026, 12, 12, 16, 32, tzinfo=timezone.utc)
@@ -186,6 +187,7 @@ def test_data_as_of_uses_the_earliest_recorded_window_reference():
 
 def test_data_as_of_says_so_when_no_reference_was_recorded():
     from datetime import datetime, timezone
+
     from scout.nodes.brief import data_as_of
     now = datetime(2026, 12, 13, 6, 0, tzinfo=timezone.utc)
     ref, note = data_as_of([{"fetched": 50, "window_reference": None}], now)
@@ -211,6 +213,7 @@ def test_summary_names_the_skill_base_when_coverage_is_adequate(brief):
 
 def test_data_as_of_flags_a_run_time_fallback_recorded_by_the_tool():
     from datetime import datetime, timezone
+
     from scout.nodes.brief import data_as_of
     now = datetime(2026, 12, 13, 6, 0, tzinfo=timezone.utc)
     log = [{"fetched": 10, "window_reference": now.isoformat(),

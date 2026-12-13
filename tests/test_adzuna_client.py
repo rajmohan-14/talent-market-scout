@@ -18,7 +18,7 @@ NOW = datetime(2026, 12, 12, tzinfo=timezone.utc)
 
 def make_client(tmp_path, handler, used=0, total=25, reserve=6, run_cap=3, retries=1, allow_reserve=False):
     ledger = tmp_path / "usage.log"
-    ledger.write_text("".join(f"adzuna\t2026-12-12T00:00:00+00:00\tprior\n" for _ in range(used)))
+    ledger.write_text("".join("adzuna\t2026-12-12T00:00:00+00:00\tprior\n" for _ in range(used)))
     budget = CallBudget(ledger=ledger, total=total, reserve=reserve, run_cap=run_cap, allow_reserve=allow_reserve)
     return AdzunaClient(app_id=APP_ID, app_key=APP_KEY, budget=budget, cache_dir=tmp_path / "cache",
                         transport=httpx.MockTransport(handler), max_http_retries=retries, sleep=lambda s: None)

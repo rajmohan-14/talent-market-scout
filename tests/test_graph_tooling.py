@@ -48,9 +48,11 @@ def test_model_may_reword_title_but_not_change_market_or_budget():
 
 
 def test_only_the_first_of_several_tool_calls_is_executed():
+    first = {"title": "Data Analyst", "location": "Bangalore", "country": "in"}
+    second = {"title": "BI Analyst", "location": "Bangalore", "country": "in"}
     reply = AIMessage(content="", tool_calls=[
-        {"name": "search_jobs", "args": {"title": "Data Analyst", "location": "Bangalore", "country": "in"}, "id": "a", "type": "tool_call"},
-        {"name": "search_jobs", "args": {"title": "BI Analyst", "location": "Bangalore", "country": "in"}, "id": "b", "type": "tool_call"}])
+        {"name": "search_jobs", "args": first, "id": "a", "type": "tool_call"},
+        {"name": "search_jobs", "args": second, "id": "b", "type": "tool_call"}])
     graph, client = make_graph([25], llm=FakeToolModel(lambda m: reply))
     state = run(graph, "Data Analyst, Bangalore", "m3")
     assert len(client.calls) == 1
@@ -143,10 +145,10 @@ def test_real_adzuna_fixture_through_the_graph():
 # ---- a response without a capture time is disclosed in the brief -------------------
 
 def test_missing_capture_time_is_stated_in_the_brief_run_notes():
+    from scout.graph import build_graph
     from scout.sources.adzuna_client import FetchOutcome
     from scout.sources.adzuna_tool import make_search_jobs_tool
-    from tests.graph_helpers import NOW, cfg, make_deps, raw_job
-    from scout.graph import build_graph
+    from tests.graph_helpers import cfg, make_deps, raw_job
 
     class NoCaptureTimeClient:
         def search(self, country, params):

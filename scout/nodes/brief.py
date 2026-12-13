@@ -14,12 +14,12 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from scout.analysis.market import analyse_market
-from scout.nodes.skills import merge_skill_batches
 from scout.brief_builder import BriefContext, build_brief
 from scout.deps import Dependencies
 from scout.models.brief import QA, NoResultsReport, SearchAttempt
 from scout.models.posting import JobPosting
 from scout.models.stats import MarketStatistics
+from scout.nodes.skills import merge_skill_batches
 from scout.report.markdown import render_markdown, render_no_results
 from scout.sources.adzuna_mapper import convention_assumption
 from scout.state import ScoutState
