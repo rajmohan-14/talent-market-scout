@@ -2,7 +2,7 @@
   "data_origin": "live",
   "role": "Software Engineer",
   "location": "Texas",
-  "summary": "Adzuna reports 4082 matching postings for Software Engineer in Texas from the last 30 days; this run analysed 50 unique postings from 21 distinct employers. Employer-disclosed pay from 8 postings puts the middle 50% at USD 149,375 - 207,500 per year. The most requested skills are C++ (33%), Machine Learning (33%) and Communication (21%).",
+  "summary": "Adzuna reports 4082 matching postings for Software Engineer in Texas from the last 30 days; this run analysed 50 unique postings from 21 distinct employers. Employer-disclosed pay from 8 postings puts the middle 50% at USD 149,375 - 207,500 per year. Among the 26 postings that name a specific skill, the most requested are C++ (31%), Machine Learning (31%) and Communication (19%).",
   "hiring_outlook": {
     "supporting_posting_ids": [
       "5996272986",
@@ -192,7 +192,7 @@
         "recent_30d"
       ],
       "kind": "calculated",
-      "statement": "50 of 50 dated postings (100%) were posted in the 30 days before 12 Dec 2026.",
+      "statement": "50 of 50 dated postings (100%) were posted in the 30 days before the data was captured (12 Dec 2026).",
       "sample_size": 50,
       "data_quality": "good",
       "quality_notes": [],
@@ -310,12 +310,10 @@
         "skill:C++"
       ],
       "kind": "calculated",
-      "statement": "C++ is requested in 8 of 24 postings with extracted skills (33%).",
-      "sample_size": 24,
-      "data_quality": "limited",
-      "quality_notes": [
-        "Skills were found in only 24 of 50 postings (48%)."
-      ],
+      "statement": "C++ is requested in 8 of 26 postings with extracted skills (31%).",
+      "sample_size": 26,
+      "data_quality": "good",
+      "quality_notes": [],
       "confidence": "Low"
     },
     {
@@ -336,12 +334,10 @@
         "skill:Machine Learning"
       ],
       "kind": "calculated",
-      "statement": "Machine Learning is requested in 8 of 24 postings with extracted skills (33%).",
-      "sample_size": 24,
-      "data_quality": "limited",
-      "quality_notes": [
-        "Skills were found in only 24 of 50 postings (48%)."
-      ],
+      "statement": "Machine Learning is requested in 8 of 26 postings with extracted skills (31%).",
+      "sample_size": 26,
+      "data_quality": "good",
+      "quality_notes": [],
       "confidence": "Low"
     },
     {
@@ -359,12 +355,10 @@
         "skill:Communication"
       ],
       "kind": "calculated",
-      "statement": "Communication is requested in 5 of 24 postings with extracted skills (21%).",
-      "sample_size": 24,
-      "data_quality": "limited",
-      "quality_notes": [
-        "Skills were found in only 24 of 50 postings (48%)."
-      ],
+      "statement": "Communication is requested in 5 of 26 postings with extracted skills (19%).",
+      "sample_size": 26,
+      "data_quality": "good",
+      "quality_notes": [],
       "confidence": "Low"
     }
   ],
@@ -417,7 +411,7 @@
         ],
         "support_count": 8,
         "skill": "C++",
-        "share": 0.3333
+        "share": 0.3077
       },
       {
         "supporting_posting_ids": [
@@ -432,7 +426,7 @@
         ],
         "support_count": 8,
         "skill": "Machine Learning",
-        "share": 0.3333
+        "share": 0.3077
       },
       {
         "supporting_posting_ids": [
@@ -444,27 +438,28 @@
         ],
         "support_count": 5,
         "skill": "Communication",
-        "share": 0.2083
+        "share": 0.1923
       },
       {
         "supporting_posting_ids": [
-          "5996234281",
-          "6000488072",
+          "5981327295",
+          "5981845576",
+          "5978429846",
           "5977571764"
         ],
-        "support_count": 3,
-        "skill": "Java",
-        "share": 0.125
+        "support_count": 4,
+        "skill": "DevOps",
+        "share": 0.1538
       },
       {
         "supporting_posting_ids": [
-          "5989975507",
-          "5989975869",
-          "5993735106"
+          "5981327295",
+          "5981845576",
+          "5978429846"
         ],
         "support_count": 3,
-        "skill": "Python",
-        "share": 0.125
+        "skill": "back-end",
+        "share": 0.1154
       }
     ]
   },
@@ -588,7 +583,7 @@
         }
       ],
       "unknown_employer_ids": [],
-      "as_of": "2026-12-12T17:32:32.563080Z",
+      "as_of": "2026-12-12T17:21:03Z",
       "newest": "2026-12-11T21:45:42Z",
       "oldest": "2026-11-13T17:45:19Z",
       "recent_7d_ids": [
@@ -977,7 +972,7 @@
       ]
     },
     "skills": {
-      "postings_with_skills": 24,
+      "postings_with_skills": 26,
       "postings_without_skills_ids": [
         "5996272986",
         "5996272974",
@@ -1001,16 +996,14 @@
         "5994772122",
         "5994772126",
         "5994772110",
-        "5988225894",
         "5996234345",
-        "5973258212",
-        "5998545403"
+        "5973258212"
       ],
       "skills": [
         {
           "skill": "C++",
           "n_postings": 8,
-          "share": 0.3333,
+          "share": 0.3077,
           "posting_ids": [
             "5994422570",
             "5998542776",
@@ -1028,7 +1021,7 @@
         {
           "skill": "Machine Learning",
           "n_postings": 8,
-          "share": 0.3333,
+          "share": 0.3077,
           "posting_ids": [
             "5992738610",
             "5977636638",
@@ -1046,7 +1039,7 @@
         {
           "skill": "Communication",
           "n_postings": 5,
-          "share": 0.2083,
+          "share": 0.1923,
           "posting_ids": [
             "5998828794",
             "5989975507",
@@ -1060,9 +1053,75 @@
           ]
         },
         {
+          "skill": "DevOps",
+          "n_postings": 4,
+          "share": 0.1538,
+          "posting_ids": [
+            "5981327295",
+            "5981845576",
+            "5978429846",
+            "5977571764"
+          ],
+          "variants": [
+            "DevOps"
+          ]
+        },
+        {
+          "skill": "back-end",
+          "n_postings": 3,
+          "share": 0.1154,
+          "posting_ids": [
+            "5981327295",
+            "5981845576",
+            "5978429846"
+          ],
+          "variants": [
+            "back-end"
+          ]
+        },
+        {
+          "skill": "C/C++",
+          "n_postings": 3,
+          "share": 0.1154,
+          "posting_ids": [
+            "5989975507",
+            "5989975869",
+            "5993735106"
+          ],
+          "variants": [
+            "C/C++"
+          ]
+        },
+        {
+          "skill": "front-end",
+          "n_postings": 3,
+          "share": 0.1154,
+          "posting_ids": [
+            "5981327295",
+            "5981845576",
+            "5978429846"
+          ],
+          "variants": [
+            "front-end"
+          ]
+        },
+        {
+          "skill": "full-stack",
+          "n_postings": 3,
+          "share": 0.1154,
+          "posting_ids": [
+            "5981327295",
+            "5981845576",
+            "5978429846"
+          ],
+          "variants": [
+            "full-stack"
+          ]
+        },
+        {
           "skill": "Java",
           "n_postings": 3,
-          "share": 0.125,
+          "share": 0.1154,
           "posting_ids": [
             "5996234281",
             "6000488072",
@@ -1075,7 +1134,7 @@
         {
           "skill": "Python",
           "n_postings": 3,
-          "share": 0.125,
+          "share": 0.1154,
           "posting_ids": [
             "5989975507",
             "5989975869",
@@ -1088,7 +1147,7 @@
         {
           "skill": ".NET",
           "n_postings": 2,
-          "share": 0.0833,
+          "share": 0.0769,
           "posting_ids": [
             "5966700113",
             "5998415936"
@@ -1099,9 +1158,33 @@
           ]
         },
         {
+          "skill": "4G LTE",
+          "n_postings": 2,
+          "share": 0.0769,
+          "posting_ids": [
+            "5989975507",
+            "5993735106"
+          ],
+          "variants": [
+            "4G LTE"
+          ]
+        },
+        {
+          "skill": "5G NR",
+          "n_postings": 2,
+          "share": 0.0769,
+          "posting_ids": [
+            "5989975507",
+            "5993735106"
+          ],
+          "variants": [
+            "5G NR"
+          ]
+        },
+        {
           "skill": "Git",
           "n_postings": 2,
-          "share": 0.0833,
+          "share": 0.0769,
           "posting_ids": [
             "5989970167",
             "5977571764"
@@ -1111,9 +1194,33 @@
           ]
         },
         {
+          "skill": "Linux",
+          "n_postings": 2,
+          "share": 0.0769,
+          "posting_ids": [
+            "5989975869",
+            "5993735106"
+          ],
+          "variants": [
+            "Linux"
+          ]
+        },
+        {
+          "skill": "Microservices",
+          "n_postings": 2,
+          "share": 0.0769,
+          "posting_ids": [
+            "6000488072",
+            "5977571764"
+          ],
+          "variants": [
+            "Microservices"
+          ]
+        },
+        {
           "skill": "React",
           "n_postings": 2,
-          "share": 0.0833,
+          "share": 0.0769,
           "posting_ids": [
             "5989970167",
             "5977571764"
@@ -1124,9 +1231,76 @@
           ]
         },
         {
+          "skill": "Spring Boot",
+          "n_postings": 2,
+          "share": 0.0769,
+          "posting_ids": [
+            "6000488072",
+            "5977571764"
+          ],
+          "variants": [
+            "Spring Boot"
+          ]
+        },
+        {
+          "skill": "3GPP protocol stack",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5989975507"
+          ],
+          "variants": [
+            "3GPP protocol stack"
+          ]
+        },
+        {
+          "skill": "4G LTE/5G NR",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5989975869"
+          ],
+          "variants": [
+            "4G LTE/5G NR"
+          ]
+        },
+        {
+          "skill": "Agile",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5989973410"
+          ],
+          "variants": [
+            "Agile"
+          ]
+        },
+        {
+          "skill": "Angular/React",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5977571764"
+          ],
+          "variants": [
+            "Angular/React"
+          ]
+        },
+        {
+          "skill": "automated testing",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5989973410"
+          ],
+          "variants": [
+            "automated testing"
+          ]
+        },
+        {
           "skill": "AWS",
           "n_postings": 1,
-          "share": 0.0417,
+          "share": 0.0385,
           "posting_ids": [
             "6000488072"
           ],
@@ -1135,9 +1309,20 @@
           ]
         },
         {
+          "skill": "AWS Cloud",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "6000488072"
+          ],
+          "variants": [
+            "AWS Cloud"
+          ]
+        },
+        {
           "skill": "Azure",
           "n_postings": 1,
-          "share": 0.0417,
+          "share": 0.0385,
           "posting_ids": [
             "5998415936"
           ],
@@ -1146,9 +1331,75 @@
           ]
         },
         {
+          "skill": "BPMN",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5977571764"
+          ],
+          "variants": [
+            "BPMN"
+          ]
+        },
+        {
+          "skill": "CI/CD",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5977571764"
+          ],
+          "variants": [
+            "CI/CD"
+          ]
+        },
+        {
+          "skill": "dbt",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5988225894"
+          ],
+          "variants": [
+            "dbt"
+          ]
+        },
+        {
+          "skill": "Fivetran",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5988225894"
+          ],
+          "variants": [
+            "Fivetran"
+          ]
+        },
+        {
+          "skill": "Flowable",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5977571764"
+          ],
+          "variants": [
+            "Flowable"
+          ]
+        },
+        {
+          "skill": "Java 21",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5977571764"
+          ],
+          "variants": [
+            "Java 21"
+          ]
+        },
+        {
           "skill": "JavaScript",
           "n_postings": 1,
-          "share": 0.0417,
+          "share": 0.0385,
           "posting_ids": [
             "5989970167"
           ],
@@ -1157,9 +1408,64 @@
           ]
         },
         {
+          "skill": "Kafka",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5977571764"
+          ],
+          "variants": [
+            "Kafka"
+          ]
+        },
+        {
+          "skill": "LabVIEW",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5998545403"
+          ],
+          "variants": [
+            "LabVIEW"
+          ]
+        },
+        {
+          "skill": "NoSQL databases",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5977571764"
+          ],
+          "variants": [
+            "NoSQL databases"
+          ]
+        },
+        {
+          "skill": "Oracle",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5977571764"
+          ],
+          "variants": [
+            "Oracle"
+          ]
+        },
+        {
+          "skill": "REST APIs",
+          "n_postings": 1,
+          "share": 0.0385,
+          "posting_ids": [
+            "5977571764"
+          ],
+          "variants": [
+            "REST APIs"
+          ]
+        },
+        {
           "skill": "TypeScript",
           "n_postings": 1,
-          "share": 0.0417,
+          "share": 0.0385,
           "posting_ids": [
             "5975947797"
           ],
@@ -1241,6 +1547,21 @@
         },
         {
           "posting_id": "6000488072",
+          "raw": "Spring Boot",
+          "normalized": "Spring Boot"
+        },
+        {
+          "posting_id": "6000488072",
+          "raw": "Microservices",
+          "normalized": "Microservices"
+        },
+        {
+          "posting_id": "6000488072",
+          "raw": "AWS Cloud",
+          "normalized": "AWS Cloud"
+        },
+        {
+          "posting_id": "6000488072",
           "raw": "AWS",
           "normalized": "AWS"
         },
@@ -1255,9 +1576,54 @@
           "normalized": "C++"
         },
         {
+          "posting_id": "5988225894",
+          "raw": "Fivetran",
+          "normalized": "Fivetran"
+        },
+        {
+          "posting_id": "5988225894",
+          "raw": "dbt",
+          "normalized": "dbt"
+        },
+        {
+          "posting_id": "5981327295",
+          "raw": "front-end",
+          "normalized": "front-end"
+        },
+        {
+          "posting_id": "5981327295",
+          "raw": "back-end",
+          "normalized": "back-end"
+        },
+        {
+          "posting_id": "5981327295",
+          "raw": "full-stack",
+          "normalized": "full-stack"
+        },
+        {
           "posting_id": "5981327295",
           "raw": "machine learning",
           "normalized": "Machine Learning"
+        },
+        {
+          "posting_id": "5981327295",
+          "raw": "DevOps",
+          "normalized": "DevOps"
+        },
+        {
+          "posting_id": "5981845576",
+          "raw": "front-end",
+          "normalized": "front-end"
+        },
+        {
+          "posting_id": "5981845576",
+          "raw": "back-end",
+          "normalized": "back-end"
+        },
+        {
+          "posting_id": "5981845576",
+          "raw": "full-stack",
+          "normalized": "full-stack"
         },
         {
           "posting_id": "5981845576",
@@ -1265,14 +1631,34 @@
           "normalized": "Machine Learning"
         },
         {
+          "posting_id": "5981845576",
+          "raw": "DevOps",
+          "normalized": "DevOps"
+        },
+        {
+          "posting_id": "5978429846",
+          "raw": "front-end",
+          "normalized": "front-end"
+        },
+        {
+          "posting_id": "5978429846",
+          "raw": "back-end",
+          "normalized": "back-end"
+        },
+        {
+          "posting_id": "5978429846",
+          "raw": "full-stack",
+          "normalized": "full-stack"
+        },
+        {
           "posting_id": "5978429846",
           "raw": "machine learning",
           "normalized": "Machine Learning"
         },
         {
-          "posting_id": "5966700113",
-          "raw": ".Net",
-          "normalized": ".NET"
+          "posting_id": "5978429846",
+          "raw": "DevOps",
+          "normalized": "DevOps"
         },
         {
           "posting_id": "5966700113",
@@ -1281,8 +1667,28 @@
         },
         {
           "posting_id": "5989975507",
-          "raw": "communication",
-          "normalized": "Communication"
+          "raw": "C/C++",
+          "normalized": "C/C++"
+        },
+        {
+          "posting_id": "5989975507",
+          "raw": "Python",
+          "normalized": "Python"
+        },
+        {
+          "posting_id": "5989975507",
+          "raw": "4G LTE",
+          "normalized": "4G LTE"
+        },
+        {
+          "posting_id": "5989975507",
+          "raw": "5G NR",
+          "normalized": "5G NR"
+        },
+        {
+          "posting_id": "5989975507",
+          "raw": "3GPP protocol stack",
+          "normalized": "3GPP protocol stack"
         },
         {
           "posting_id": "5989975507",
@@ -1293,11 +1699,6 @@
           "posting_id": "5989975507",
           "raw": "C++",
           "normalized": "C++"
-        },
-        {
-          "posting_id": "5989975507",
-          "raw": "Python",
-          "normalized": "Python"
         },
         {
           "posting_id": "5989973410",
@@ -1305,9 +1706,19 @@
           "normalized": "C++"
         },
         {
+          "posting_id": "5989973410",
+          "raw": "automated testing",
+          "normalized": "automated testing"
+        },
+        {
+          "posting_id": "5989973410",
+          "raw": "Agile",
+          "normalized": "Agile"
+        },
+        {
           "posting_id": "5989975869",
-          "raw": "C++",
-          "normalized": "C++"
+          "raw": "C/C++",
+          "normalized": "C/C++"
         },
         {
           "posting_id": "5989975869",
@@ -1316,28 +1727,93 @@
         },
         {
           "posting_id": "5989975869",
+          "raw": "Linux",
+          "normalized": "Linux"
+        },
+        {
+          "posting_id": "5989975869",
+          "raw": "4G LTE/5G NR",
+          "normalized": "4G LTE/5G NR"
+        },
+        {
+          "posting_id": "5989975869",
+          "raw": "C++",
+          "normalized": "C++"
+        },
+        {
+          "posting_id": "5989975869",
           "raw": "communication",
           "normalized": "Communication"
         },
         {
           "posting_id": "5977571764",
-          "raw": "Java",
-          "normalized": "Java"
+          "raw": "Java 21",
+          "normalized": "Java 21"
         },
         {
           "posting_id": "5977571764",
-          "raw": "Java",
-          "normalized": "Java"
+          "raw": "Spring Boot",
+          "normalized": "Spring Boot"
         },
         {
           "posting_id": "5977571764",
-          "raw": "Java",
-          "normalized": "Java"
+          "raw": "Microservices",
+          "normalized": "Microservices"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "REST APIs",
+          "normalized": "REST APIs"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "Kafka",
+          "normalized": "Kafka"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "Oracle",
+          "normalized": "Oracle"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "NoSQL databases",
+          "normalized": "NoSQL databases"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "CI/CD",
+          "normalized": "CI/CD"
         },
         {
           "posting_id": "5977571764",
           "raw": "Git",
           "normalized": "Git"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "DevOps",
+          "normalized": "DevOps"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "Angular/React",
+          "normalized": "Angular/React"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "Flowable",
+          "normalized": "Flowable"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "BPMN",
+          "normalized": "BPMN"
+        },
+        {
+          "posting_id": "5977571764",
+          "raw": "Java",
+          "normalized": "Java"
         },
         {
           "posting_id": "5977571764",
@@ -1360,6 +1836,36 @@
           "normalized": "Azure"
         },
         {
+          "posting_id": "5998545403",
+          "raw": "LabVIEW",
+          "normalized": "LabVIEW"
+        },
+        {
+          "posting_id": "5993735106",
+          "raw": "C/C++",
+          "normalized": "C/C++"
+        },
+        {
+          "posting_id": "5993735106",
+          "raw": "Python",
+          "normalized": "Python"
+        },
+        {
+          "posting_id": "5993735106",
+          "raw": "Linux",
+          "normalized": "Linux"
+        },
+        {
+          "posting_id": "5993735106",
+          "raw": "4G LTE",
+          "normalized": "4G LTE"
+        },
+        {
+          "posting_id": "5993735106",
+          "raw": "5G NR",
+          "normalized": "5G NR"
+        },
+        {
           "posting_id": "5993735106",
           "raw": "communication",
           "normalized": "Communication"
@@ -1368,11 +1874,6 @@
           "posting_id": "5993735106",
           "raw": "C++",
           "normalized": "C++"
-        },
-        {
-          "posting_id": "5993735106",
-          "raw": "Python",
-          "normalized": "Python"
         }
       ]
     }
@@ -1544,7 +2045,34 @@
     "attribution": "Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.com)",
     "adzuna_reported_total": 4082,
     "relevance_exclusions": [],
-    "generated_at": "2026-12-12T17:32:32.568380Z",
+    "skill_extraction": {
+      "batch_size": 25,
+      "batches": 2,
+      "postings": 50,
+      "statuses": {
+        "model": 2
+      },
+      "failed_batches": [],
+      "rule_fallback_posting_ids": [],
+      "no_text_posting_ids": [],
+      "rejected_count": 2,
+      "model_kept": 57,
+      "dictionary_added": 23,
+      "rejected_examples": [
+        {
+          "posting_id": "5989976910",
+          "skill": "Python",
+          "reason": "not found in the posting text"
+        },
+        {
+          "posting_id": "5989976910",
+          "skill": "Linux",
+          "reason": "not found in the posting text"
+        }
+      ],
+      "unknown_ids_from_model": []
+    },
+    "generated_at": "2026-12-13T06:47:45.270115Z",
     "questions_and_answers": [
       {
         "round": 1,
@@ -1648,13 +2176,14 @@
       "Adzuna 'us' employer-disclosed salaries treated as annual USD: an observed, configurable convention (checked 2026-12-12 on 7 postings), not an official Adzuna guarantee. Period: Explicitly observed on 7/7 readable adzuna.com job pages of employer-disclosed postings ('$... per year'); all seven ranges match the API salary_min/salary_max. Currency: Inferred, not stated: the pages show a '$' sign on Adzuna's US website; 'USD' is not written on any of them. Coverage: 7/8 employer-disclosed pages from one search were readable; 1 was unavailable (HTTP 429 rate limit on adzuna.com). Adzuna-predicted salaries are not covered and stay out of employer-disclosed statistics."
     ],
     "limitations": [
-      "Some postings came from a cached Adzuna response captured at 2026-12-12T17:21:03+00:00.",
-      "Skills are counted only when a known skill name literally appears in Adzuna's ~500-character description snippet; skills outside the known list or beyond the snippet's cut-off are not counted.",
+      "Some postings came from a cached Adzuna response captured at 2026-12-12T17:21:03+00:00; the 30-day window is measured from that capture time.",
+      "2 model-suggested skill mention(s) were rejected because they do not appear in the posting text (examples in brief.json).",
+      "Skills were extracted by the LLM in batches from Adzuna's ~500-character description snippets, plus a fixed list of known skills, and kept only if they literally appear in that posting's text (documented aliases such as Postgres/PostgreSQL allowed; single generic words such as 'analytics' rejected); skills beyond the snippet's cut-off are not counted.",
       "Postings show employer demand only; candidate supply is not observed, so the hiring outlook is a demand-side heuristic.",
       "16% of postings disclose an employer salary; 8 postings had a known currency and period.",
       "42 postings carry only a jobs-API salary estimate; these are reported separately and never used for the salary band.",
       "42 salaries excluded from statistics: unknown currency.",
-      "No skills were found in 26 postings."
+      "No skills were found in 24 postings."
     ],
     "confidence_rules": {
       "high_min_support": 30,

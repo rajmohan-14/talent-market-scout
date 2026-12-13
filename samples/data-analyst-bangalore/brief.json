@@ -2,7 +2,7 @@
   "data_origin": "live",
   "role": "Data Analyst",
   "location": "Bangalore",
-  "summary": "Adzuna reports 211 matching postings for Data Analyst in Bangalore from the last 30 days; this run analysed 49 unique postings from 44 distinct employers. Employer-disclosed pay from 6 postings puts the middle 50% at INR 1,100,000 - 1,562,500 per year. The most requested skills are SQL (50%), Power BI (25%) and Python (25%).",
+  "summary": "Adzuna reports 211 matching postings for Data Analyst in Bangalore from the last 30 days; this run analysed 49 unique postings from 44 distinct employers. Employer-disclosed pay from 6 postings puts the middle 50% at INR 1,100,000 - 1,562,500 per year. Only 9 of 49 postings (18%) name a specific skill in their snippet; among them, the most requested are SQL (4), Power BI (2) and Python (2).",
   "hiring_outlook": {
     "supporting_posting_ids": [
       "5969568911",
@@ -189,7 +189,7 @@
         "recent_30d"
       ],
       "kind": "calculated",
-      "statement": "49 of 49 dated postings (100%) were posted in the 30 days before 12 Dec 2026.",
+      "statement": "49 of 49 dated postings (100%) were posted in the 30 days before the data was captured (12 Dec 2026).",
       "sample_size": 49,
       "data_quality": "good",
       "quality_notes": [],
@@ -281,11 +281,11 @@
         "skill:SQL"
       ],
       "kind": "calculated",
-      "statement": "SQL is requested in 4 of 8 postings with extracted skills (50%).",
-      "sample_size": 8,
+      "statement": "SQL is requested in 4 of 9 postings with extracted skills (44%).",
+      "sample_size": 9,
       "data_quality": "limited",
       "quality_notes": [
-        "Skills were found in only 8 of 49 postings (16%)."
+        "Skills were found in only 9 of 49 postings (18%)."
       ],
       "confidence": "Low"
     },
@@ -301,11 +301,11 @@
         "skill:Power BI"
       ],
       "kind": "calculated",
-      "statement": "Power BI is requested in 2 of 8 postings with extracted skills (25%).",
-      "sample_size": 8,
+      "statement": "Power BI is requested in 2 of 9 postings with extracted skills (22%).",
+      "sample_size": 9,
       "data_quality": "limited",
       "quality_notes": [
-        "Skills were found in only 8 of 49 postings (16%)."
+        "Skills were found in only 9 of 49 postings (18%)."
       ],
       "confidence": "Low"
     },
@@ -321,11 +321,11 @@
         "skill:Python"
       ],
       "kind": "calculated",
-      "statement": "Python is requested in 2 of 8 postings with extracted skills (25%).",
-      "sample_size": 8,
+      "statement": "Python is requested in 2 of 9 postings with extracted skills (22%).",
+      "sample_size": 9,
       "data_quality": "limited",
       "quality_notes": [
-        "Skills were found in only 8 of 49 postings (16%)."
+        "Skills were found in only 9 of 49 postings (18%)."
       ],
       "confidence": "Low"
     }
@@ -379,7 +379,7 @@
         ],
         "support_count": 4,
         "skill": "SQL",
-        "share": 0.5
+        "share": 0.4444
       },
       {
         "supporting_posting_ids": [
@@ -388,7 +388,7 @@
         ],
         "support_count": 2,
         "skill": "Power BI",
-        "share": 0.25
+        "share": 0.2222
       },
       {
         "supporting_posting_ids": [
@@ -397,7 +397,7 @@
         ],
         "support_count": 2,
         "skill": "Python",
-        "share": 0.25
+        "share": 0.2222
       },
       {
         "supporting_posting_ids": [
@@ -406,7 +406,7 @@
         ],
         "support_count": 2,
         "skill": "Statistics",
-        "share": 0.25
+        "share": 0.2222
       },
       {
         "supporting_posting_ids": [
@@ -414,7 +414,7 @@
         ],
         "support_count": 1,
         "skill": "Azure",
-        "share": 0.125
+        "share": 0.1111
       }
     ]
   },
@@ -533,7 +533,7 @@
         }
       ],
       "unknown_employer_ids": [],
-      "as_of": "2026-12-12T16:53:32.201795Z",
+      "as_of": "2026-12-12T16:32:57Z",
       "newest": "2026-12-12T12:46:18Z",
       "oldest": "2026-11-12T18:32:49Z",
       "recent_7d_ids": [
@@ -695,7 +695,7 @@
       ]
     },
     "skills": {
-      "postings_with_skills": 8,
+      "postings_with_skills": 9,
       "postings_without_skills_ids": [
         "5969568911",
         "5989783492",
@@ -703,7 +703,6 @@
         "5972370915",
         "5982300432",
         "5964774530",
-        "5972408749",
         "5979238099",
         "5995666089",
         "6000804540",
@@ -743,7 +742,7 @@
         {
           "skill": "SQL",
           "n_postings": 4,
-          "share": 0.5,
+          "share": 0.4444,
           "posting_ids": [
             "5983734064",
             "6000805227",
@@ -757,7 +756,7 @@
         {
           "skill": "Power BI",
           "n_postings": 2,
-          "share": 0.25,
+          "share": 0.2222,
           "posting_ids": [
             "5983734064",
             "5996767200"
@@ -769,7 +768,7 @@
         {
           "skill": "Python",
           "n_postings": 2,
-          "share": 0.25,
+          "share": 0.2222,
           "posting_ids": [
             "6000805227",
             "5993596793"
@@ -781,7 +780,7 @@
         {
           "skill": "Statistics",
           "n_postings": 2,
-          "share": 0.25,
+          "share": 0.2222,
           "posting_ids": [
             "5964494066",
             "5963084588"
@@ -793,7 +792,7 @@
         {
           "skill": "Azure",
           "n_postings": 1,
-          "share": 0.125,
+          "share": 0.1111,
           "posting_ids": [
             "5967974292"
           ],
@@ -804,7 +803,7 @@
         {
           "skill": "Data Visualization",
           "n_postings": 1,
-          "share": 0.125,
+          "share": 0.1111,
           "posting_ids": [
             "5986479610"
           ],
@@ -813,14 +812,80 @@
           ]
         },
         {
+          "skill": "Databricks",
+          "n_postings": 1,
+          "share": 0.1111,
+          "posting_ids": [
+            "5972408749"
+          ],
+          "variants": [
+            "Databricks"
+          ]
+        },
+        {
+          "skill": "DAX",
+          "n_postings": 1,
+          "share": 0.1111,
+          "posting_ids": [
+            "5983734064"
+          ],
+          "variants": [
+            "DAX"
+          ]
+        },
+        {
+          "skill": "PL/SQL",
+          "n_postings": 1,
+          "share": 0.1111,
+          "posting_ids": [
+            "6000805227"
+          ],
+          "variants": [
+            "PL/SQL"
+          ]
+        },
+        {
+          "skill": "Power Query",
+          "n_postings": 1,
+          "share": 0.1111,
+          "posting_ids": [
+            "5983734064"
+          ],
+          "variants": [
+            "Power Query"
+          ]
+        },
+        {
           "skill": "PySpark",
           "n_postings": 1,
-          "share": 0.125,
+          "share": 0.1111,
           "posting_ids": [
             "6000805227"
           ],
           "variants": [
             "PySpark"
+          ]
+        },
+        {
+          "skill": "SAP",
+          "n_postings": 1,
+          "share": 0.1111,
+          "posting_ids": [
+            "5972408749"
+          ],
+          "variants": [
+            "SAP"
+          ]
+        },
+        {
+          "skill": "SAS",
+          "n_postings": 1,
+          "share": 0.1111,
+          "posting_ids": [
+            "6000805227"
+          ],
+          "variants": [
+            "SAS"
           ]
         }
       ],
@@ -832,18 +897,13 @@
         },
         {
           "posting_id": "5983734064",
-          "raw": "Power BI",
-          "normalized": "Power BI"
+          "raw": "DAX",
+          "normalized": "DAX"
         },
         {
           "posting_id": "5983734064",
-          "raw": "Power BI",
-          "normalized": "Power BI"
-        },
-        {
-          "posting_id": "5983734064",
-          "raw": "SQL",
-          "normalized": "SQL"
+          "raw": "Power Query",
+          "normalized": "Power Query"
         },
         {
           "posting_id": "5983734064",
@@ -857,8 +917,8 @@
         },
         {
           "posting_id": "6000805227",
-          "raw": "SQL",
-          "normalized": "SQL"
+          "raw": "PL/SQL",
+          "normalized": "PL/SQL"
         },
         {
           "posting_id": "6000805227",
@@ -867,23 +927,28 @@
         },
         {
           "posting_id": "6000805227",
+          "raw": "SAS",
+          "normalized": "SAS"
+        },
+        {
+          "posting_id": "6000805227",
           "raw": "PySpark",
           "normalized": "PySpark"
+        },
+        {
+          "posting_id": "5972408749",
+          "raw": "SAP",
+          "normalized": "SAP"
+        },
+        {
+          "posting_id": "5972408749",
+          "raw": "Databricks",
+          "normalized": "Databricks"
         },
         {
           "posting_id": "5996767200",
           "raw": "SQL",
           "normalized": "SQL"
-        },
-        {
-          "posting_id": "5996767200",
-          "raw": "Power BI",
-          "normalized": "Power BI"
-        },
-        {
-          "posting_id": "5996767200",
-          "raw": "Power BI",
-          "normalized": "Power BI"
         },
         {
           "posting_id": "5996767200",
@@ -906,11 +971,6 @@
           "normalized": "Azure"
         },
         {
-          "posting_id": "5967974292",
-          "raw": "Azure",
-          "normalized": "Azure"
-        },
-        {
           "posting_id": "5993596793",
           "raw": "Python",
           "normalized": "Python"
@@ -919,21 +979,6 @@
           "posting_id": "5993596793",
           "raw": "SQL",
           "normalized": "SQL"
-        },
-        {
-          "posting_id": "5993596793",
-          "raw": "SQL",
-          "normalized": "SQL"
-        },
-        {
-          "posting_id": "5993596793",
-          "raw": "Python",
-          "normalized": "Python"
-        },
-        {
-          "posting_id": "5986479610",
-          "raw": "Data Visualization",
-          "normalized": "Data Visualization"
         },
         {
           "posting_id": "5986479610",
@@ -1100,7 +1145,23 @@
     "attribution": "Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.in)",
     "adzuna_reported_total": 211,
     "relevance_exclusions": [],
-    "generated_at": "2026-12-12T16:53:32.209794Z",
+    "skill_extraction": {
+      "batch_size": 25,
+      "batches": 2,
+      "postings": 50,
+      "statuses": {
+        "model": 2
+      },
+      "failed_batches": [],
+      "rule_fallback_posting_ids": [],
+      "no_text_posting_ids": [],
+      "rejected_count": 0,
+      "model_kept": 13,
+      "dictionary_added": 6,
+      "rejected_examples": [],
+      "unknown_ids_from_model": []
+    },
+    "generated_at": "2026-12-13T06:46:28.282217Z",
     "questions_and_answers": [],
     "search_log": [
       {
@@ -1187,14 +1248,16 @@
       "5994272064"
     ],
     "assumptions": [
-      "Adzuna 'in' employer-disclosed salaries treated as annual INR: an observed, configurable convention (checked 2026-12-12 on 4 postings), not an official Adzuna guarantee. Period: Explicitly observed on 4/4 adzuna.in job pages: two show 'INR per year', two show 'lacs/annum'; all four ranges match the API salary_min/salary_max. Currency: Explicitly stated ('INR') on 2/4 pages; inferred for the other 2 from lakh-denominated displays ('lacs/annum') on the India endpoint. Predicted salaries are not covered."
+      "Request interpreted with structured output from the intake model; every field checked in Python.",
+      "Country 'in' inferred from location 'Bangalore' (not stated in the request).",
+      "Adzuna 'in' employer-disclosed salaries treated as annual INR: an observed, configurable convention (checked 2026-12-12 on 4 postings), not an official Adzuna guarantee. Period: Explicitly observed on 4/4 adzuna.in job pages: two show 'INR per year', two show 'lacs/annum'; all four ranges match the API salary_min/salary_max. Currency: Explicitly stated ('INR') on 2/4 pages; inferred for the other 2 from lakh-denominated displays ('lacs/annum') on the India endpoint. Coverage: 4/4 employer-disclosed postings from one search checked. Adzuna-predicted salaries are not covered and stay out of employer-disclosed statistics."
     ],
     "limitations": [
-      "Some postings came from a cached Adzuna response captured at 2026-12-12T16:32:57+00:00.",
-      "Skills are counted only when a known skill name literally appears in Adzuna's ~500-character description snippet; skills outside the known list or beyond the snippet's cut-off are not counted.",
+      "Some postings came from a cached Adzuna response captured at 2026-12-12T16:32:57+00:00; the 30-day window is measured from that capture time.",
+      "Skills were extracted by the LLM in batches from Adzuna's ~500-character description snippets, plus a fixed list of known skills, and kept only if they literally appear in that posting's text (documented aliases such as Postgres/PostgreSQL allowed; single generic words such as 'analytics' rejected); skills beyond the snippet's cut-off are not counted.",
       "Postings show employer demand only; candidate supply is not observed, so the hiring outlook is a demand-side heuristic.",
       "12% of postings disclose an employer salary; 6 postings had a known currency and period.",
-      "No skills were found in 41 postings."
+      "No skills were found in 40 postings."
     ],
     "confidence_rules": {
       "high_min_support": 30,

@@ -29,9 +29,8 @@
       "salary": null,
       "skills_found_in_snippet": [
         "Power BI",
-        "Power BI",
-        "Power BI",
-        "SQL",
+        "DAX",
+        "Power Query",
         "SQL"
       ],
       "status": "analysed",
@@ -148,8 +147,9 @@
       "salary": null,
       "skills_found_in_snippet": [
         "SQL",
-        "SQL",
+        "PL/SQL",
         "Python",
+        "SAS",
         "PySpark"
       ],
       "status": "analysed",
@@ -171,7 +171,10 @@
       "created": "2026-11-20T09:41:04Z",
       "source_url": "https://www.adzuna.in/details/5972408749",
       "salary": null,
-      "skills_found_in_snippet": [],
+      "skills_found_in_snippet": [
+        "SAP",
+        "Databricks"
+      ],
       "status": "analysed",
       "supports": [
         "I1",
@@ -237,8 +240,6 @@
       "salary": null,
       "skills_found_in_snippet": [
         "SQL",
-        "Power BI",
-        "Power BI",
         "Power BI"
       ],
       "status": "analysed",
@@ -619,7 +620,6 @@
         "basis": "Observed Adzuna 'in' convention (verified 2026-12-12, not an official Adzuna guarantee): annual INR"
       },
       "skills_found_in_snippet": [
-        "Azure",
         "Azure"
       ],
       "status": "analysed",
@@ -664,9 +664,7 @@
       },
       "skills_found_in_snippet": [
         "Python",
-        "SQL",
-        "SQL",
-        "Python"
+        "SQL"
       ],
       "status": "analysed",
       "supports": [
@@ -735,7 +733,6 @@
       "source_url": "https://www.adzuna.in/details/5986479610",
       "salary": null,
       "skills_found_in_snippet": [
-        "Data Visualization",
         "Data Visualization"
       ],
       "status": "analysed",

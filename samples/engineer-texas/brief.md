@@ -1,12 +1,12 @@
 # Talent Market Brief: Software Engineer - Texas
 
-*Generated 12 Dec 2026 17:32 UTC · Source: Adzuna API (cached response) · 50 unique postings analysed*
+*Generated 13 Dec 2026 06:47 UTC · Source: Adzuna API (cached response) · 50 unique postings analysed*
 
 *Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.com)*
 
 ## Summary
 
-Adzuna reports 4082 matching postings for Software Engineer in Texas from the last 30 days; this run analysed 50 unique postings from 21 distinct employers. Employer-disclosed pay from 8 postings puts the middle 50% at USD 149,375 - 207,500 per year. The most requested skills are C++ (33%), Machine Learning (33%) and Communication (21%).
+Adzuna reports 4082 matching postings for Software Engineer in Texas from the last 30 days; this run analysed 50 unique postings from 21 distinct employers. Employer-disclosed pay from 8 postings puts the middle 50% at USD 149,375 - 207,500 per year. Among the 26 postings that name a specific skill, the most requested are C++ (31%), Machine Learning (31%) and Communication (19%).
 
 ## Hiring outlook: **Competitive**
 
@@ -21,19 +21,19 @@ How the label is chosen: Directional demand-side rule: Hard to fill = Adzuna rep
 | # | Insight | Type | Confidence | Postings |
 |---|---|---|---|---|
 | I1 | This run analysed 50 unique postings for Software Engineer in Texas, from 21 distinct employers. | calculated | **High** | 50 of 50 |
-| I2 | 50 of 50 dated postings (100%) were posted in the 30 days before 12 Dec 2026. | calculated | **High** | 50 of 50 |
+| I2 | 50 of 50 dated postings (100%) were posted in the 30 days before the data was captured (12 Dec 2026). | calculated | **High** | 50 of 50 |
 | I3 | Top hiring employers by posting count: DataAnnotation (8), Housecall Pro (6), dbt Labs (4), IBM (4) and Judge Group, Inc. (4). | observed | **Medium** | 26 of 50 |
 | I4 | 8 of 50 postings (16%) disclose an employer salary. | calculated | **Low** | 8 of 50 |
 | I5 | Median employer-disclosed pay is USD 188,000 per year, middle 50% USD 149,375 - 207,500, from 8 postings. | calculated | **Low** | 8 of 50 |
-| I6 | C++ is requested in 8 of 24 postings with extracted skills (33%). ⚠ Skills were found in only 24 of 50 postings (48%). | calculated | **Low** | 8 of 24 |
-| I7 | Machine Learning is requested in 8 of 24 postings with extracted skills (33%). ⚠ Skills were found in only 24 of 50 postings (48%). | calculated | **Low** | 8 of 24 |
-| I8 | Communication is requested in 5 of 24 postings with extracted skills (21%). ⚠ Skills were found in only 24 of 50 postings (48%). | calculated | **Low** | 5 of 24 |
+| I6 | C++ is requested in 8 of 26 postings with extracted skills (31%). | calculated | **Low** | 8 of 26 |
+| I7 | Machine Learning is requested in 8 of 26 postings with extracted skills (31%). | calculated | **Low** | 8 of 26 |
+| I8 | Communication is requested in 5 of 26 postings with extracted skills (19%). | calculated | **Low** | 5 of 26 |
 
 ## Recommendations
 
 - **Job title:** Software Engineer - Most common title: 6 of 50 postings use it.
 - **Salary band:** USD 149,375 - 207,500 per year (confidence Low). Middle 50% of 8 employer-disclosed USD salaries (per year).
-- **Lead the job description with:** C++ (8 postings, 33%), Machine Learning (8 postings, 33%), Communication (5 postings, 21%), Java (3 postings, 13%), Python (3 postings, 13%)
+- **Lead the job description with:** C++ (8 postings, 31%), Machine Learning (8 postings, 31%), Communication (5 postings, 19%), DevOps (4 postings, 15%), back-end (3 postings, 12%)
 
 ## Compensation detail
 
@@ -49,20 +49,20 @@ Rules: Currencies are never converted. Monthly salaries converted to annual (x12
 
 ## Skills
 
-Counted once per posting, across 24 postings with extracted skills.
+Counted once per posting, across 26 postings with extracted skills.
 
 | Skill | Postings | Share | Spellings merged |
 |---|---|---|---|
-| C++ | 8 | 33% | C++ |
-| Machine Learning | 8 | 33% | machine learning |
-| Communication | 5 | 21% | communication, communication skills |
-| Java | 3 | 13% | Java |
-| Python | 3 | 13% | Python |
-| .NET | 2 | 8% | .NET, .Net |
-| Git | 2 | 8% | Git |
-| React | 2 | 8% | React, React.js |
-| AWS | 1 | 4% | AWS |
-| Azure | 1 | 4% | Microsoft Azure |
+| C++ | 8 | 31% | C++ |
+| Machine Learning | 8 | 31% | machine learning |
+| Communication | 5 | 19% | communication, communication skills |
+| DevOps | 4 | 15% | DevOps |
+| back-end | 3 | 12% | back-end |
+| C/C++ | 3 | 12% | C/C++ |
+| front-end | 3 | 12% | front-end |
+| full-stack | 3 | 12% | full-stack |
+| Java | 3 | 12% | Java |
+| Python | 3 | 12% | Python |
 
 ## Top employers
 
@@ -99,6 +99,7 @@ Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.
   - (round 1) Should I cover the whole of Texas, or a specific city (e.g. Austin, Dallas, Houston)? Reply 'whole state' or a city name. → *Whole state of Texas*
 - **Adzuna-reported matches:** 4082 for the requested search (reported by the API, not counted or verified by this run)
 - **Postings in this run:** 50 fetched, 0 duplicates removed, 0 excluded as unrelated titles, 50 analysed
+- **Skill extraction:** 50 postings in 2 batches of up to 25 (2 model); 57 skill mention(s) from the model kept after validation; 2 model suggestion(s) rejected; 23 added by the known-skill list
 - **Search log:**
   - Attempt 1 (initial: requested title in the requested location, last 30 days): query 'Software Engineer' in Texas, last 30 days → 50 returned, 0 older than 30 days dropped, 0 duplicates, 50 new, 50 unique so far [cache; arguments chosen by model; Adzuna reported 4082 matches]
 - **Assumptions:**
@@ -106,11 +107,12 @@ Jobs by Adzuna. Vacancy and salary data from The Adzuna API (https://www.adzuna.
   - Country 'us' inferred from location 'Texas' (not stated in the request).
   - Adzuna 'us' employer-disclosed salaries treated as annual USD: an observed, configurable convention (checked 2026-12-12 on 7 postings), not an official Adzuna guarantee. Period: Explicitly observed on 7/7 readable adzuna.com job pages of employer-disclosed postings ('$... per year'); all seven ranges match the API salary_min/salary_max. Currency: Inferred, not stated: the pages show a '$' sign on Adzuna's US website; 'USD' is not written on any of them. Coverage: 7/8 employer-disclosed pages from one search were readable; 1 was unavailable (HTTP 429 rate limit on adzuna.com). Adzuna-predicted salaries are not covered and stay out of employer-disclosed statistics.
 - **Limitations:**
-  - Some postings came from a cached Adzuna response captured at 2026-12-12T17:21:03+00:00.
-  - Skills are counted only when a known skill name literally appears in Adzuna's ~500-character description snippet; skills outside the known list or beyond the snippet's cut-off are not counted.
+  - Some postings came from a cached Adzuna response captured at 2026-12-12T17:21:03+00:00; the 30-day window is measured from that capture time.
+  - 2 model-suggested skill mention(s) were rejected because they do not appear in the posting text (examples in brief.json).
+  - Skills were extracted by the LLM in batches from Adzuna's ~500-character description snippets, plus a fixed list of known skills, and kept only if they literally appear in that posting's text (documented aliases such as Postgres/PostgreSQL allowed; single generic words such as 'analytics' rejected); skills beyond the snippet's cut-off are not counted.
   - Postings show employer demand only; candidate supply is not observed, so the hiring outlook is a demand-side heuristic.
   - 16% of postings disclose an employer salary; 8 postings had a known currency and period.
   - 42 postings carry only a jobs-API salary estimate; these are reported separately and never used for the salary band.
   - 42 salaries excluded from statistics: unknown currency.
-  - No skills were found in 26 postings.
+  - No skills were found in 24 postings.
 - **Confidence rules:** High = at least 30 supporting postings and good data quality; Medium = at least 10, or High-sized evidence with limited quality; Low = fewer. Limited quality = estimated salaries, salary middle-50% wider than 60% of the median, or skills found in under 50% of postings.

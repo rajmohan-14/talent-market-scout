@@ -534,8 +534,7 @@
       "status": "analysed",
       "supports": [
         "I1",
-        "I2",
-        "skill:Java"
+        "I2"
       ]
     },
     {
@@ -677,14 +676,16 @@
       },
       "skills_found_in_snippet": [
         "Java",
+        "Spring Boot",
+        "Microservices",
+        "AWS Cloud",
         "AWS"
       ],
       "status": "analysed",
       "supports": [
         "I1",
         "I2",
-        "I3",
-        "skill:Java"
+        "I3"
       ]
     },
     {
@@ -911,7 +912,10 @@
         "source": "predicted",
         "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
       },
-      "skills_found_in_snippet": [],
+      "skills_found_in_snippet": [
+        "Fivetran",
+        "dbt"
+      ],
       "status": "analysed",
       "supports": [
         "I1",
@@ -935,7 +939,11 @@
         "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
       },
       "skills_found_in_snippet": [
-        "machine learning"
+        "front-end",
+        "back-end",
+        "full-stack",
+        "machine learning",
+        "DevOps"
       ],
       "status": "analysed",
       "supports": [
@@ -943,7 +951,9 @@
         "I2",
         "I3",
         "I7",
-        "skill:Machine Learning"
+        "skill:Machine Learning",
+        "skill:DevOps",
+        "skill:back-end"
       ]
     },
     {
@@ -962,7 +972,11 @@
         "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
       },
       "skills_found_in_snippet": [
-        "machine learning"
+        "front-end",
+        "back-end",
+        "full-stack",
+        "machine learning",
+        "DevOps"
       ],
       "status": "analysed",
       "supports": [
@@ -970,7 +984,9 @@
         "I2",
         "I3",
         "I7",
-        "skill:Machine Learning"
+        "skill:Machine Learning",
+        "skill:DevOps",
+        "skill:back-end"
       ]
     },
     {
@@ -989,7 +1005,11 @@
         "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
       },
       "skills_found_in_snippet": [
-        "machine learning"
+        "front-end",
+        "back-end",
+        "full-stack",
+        "machine learning",
+        "DevOps"
       ],
       "status": "analysed",
       "supports": [
@@ -997,7 +1017,9 @@
         "I2",
         "I3",
         "I7",
-        "skill:Machine Learning"
+        "skill:Machine Learning",
+        "skill:DevOps",
+        "skill:back-end"
       ]
     },
     {
@@ -1016,7 +1038,6 @@
         "basis": "Observed Adzuna 'us' convention (verified 2026-12-12, not an official Adzuna guarantee): annual USD"
       },
       "skills_found_in_snippet": [
-        ".Net",
         ".Net"
       ],
       "status": "analysed",
@@ -1088,10 +1109,13 @@
         "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
       },
       "skills_found_in_snippet": [
+        "C/C++",
+        "Python",
+        "4G LTE",
+        "5G NR",
+        "3GPP protocol stack",
         "communication",
-        "communication",
-        "C++",
-        "Python"
+        "C++"
       ],
       "status": "analysed",
       "supports": [
@@ -1100,8 +1124,7 @@
         "I6",
         "I8",
         "skill:C++",
-        "skill:Communication",
-        "skill:Python"
+        "skill:Communication"
       ]
     },
     {
@@ -1120,7 +1143,9 @@
         "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
       },
       "skills_found_in_snippet": [
-        "C++"
+        "C++",
+        "automated testing",
+        "Agile"
       ],
       "status": "analysed",
       "supports": [
@@ -1146,8 +1171,11 @@
         "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
       },
       "skills_found_in_snippet": [
-        "C++",
+        "C/C++",
         "Python",
+        "Linux",
+        "4G LTE/5G NR",
+        "C++",
         "communication"
       ],
       "status": "analysed",
@@ -1157,8 +1185,7 @@
         "I6",
         "I8",
         "skill:C++",
-        "skill:Communication",
-        "skill:Python"
+        "skill:Communication"
       ]
     },
     {
@@ -1177,10 +1204,20 @@
         "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
       },
       "skills_found_in_snippet": [
-        "Java",
-        "Java",
-        "Java",
+        "Java 21",
+        "Spring Boot",
+        "Microservices",
+        "REST APIs",
+        "Kafka",
+        "Oracle",
+        "NoSQL databases",
+        "CI/CD",
         "Git",
+        "DevOps",
+        "Angular/React",
+        "Flowable",
+        "BPMN",
+        "Java",
         "React",
         "communication"
       ],
@@ -1190,7 +1227,7 @@
         "I2",
         "I8",
         "skill:Communication",
-        "skill:Java"
+        "skill:DevOps"
       ]
     },
     {
@@ -1233,7 +1270,9 @@
         "source": "predicted",
         "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
       },
-      "skills_found_in_snippet": [],
+      "skills_found_in_snippet": [
+        "LabVIEW"
+      ],
       "status": "analysed",
       "supports": [
         "I1",
@@ -1256,9 +1295,13 @@
         "basis": "Adzuna estimate; no verified period/currency convention for predicted salaries"
       },
       "skills_found_in_snippet": [
+        "C/C++",
+        "Python",
+        "Linux",
+        "4G LTE",
+        "5G NR",
         "communication",
-        "C++",
-        "Python"
+        "C++"
       ],
       "status": "analysed",
       "supports": [
@@ -1267,8 +1310,7 @@
         "I6",
         "I8",
         "skill:C++",
-        "skill:Communication",
-        "skill:Python"
+        "skill:Communication"
       ]
     }
   ]
