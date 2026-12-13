@@ -169,3 +169,33 @@ def test_markdown_has_no_banner_for_live_data():
     ps = market_dataset()
     b = build_brief(analyse_market(ps, AS_OF), ps, ctx(data_origin="live"))
     assert SYNTHETIC_BANNER not in render_markdown(b)
+
+
+# ---- recency is measured from when the data was captured ---------------------------
+
+def test_data_as_of_uses_earliest_capture_time_and_falls_back_to_now():
+    from datetime import datetime, timedelta, timezone
+    from scout.nodes.brief import data_as_of
+    now = datetime(2026, 12, 13, 6, 0, tzinfo=timezone.utc)
+    t1 = datetime(2026, 12, 12, 16, 32, tzinfo=timezone.utc)
+    log = [{"captured_at": t1.isoformat()}, {"captured_at": (t1 + timedelta(hours=1)).isoformat()}]
+    assert data_as_of(log, now) == t1
+    assert data_as_of([], now) == now
+    assert data_as_of([{"captured_at": "saved fixture"}, {"captured_at": None}], now) == now
+    assert data_as_of([{"captured_at": "2026-12-12T16:32:00"}], now) == t1  # naive -> UTC
+
+
+# ---- skill coverage is stated in the summary ----------------------------------------
+
+def test_summary_gives_skill_counts_with_their_base_when_coverage_is_low():
+    ps = [posting(f"{i:02d}", company=f"Co {i} (Synthetic)",
+                  skills_raw=(["SQL", "Python"] if i < 3 else [])) for i in range(20)]
+    b = build_brief(analyse_market(ps, AS_OF), ps, ctx(postings_fetched=20))
+    assert "Only 3 of 20 postings (15%) name a specific skill" in b.summary
+    assert "SQL (3)" in b.summary and "%)" not in b.summary.split("name a specific skill")[1]
+
+
+def test_summary_names_the_skill_base_when_coverage_is_adequate(brief):
+    k = brief.statistics.skills.postings_with_skills
+    assert k / len(brief.statistics.posting_ids) >= 0.5
+    assert f"Among the {k} postings that name a specific skill" in brief.summary

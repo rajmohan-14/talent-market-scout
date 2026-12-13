@@ -61,9 +61,18 @@ def failing(exc):
     return respond
 
 
-def run(n_postings=None, batch=None, skills_llm=None, fallback=None, request="Data Analyst, Bangalore", tid="t"):
+def settings_with_batch_size(size):
+    from scout.config import Settings
+    s = Settings()
+    return s.model_copy(update={"search": s.search.model_copy(update={"analysis_batch_size": size})})
+
+
+def run(n_postings=None, batch=None, skills_llm=None, fallback=None, request="Data Analyst, Bangalore", tid="t",
+        batch_size=50):
+    # Most tests here pin a batch size of 50 so the 1 / 50 / 200 / 201-posting scenarios read naturally;
+    # the shipped default (25, sized for Groq's free-tier token limit) is tested separately below.
     jobs = batch if batch is not None else [raw_job(f"p{i:03d}") for i in range(n_postings)]
-    deps, _ = make_deps([jobs, [], []])
+    deps, _ = make_deps([jobs, [], []], settings=settings_with_batch_size(batch_size) if batch_size else None)
     deps.skills_llm, deps.skills_fallback_llm = skills_llm, fallback
     graph = build_graph(deps)
     graph.invoke({"request": request}, cfg(tid))
@@ -71,6 +80,23 @@ def run(n_postings=None, batch=None, skills_llm=None, fallback=None, request="Da
 
 
 # --- batch sizes --------------------------------------------------------------------
+
+def test_default_batch_size_is_25_for_the_groq_free_tier():
+    from scout.config import Settings
+    assert Settings().search.analysis_batch_size == 25
+    model = FakeSkillModel(echo_literal())
+    state = run(50, skills_llm=model, tid="default-size", batch_size=None)   # shipped default settings
+    assert sorted(model.batch_sizes) == [25, 25]
+    ext = state["analysis"]["skill_extraction"]
+    assert ext["batch_size"] == 25 and ext["batches"] == 2 and ext["postings"] == 50
+
+
+def test_model_and_list_contributions_are_counted_separately():
+    model = FakeSkillModel(echo_literal())
+    state = run(10, skills_llm=model, tid="contrib")
+    ext = state["analysis"]["skill_extraction"]
+    assert ext["model_kept"] > 0 and "dictionary_added" in ext
+
 
 @pytest.mark.parametrize("n,expected_batches", [(1, [1]), (50, [50]), (200, [50, 50, 50, 50]),
                                                 (201, [50, 50, 50, 50, 1]), (260, [50, 50, 50, 50, 50, 10])])
@@ -243,9 +269,23 @@ def test_zero_relevant_postings_skip_extraction():
 # --- existing samples still load with the new schema ---------------------------------------
 
 @pytest.mark.parametrize("name", ["data-analyst-bangalore", "engineer-texas"])
-def test_existing_samples_still_validate(name):
+def test_public_samples_validate_and_record_batched_skill_extraction(name):
+    import json
+    import re
     brief = MarketBrief.model_validate_json((SAMPLES / name / "brief.json").read_text())
-    assert brief.run_notes.skill_extraction is None  # generated before batched extraction existed
+    se = brief.run_notes.skill_extraction
+    assert se is not None and se["batches"] >= 1 and sum(se["statuses"].values()) == se["batches"]
+    assert set(se["statuses"]) <= {"model", "fallback model", "failed; rule-based fallback",
+                                   "rules (no model configured)", "no_text"}
+    # every skill's posting ids are analysed postings (the model validator enforces this too)
+    analysed = set(brief.statistics.posting_ids)
+    assert all(set(s.posting_ids) <= analysed for s in brief.statistics.skills.skills)
+    # the public postings file holds metadata only: no descriptions or tracking
+    public = (SAMPLES / name / "postings.json").read_text()
+    rows = json.loads(public)["postings"]
+    assert {r["id"] for r in rows if r["status"] == "analysed"} == analysed
+    assert not any("description" in r for r in rows)
+    assert not re.search(r"adref|utm_|app_id|app_key", public)
 
 
 @pytest.mark.parametrize("term", ["analytics", "Reporting", "AI", "automation", "dashboards"])

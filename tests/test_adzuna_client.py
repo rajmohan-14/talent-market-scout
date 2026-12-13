@@ -233,3 +233,51 @@ def test_request_urls_with_credentials_are_never_logged(tmp_path, caplog):
     with caplog.at_level(logging.DEBUG):
         make_client(tmp_path, ok_handler([])).search("in", {"what": "a"})
     assert APP_KEY not in caplog.text and APP_ID not in caplog.text
+
+
+# ---- 30-day window is measured from the response's capture time ------------------
+
+from datetime import timedelta  # noqa: E402
+
+from scout.sources.adzuna_client import FetchOutcome  # noqa: E402
+from scout.sources.adzuna_tool import recency_reference  # noqa: E402
+
+
+class StubClient:
+    """Returns the fixture as a cached response captured at a fixed time (no network)."""
+
+    def __init__(self, captured_at):
+        self.captured_at = captured_at
+
+    def search(self, country, params):
+        return FetchOutcome(json.loads(json.dumps(FIXTURE)), cache_hit=True,
+                            captured_at=self.captured_at, api_calls=0)
+
+
+def _kept(captured_at, now):
+    t = make_search_jobs_tool(StubClient(captured_at), Settings(), now=now)
+    msg = t.invoke({"type": "tool_call", "id": "c", "name": "search_jobs",
+                    "args": {"title": "Data Analyst", "location": "Bangalore", "country": "in"}})
+    return msg.artifact
+
+
+def test_recency_reference_uses_capture_time_and_falls_back_to_now():
+    later = NOW + timedelta(days=3)
+    assert recency_reference(NOW.isoformat(), later) == NOW
+    assert recency_reference(None, later) == later
+    assert recency_reference("saved fixture", later) == later      # not a timestamp
+    assert recency_reference("2026-12-12T00:00:00", later) == NOW   # naive -> UTC
+    # a capture time in the future (clock skew) never moves the window forward
+    assert recency_reference((later + timedelta(days=1)).isoformat(), later) == later
+
+
+def test_cached_rerun_days_later_keeps_the_same_postings_as_the_original_run():
+    original = _kept(NOW.isoformat(), NOW)
+    rerun = _kept(NOW.isoformat(), NOW + timedelta(days=10))
+    assert [p["id"] for p in rerun["postings"]] == [p["id"] for p in original["postings"]]
+    assert rerun["dropped_too_old"] == original["dropped_too_old"]
+    # measured from the rerun's clock instead, more postings would have dropped out
+    from_now = _kept(None, NOW + timedelta(days=10))
+    assert len(from_now["postings"]) < len(original["postings"])
+    # every kept posting is within 30 days of the capture time
+    assert all(p["created"] >= (NOW - timedelta(days=30)).isoformat()[:10] for p in rerun["postings"])

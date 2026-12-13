@@ -11,6 +11,8 @@ No LLM is involved in either node: every number comes from the postings.
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
+
 from scout.analysis.market import analyse_market
 from scout.nodes.skills import merge_skill_batches
 from scout.brief_builder import BriefContext, build_brief
@@ -62,6 +64,24 @@ def attribution_for(country: str | None) -> str:
     return f"Jobs by Adzuna. Vacancy and salary data from The Adzuna API ({site})"
 
 
+def data_as_of(log: list[dict], now: datetime) -> datetime:
+    """Reference time for recency statistics: when the data was captured.
+
+    Uses the earliest capture time among the fetch attempts, matching the
+    30-day filter in the search tool, so a cached rerun reports the same
+    recency figures as the original run. Falls back to `now`.
+    """
+    times = []
+    for e in log:
+        try:
+            t = datetime.fromisoformat(e.get("captured_at") or "")
+        except ValueError:
+            continue
+        times.append(t if t.tzinfo else t.replace(tzinfo=timezone.utc))
+    aware_now = now if now.tzinfo else now.replace(tzinfo=timezone.utc)
+    return min([*times, aware_now])
+
+
 def analyse(state: ScoutState, deps: Dependencies) -> dict:
     """Merge the batch skill results (in batch order) and run the deterministic statistics."""
     excluded = {x["posting_id"] for x in state.get("relevance_exclusions", [])}
@@ -74,7 +94,8 @@ def analyse(state: ScoutState, deps: Dependencies) -> dict:
             p = p.model_copy(update={"skills_raw": skills_by_id[p.id]})
         postings.append(p)
     relevant = [p for p in postings if p.id not in excluded]
-    stats = analyse_market(relevant, as_of=deps.now(), salary_rules=deps.settings.salary)
+    stats = analyse_market(relevant, as_of=data_as_of(state.get("search_log", []), deps.now()),
+                           salary_rules=deps.settings.salary)
     n, target = len(stats.posting_ids), deps.settings.search.min_relevant_postings
     return {
         "postings": [p.model_dump(mode="json") for p in postings],
@@ -88,6 +109,14 @@ def analyse(state: ScoutState, deps: Dependencies) -> dict:
             "statistics": stats.model_dump(mode="json"),
         },
     }
+
+
+def _is_timestamp(value: str | None) -> bool:
+    try:
+        datetime.fromisoformat(value or "")
+    except ValueError:
+        return False
+    return True
 
 
 def _run_limitations(state: ScoutState, analysis: dict) -> list[str]:
@@ -109,7 +138,9 @@ def _run_limitations(state: ScoutState, analysis: dict) -> list[str]:
         notes.append(f"{old} returned postings were older than 30 days and were discarded.")
     cached = [e["captured_at"] for e in log if e.get("cache_hit")]
     if cached:
-        notes.append(f"Some postings came from a cached Adzuna response captured at {', '.join(cached)}.")
+        timed = all(_is_timestamp(c) for c in cached)
+        notes.append(f"Some postings came from a cached Adzuna response captured at {', '.join(cached)}"
+                     + ("; the 30-day window is measured from that capture time." if timed else "."))
     for e in log:
         for err in e.get("errors", []):
             notes.append(f"Attempt {e['attempt']}: {err}")

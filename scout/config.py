@@ -65,8 +65,11 @@ class SearchLimits(BaseModel):
     max_broaden_retries: int = 2  # assessment: broaden at most twice
     min_relevant_postings: int = 20  # below this, the search counts as insufficient
     max_postings: int = 300  # hard cap on postings fetched per run
-    analysis_batch_size: int = 50  # postings per LLM extraction batch
-    skill_batch_concurrency: int = 2  # batches in flight at once (Groq free tier: ~8k tokens per batch)
+    # Postings per LLM skill-extraction batch. 25 keeps one request near 3,800 input tokens; on Groq's free
+    # tier gpt-oss-120b allows 8,000 tokens per minute, and a 50-posting batch (~7,500 input tokens) was
+    # rejected as too large (HTTP 413). Raise it on a higher-limit plan.
+    analysis_batch_size: int = 25
+    skill_batch_concurrency: int = 2  # batches in flight at once; Groq rate-limit responses are retried
     request_timeout_s: float = 15.0
 
 

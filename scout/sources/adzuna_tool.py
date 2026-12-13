@@ -55,6 +55,26 @@ class SearchJobsArgs(BaseModel):
         return " ".join(v.split())
 
 
+def recency_reference(captured_at: str | None, now: Any = None) -> datetime:
+    """Point in time the 30-day window counts back from.
+
+    It is the moment Adzuna returned the response (its capture time). For a live
+    call that is effectively now; for a cached response it is the original
+    capture, so rerunning later does not drop postings the response held.
+    Falls back to the current time when no usable capture time is available.
+    """
+    current = now or datetime.now(timezone.utc)
+    if captured_at:
+        try:
+            captured = datetime.fromisoformat(captured_at)
+        except ValueError:
+            return current
+        if captured.tzinfo is None:
+            captured = captured.replace(tzinfo=timezone.utc)
+        return min(captured, current)
+    return current
+
+
 def make_search_jobs_tool(client: AdzunaClient, settings: Settings, now: Any = None):
     """Build the search_jobs tool around a configured client (dependency injection)."""
 
@@ -80,8 +100,10 @@ def make_search_jobs_tool(client: AdzunaClient, settings: Settings, now: Any = N
             return f"search failed: {artifact['error']}", artifact
 
         postings, report = map_response(outcome.data, country, settings)
-        # Second layer of the 30-day rule: enforce it on `created` ourselves.
-        cutoff = (now or datetime.now(timezone.utc)) - timedelta(days=max_days_old)
+        # Second layer of the 30-day rule: enforce it on `created` ourselves,
+        # measured from when Adzuna returned the data, so a cached rerun keeps
+        # exactly the postings the original response held.
+        cutoff = recency_reference(outcome.captured_at, now) - timedelta(days=max_days_old)
         recent = [p for p in postings if p.created is not None and p.created >= cutoff]
         artifact.update(
             postings=[p.model_dump(mode="json") for p in recent],

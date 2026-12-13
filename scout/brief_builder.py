@@ -114,7 +114,7 @@ class _Builder:
         if d.recent_30d_ids:
             self._add("demand", "calculated",
                       f"{len(d.recent_30d_ids)} of {pl(dated, 'dated posting')} ({pct(len(d.recent_30d_ids), dated)}) "
-                      f"{'was' if len(d.recent_30d_ids) == 1 else 'were'} posted in the 30 days before {d.as_of:%d %b %Y}.",
+                      f"{'was' if len(d.recent_30d_ids) == 1 else 'were'} posted in the 30 days before the data was captured ({d.as_of:%d %b %Y}).",
                       d.recent_30d_ids, dated, ["recent_30d"])
         if d.top_employers:
             cutoff = d.top_employers[min(2, len(d.top_employers) - 1)].n_postings
@@ -271,7 +271,16 @@ class _Builder:
             parts.append("Too few postings disclosed an employer salary with a known period to recommend a pay band.")
         if sk.skills:
             top = sk.skills[:3]
-            parts.append("The most requested skills are " + join_and([f"{s.skill} ({fmt_pct(s.share)})" for s in top]) + ".")
+            k = sk.postings_with_skills
+            coverage = k / self.n if self.n else 0
+            if coverage < self.cfg.confidence.min_skill_coverage:
+                # Low coverage: give counts with their base so a share is never read as a market-wide figure.
+                parts.append(f"Only {k} of {pl(self.n, 'posting')} ({fmt_pct(coverage)}) name a specific skill in "
+                             f"their snippet; among them, the most requested are "
+                             + join_and([f"{s.skill} ({s.n_postings})" for s in top]) + ".")
+            else:
+                parts.append(f"Among the {pl(k, 'posting')} that name a specific skill, the most requested are "
+                             + join_and([f"{s.skill} ({fmt_pct(s.share)})" for s in top]) + ".")
         return " ".join(parts)
 
     def evidence(self) -> list[EvidencePosting]:

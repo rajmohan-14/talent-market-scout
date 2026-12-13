@@ -209,7 +209,9 @@ def render_markdown(brief: MarketBrief) -> str:
     if se and se.get("batches"):
         statuses = ", ".join(f"{v} {k}" for k, v in se["statuses"].items())
         w(f"- **Skill extraction:** {pl(se['postings'], 'posting')} in {pl(se['batches'], 'batch', 'batches')} of up to "
-          f"{se['batch_size']} ({statuses}); {se['rejected_count']} model suggestion(s) rejected; "
+          f"{se['batch_size']} ({statuses}); "
+          + (f"{se['model_kept']} skill mention(s) from the model kept after validation; " if "model_kept" in se else "")
+          + f"{se['rejected_count']} model suggestion(s) rejected; "
           f"{se.get('dictionary_added', 0)} added by the known-skill list"
           + (f"; {len(se['failed_batches'])} batch(es) failed" if se["failed_batches"] else ""))
     if rn.search_log:

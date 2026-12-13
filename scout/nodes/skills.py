@@ -102,6 +102,7 @@ def extract_skills(batch: dict, deps: Dependencies) -> dict:
     checked = validate_batch(output, with_text)
     result["status"] = "model" if used == "primary model" else "fallback model"
     result["skills"].update(checked["skills"])
+    result["model_kept"] = sum(len(v) for v in checked["skills"].values())  # model skills that passed validation
     # Union with the dictionary matcher: both only accept words that are in the text, so this adds recall
     # (known skills the model overlooked) without any risk of invented skills.
     added = 0
@@ -143,6 +144,7 @@ def merge_skill_batches(batches: list[dict], batch_size: int) -> tuple[dict[str,
         "rule_fallback_posting_ids": [pid for b in ordered for pid in b["rule_fallback_ids"]],
         "no_text_posting_ids": [pid for b in ordered for pid in b["no_text_ids"]],
         "rejected_count": len(rejected),
+        "model_kept": sum(b.get("model_kept", 0) for b in ordered),
         "dictionary_added": sum(b.get("dictionary_added", 0) for b in ordered),
         "rejected_examples": rejected[:10],
         "unknown_ids_from_model": sorted({pid for b in ordered for pid in b["unknown_ids"]}),
