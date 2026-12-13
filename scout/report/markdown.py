@@ -60,7 +60,7 @@ def _plan_lines(plan) -> list[str]:
     out = [f"- **Search plan (drafted before fetching):** title variants {variants}"
            + (" (no seniority words to drop, so one title)" if len(plan.title_variants) == 1 else "")
            + f"; locations {places}; last {plan.max_days_old} days; "
-           f"target at least {plan.target_postings} relevant postings. Each later step runs only if there are still too few:"]
+           f"target at least {plan.target_postings} unique postings. Each later step runs only if there are still too few:"]
     out += [f"  {i}. '{st.title}' in {_where(st.location)}: {st.reason}" for i, st in enumerate(plan.steps, 1)]
     return out
 

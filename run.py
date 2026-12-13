@@ -43,7 +43,7 @@ def review_plan(payload: dict) -> dict:
     print("\nSearch plan (drafted before fetching):")
     for i, st in enumerate(plan["steps"], 1):
         print(f"  {i}. '{st['title']}' in {st['location'] or 'the whole country'}: {st['reason']}")
-    print(f"  Last {plan['max_days_old']} days; target {plan['target_postings']} relevant postings. {payload['note']}")
+    print(f"  Last {plan['max_days_old']} days; target {plan['target_postings']} unique postings. {payload['note']}")
     while True:
         choice = input("  Approve this plan? [Y]es / [e]dit\n    > ").strip().lower()
         if choice in ("", "y", "yes"):

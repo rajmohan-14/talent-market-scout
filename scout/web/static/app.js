@@ -368,7 +368,7 @@
           <li><div><b>‘${esc(st.title)}’ in ${esc(st.location || "the whole country")}</b>
             <span>${esc(st.reason)}${i ? " · only if there are still too few postings" : " · runs first"}</span></div></li>`).join("")}</ol>
         <div class="plan-meta"><span>Country: ${esc(q.country.toUpperCase())}</span><span>Last ${int(plan.max_days_old)} days</span>
-          <span>Target ${int(plan.target_postings)} relevant postings</span></div>
+          <span>Target ${int(plan.target_postings)} unique postings</span></div>
         <form id="clarify-form" novalidate>
           <div class="plan-edit" id="plan-edit" hidden>
             <div class="field"><label for="plan-title">Job title to search</label>
@@ -764,7 +764,7 @@
           ${qa.length ? `<div class="qa">${qa.map((x) => `<div><div class="q">Round ${esc(x.round)} · ${esc(x.question)}</div><div class="a">${esc(x.answer || "(no answer)")}</div></div>`).join("")}</div>` : ""}</details>
         ${rn.search_plan ? `<details><summary>Search plan <span class="count">drafted before fetching · ${plural(rn.search_plan.steps.length, "step")}${(rn.plan_reviews || []).length ? ` · ${esc(rn.plan_reviews[0].decision)} by you` : ""}</span></summary>
           <ul><li>Title variants: ${rn.search_plan.title_variants.map((t) => `‘${esc(t)}’`).join(" → ")}${rn.search_plan.title_variants.length === 1 ? " (no seniority words to drop)" : ""}</li>
-          <li>Locations: ${rn.search_plan.locations.map((l) => esc(l || "whole country")).join(" → ")} · last ${int(rn.search_plan.max_days_old)} days · target ${int(rn.search_plan.target_postings)} relevant postings</li>
+          <li>Locations: ${rn.search_plan.locations.map((l) => esc(l || "whole country")).join(" → ")} · last ${int(rn.search_plan.max_days_old)} days · target ${int(rn.search_plan.target_postings)} unique postings</li>
           ${rn.search_plan.steps.map((st, i) => `<li><b>Step ${i + 1}</b>: ‘${esc(st.title)}’ in ${esc(st.location || "whole country")}: ${esc(st.reason)}${i ? " (only if still too few)" : ""}</li>`).join("")}
           ${(rn.plan_reviews || []).map((r) => `<li><b>Your review</b>: ${esc(r.note)}</li>`).join("")}</ul></details>` : ""}
         <details><summary>Search log <span class="count">${plural((rn.search_log || []).length, "attempt")}</span></summary>

@@ -143,7 +143,7 @@ class SearchPlanSummary(BaseModel):
     title_variants: list[str]
     locations: list[str] = Field(description="'' = whole country")
     max_days_old: int
-    target_postings: int = Field(description="relevant postings wanted before analysis starts")
+    target_postings: int = Field(description="unique postings wanted before analysis starts (relevance is checked later)")
     steps: list[PlannedStep] = Field(description="step 1 first; each later step is used only if too few postings")
 
 
