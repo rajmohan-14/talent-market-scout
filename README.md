@@ -13,18 +13,19 @@ Run it from the command line or from a small web dashboard (see [Dashboard](#das
 ## How it works
 
 ```
-START → intake ─(clear?)─ yes ─→ plan_search → fetch ─(≥20 unique postings?)─ yes ─→ prepare_analysis
-          ↑         │ no                         ↑   │ no (≤2 retries)                    │ Send × N batches
-     ask_user ← generate_questions             broaden                          extract_skills (parallel)
-     (interrupt)                                                                          │
-                                                                          analyse → write_brief → END
+START → intake ─(clear?)─ yes ─→ plan_search ─(review?)─→ [approve_plan] → fetch ─(≥20 unique postings?)─ yes ─→ prepare_analysis
+          ↑         │ no                          (interrupt, optional)       ↑   │ no (≤2 retries)                    │ Send × N batches
+     ask_user ← generate_questions                                        broaden                          extract_skills (parallel)
+     (interrupt)                                                                                                     │
+                                                                                                     analyse → write_brief → END
 ```
 
 | Node | What it does |
 |---|---|
-| `intake` | Groq structured output (`IntakeExtraction`) extracts role, seniority, location, country, work mode, currency, **once per run**. Python validates every field (grounded in the request text, valid ISO codes, Adzuna coverage) and alone decides what is unclear. |
+| `intake` | Groq structured output (`IntakeExtraction`) extracts role, seniority, location, country, work mode, currency, **once per run**. Python validates every field (grounded in the request text, valid ISO codes, Adzuna coverage) and alone decides what is unclear. It also reads and saves remembered preferences (see below). |
 | `generate_questions` / `ask_user` | 1–3 questions; `ask_user` pauses with `interrupt()` and resumes with `Command(resume=...)` on the same `thread_id` (MemorySaver checkpointer). |
-| `plan_search` / `broaden` | Search plan; each retry widens one thing (title, then location), never the 30-day window. |
+| `plan_search` / `broaden` | Drafts the whole plan before fetching: title variants (requested, then without seniority words), locations (requested, then the whole country), last 30 days, target of 20 relevant postings, as ordered steps. Each retry moves to the next step; the 30-day window is never widened. |
+| `approve_plan` | Optional second pause (`--review-plan`, dashboard checkbox): `interrupt()` shows the plan; resume with approve, or edit the title/location (the plan is rebuilt with the same rules). |
 | `fetch` | The model is bound to the `search_jobs` `@tool` and chooses the call; Python enforces country, location, 30 days and 50 results. |
 | `prepare_analysis` / `extract_skills` | Conservative title relevance check, then batches of 25 postings fanned out with LangGraph `Send`; each batch is one Groq structured-output call (fallback model, then rule matching on failure). Python keeps a skill only if it appears in that posting's text. |
 | `analyse` | Merges the batches in order and computes the salary, demand and skill statistics in Python. |
@@ -49,6 +50,9 @@ python run.py "Data Analyst, Bangalore"                       # clear request: n
 python run.py "Engineer, Texas"                               # asks clarifying questions
 python run.py "Data Analyst, Bangalore" --save samples/my-run # save brief.md, brief.json, postings.json, run.json
 python run.py "Data Analyst, Bangalore" --fixture tests/fixtures/adzuna/in_data_analyst_bangalore_p1.json  # 0 API calls
+python run.py "Senior Data Analyst, Bangalore" --review-plan  # pause to approve or edit the search plan
+python run.py "Data Analyst, Bangalore | Currency: INR"       # INR is remembered for later requests
+python run.py --forget-preferences                            # clear remembered preferences (--no-memory skips them)
 ```
 
 **Adzuna call budget.** Every outbound request is recorded in `runs/api_usage.log` before it is sent.
@@ -74,12 +78,25 @@ python -m scout.web --port 8080 --no-llm # rule-based intake and planned searche
 - **Pause and resume.** Each run has its own graph and `MemorySaver` under its `thread_id`. When
   `ask_user` calls `interrupt()`, the UI shows the questions; answers resume that same thread with
   `Command(resume=...)`. Runs live in server memory: after a restart the UI says the run is gone.
+- **Plan review** (checkbox, on by default) adds the second pause: the plan's steps are shown and you
+  approve them or edit the title and location before any search is sent.
+- **Remembered preferences** appear under the form with a Forget button (`--no-memory` turns memory off).
 - **Progress is never simulated.** Stages, attempts and batches come from graph nodes that have finished.
 - **Exports** (`report.json`, `report.md`) are the backend's own output, byte for byte, as with `--save`.
 - **Examples** tab shows the committed `samples/`, labelled as saved runs, never as live results.
 
 API: `GET /api/status`, `POST /api/runs`, `GET /api/runs/{id}`, `POST /api/runs/{id}/answers`,
-`GET /api/runs/{id}/postings`, `GET /api/runs/{id}/report.json|report.md`, `GET /api/samples[/{name}]`.
+`GET /api/runs/{id}/postings`, `GET /api/runs/{id}/report.json|report.md`, `GET|DELETE /api/preferences`,
+`GET /api/samples[/{name}]`, `GET /api/samples/{name}/brief.json|brief.md`.
+
+## Long-term memory
+
+A LangGraph Store (`graph.compile(store=...)`) remembers the **currency** and **work mode** you state,
+under `("preferences", user_id)`. When a later request leaves them out, intake uses the remembered
+value and says so in the run notes; anything you state in the request wins and replaces it. Nothing
+inferred is saved, nothing is converted, and a conflicting request is still asked about. The CLI and
+dashboard use the official SQLite store at `runs/memory.sqlite` (git-ignored), so preferences survive
+between runs; tests use `InMemoryStore`.
 
 ## Development
 
