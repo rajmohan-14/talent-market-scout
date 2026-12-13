@@ -55,7 +55,7 @@ def build_graph(deps: Dependencies, checkpointer: BaseCheckpointSaver | None = N
     g.add_node("plan_search", partial(plan_search, settings=s))
     g.add_node("fetch", partial(fetch, deps=deps))  # model-driven search_jobs tool call
     g.add_node("broaden", broaden)
-    g.add_node("prepare_analysis", partial(prepare_analysis, deps=deps))  # relevance + batches of 50
+    g.add_node("prepare_analysis", partial(prepare_analysis, deps=deps))  # relevance + batches (default 25)
     g.add_node("extract_skills", partial(extract_skills, deps=deps))  # one run per Send (parallel)
     g.add_node("analyse", partial(analyse, deps=deps))
     g.add_node("write_brief", partial(write_brief, deps=deps))
