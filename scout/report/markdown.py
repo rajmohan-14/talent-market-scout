@@ -49,6 +49,22 @@ def _attempt_line(a: SearchAttempt) -> str:
     return line
 
 
+def _where(location: str) -> str:
+    return location or "the whole country"
+
+
+def _plan_lines(plan) -> list[str]:
+    """The search plan as drafted before fetching, in the order the steps would be used."""
+    variants = " → ".join(f"'{t}'" for t in plan.title_variants)
+    places = " → ".join(_where(x) for x in plan.locations)
+    out = [f"- **Search plan (drafted before fetching):** title variants {variants}"
+           + (" (no seniority words to drop, so one title)" if len(plan.title_variants) == 1 else "")
+           + f"; locations {places}; last {plan.max_days_old} days; "
+           f"target at least {plan.target_postings} relevant postings. Each later step runs only if there are still too few:"]
+    out += [f"  {i}. '{st.title}' in {_where(st.location)}: {st.reason}" for i, st in enumerate(plan.steps, 1)]
+    return out
+
+
 def render_no_results(report: NoResultsReport) -> str:
     out = [f"# Talent Market Brief: {report.role} - {report.location}", ""]
     if report.data_origin == "synthetic_fixture":
@@ -57,6 +73,8 @@ def render_no_results(report: NoResultsReport) -> str:
             f"- **Request:** {report.request}"]
     for qa in report.questions_and_answers:
         out.append(f"- (round {qa.round}) {qa.question} → *{qa.answer}*")
+    if report.search_plan:
+        out += _plan_lines(report.search_plan)
     if report.search_log:
         out.append("- **Search log:**")
         out += ["  - " + _attempt_line(a) for a in report.search_log]
@@ -214,6 +232,9 @@ def render_markdown(brief: MarketBrief) -> str:
           + f"{se['rejected_count']} model suggestion(s) rejected; "
           f"{se.get('dictionary_added', 0)} added by the known-skill list"
           + (f"; {len(se['failed_batches'])} batch(es) failed" if se["failed_batches"] else ""))
+    if rn.search_plan:
+        for line in _plan_lines(rn.search_plan):
+            w(line)
     if rn.search_log:
         w("- **Search log:**")
         for a in rn.search_log:

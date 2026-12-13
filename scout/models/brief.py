@@ -131,6 +131,22 @@ class QA(BaseModel):
     answer: str
 
 
+class PlannedStep(BaseModel):
+    title: str
+    location: str = Field(description="'' = whole country")
+    reason: str
+
+
+class SearchPlanSummary(BaseModel):
+    """The search plan as drafted BEFORE fetching; the search log shows which steps actually ran."""
+
+    title_variants: list[str]
+    locations: list[str] = Field(description="'' = whole country")
+    max_days_old: int
+    target_postings: int = Field(description="relevant postings wanted before analysis starts")
+    steps: list[PlannedStep] = Field(description="step 1 first; each later step is used only if too few postings")
+
+
 class SearchAttempt(BaseModel):
     attempt: int
     strategy: str
@@ -164,6 +180,7 @@ class NoResultsReport(BaseModel):
     generated_at: datetime
     message: str
     questions_and_answers: list[QA] = Field(default_factory=list)
+    search_plan: SearchPlanSummary | None = None
     search_log: list[SearchAttempt] = Field(default_factory=list)
     assumptions: list[str] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
@@ -185,6 +202,7 @@ class RunNotes(BaseModel):
     skill_extraction: dict | None = Field(None, description="Batch extraction summary: batches, statuses, failures, rejections")
     generated_at: datetime
     questions_and_answers: list[QA] = Field(default_factory=list)
+    search_plan: SearchPlanSummary | None = None
     search_log: list[SearchAttempt] = Field(default_factory=list)
     postings_fetched: int
     duplicates_removed: int

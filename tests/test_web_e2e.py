@@ -214,6 +214,9 @@ def test_ambiguous_request_pauses_for_answers_and_resumes_the_same_thread(page, 
     assert "Software Engineer" in page.inner_text(".result-title")
     notes = page.inner_text(".notes")
     assert "Software Engineer" in notes and "Whole state of Texas" in notes
+    page.click(".notes summary:has-text('Search plan')")
+    plan = page.inner_text(".notes")
+    assert "drafted before fetching" in plan and "Step 1" in plan and "Texas" in plan
 
 
 def test_client_and_server_validation_messages(page, base_url):

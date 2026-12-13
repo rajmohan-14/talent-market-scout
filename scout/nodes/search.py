@@ -28,7 +28,7 @@ from scout.analysis.relevance import generalize_title
 from scout.config import Settings
 from scout.deps import Dependencies
 from scout.sources.adzuna_tool import MAX_DAYS_OLD, MAX_RESULTS_PER_CALL, SearchJobsArgs
-from scout.state import ScoutState, SearchLogEntry, SearchPlan
+from scout.state import PlanStep, ScoutState, SearchLogEntry, SearchPlan
 
 FETCH_SYSTEM_PROMPT = (
     "You are the search step of a talent-market research agent. Call the search_jobs tool exactly once "
@@ -39,34 +39,57 @@ FETCH_SYSTEM_PROMPT = (
 
 
 def plan_search(state: ScoutState, settings: Settings) -> dict:
+    """Draft the whole search plan before fetching: title variants, locations, date range, target.
+
+    The plan is an ordered schedule. Step 0 is the request as stated; each later step widens ONE
+    dimension (first the title, by dropping seniority words, then the location to the whole country),
+    never the 30-day window. A retry simply moves to the next planned step, so the plan shown in the
+    brief is exactly what was, or could have been, searched. Variants come from rules, not invented
+    synonyms, so a title with no seniority words has a single variant.
+    """
     role, seniority = state["role"], state.get("seniority")
     title = role
     if seniority in ("junior", "senior", "lead", "principal") and seniority not in role.lower():
         title = f"{seniority.capitalize()} {role}"
+    location = state.get("location") or ""
+    general = generalize_title(title)
+
+    steps: list[PlanStep] = [{"titles": [title], "location": location,
+                              "reason": "requested title in the requested location"}]
+    if general.lower() != title.lower():
+        steps.append({"titles": [general], "location": location,
+                      "reason": f"broader title '{general}' (seniority words removed)"})
+    if location:
+        steps.append({"titles": [steps[-1]["titles"][0]], "location": "",
+                      "reason": f"widened location from '{location}' to the whole country"})
+    steps = steps[: 1 + settings.search.max_broaden_retries]
+
     plan: SearchPlan = {
-        "titles": [title],
-        "location": state.get("location") or "",
+        "titles": steps[0]["titles"],
+        "location": location,
         "country": state["country"],
         "max_days_old": MAX_DAYS_OLD,
         "target_postings": settings.search.min_relevant_postings,
         "strategy": "initial: requested title in the requested location, last 30 days",
+        "title_variants": list(dict.fromkeys(st["titles"][0] for st in steps)),
+        "locations": list(dict.fromkeys(st["location"] for st in steps)),
+        "steps": steps,
+        "step": 0,
     }
     return {"search_plan": plan, "broaden_count": 0}
 
 
 def broaden(state: ScoutState) -> dict:
-    """Widen ONE dimension per retry: first the title, then the location. Never the 30-day window."""
+    """Move to the next step of the plan drafted in plan_search. Never widens the 30-day window."""
     plan = dict(state["search_plan"])
     retry = state.get("broaden_count", 0) + 1
-    current = plan["titles"][0]
-    general = generalize_title(current)
     plan.pop("exhausted", None)
-    if general.lower() != current.lower():
-        plan["titles"] = [general]
-        plan["strategy"] = f"retry {retry}: broader title '{general}' (seniority words removed)"
-    elif plan["location"]:
-        plan["strategy"] = f"retry {retry}: widened location from '{plan['location']}' to the whole country"
-        plan["location"] = ""
+    nxt = plan.get("step", 0) + 1
+    steps = plan.get("steps") or []
+    if nxt < len(steps):
+        step = steps[nxt]
+        plan["titles"], plan["location"], plan["step"] = list(step["titles"]), step["location"], nxt
+        plan["strategy"] = f"retry {retry}: {step['reason']}"
     else:
         plan["exhausted"] = True
         plan["strategy"] = f"retry {retry}: nothing left to widen; no request sent"

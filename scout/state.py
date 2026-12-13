@@ -33,6 +33,12 @@ class QAPair(TypedDict):
     answer: str
 
 
+class PlanStep(TypedDict):
+    titles: list[str]  # title query for this step
+    location: str  # "" = whole country
+    reason: str  # why this step exists, e.g. "broader title (seniority words removed)"
+
+
 class SearchPlan(TypedDict, total=False):
     titles: list[str]  # title query for the next attempt
     location: str
@@ -41,6 +47,10 @@ class SearchPlan(TypedDict, total=False):
     target_postings: int
     strategy: str  # human-readable description of how this plan was built
     exhausted: bool  # True when broaden had nothing left to widen
+    title_variants: list[str]  # every title the plan may search, in order
+    locations: list[str]  # every location the plan may search, in order ("" = whole country)
+    steps: list[PlanStep]  # the full schedule, decided before fetching: step 0 first, then one per retry
+    step: int  # index of the step the next fetch uses
 
 
 class SearchLogEntry(TypedDict):

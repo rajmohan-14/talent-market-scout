@@ -174,9 +174,12 @@ class RunManager:
                         + (f" · {len(amb)} unclear field(s)" if amb else ""))
         elif node == "plan_search":
             plan = update.get("search_plan") or {}
+            steps = plan.get("steps") or []
             self._event(record, "Search planned",
-                        f"'{', '.join(plan.get('titles', []))}' in {plan.get('location') or 'whole country'}, "
-                        f"last {plan.get('max_days_old')} days, target {plan.get('target_postings')} postings")
+                        f"title variants {' → '.join(repr(t) for t in plan.get('title_variants') or plan.get('titles', []))}; "
+                        f"locations {' → '.join(x or 'whole country' for x in plan.get('locations') or [plan.get('location', '')])}; "
+                        f"last {plan.get('max_days_old')} days, target {plan.get('target_postings')} postings"
+                        + (f"; {len(steps)} planned step(s)" if steps else ""))
         elif node == "broaden":
             plan = update.get("search_plan") or {}
             self._event(record, "Search broadened", plan.get("strategy", ""))

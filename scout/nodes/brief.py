@@ -162,6 +162,20 @@ def _run_limitations(state: ScoutState, analysis: dict) -> list[str]:
     return notes
 
 
+def plan_summary(plan: dict | None) -> dict | None:
+    """The plan as drafted before fetching (SearchPlanSummary fields), or None if it has no schedule."""
+    if not plan or not plan.get("steps"):
+        return None
+    return {
+        "title_variants": list(plan.get("title_variants") or []),
+        "locations": list(plan.get("locations") or []),
+        "max_days_old": plan["max_days_old"],
+        "target_postings": plan["target_postings"],
+        "steps": [{"title": st["titles"][0], "location": st["location"], "reason": st["reason"]}
+                  for st in plan["steps"]],
+    }
+
+
 def write_brief(state: ScoutState, deps: Dependencies) -> dict:
     analysis = state["analysis"]
     excluded = {x["posting_id"] for x in analysis.get("relevance_exclusions", [])}
@@ -188,6 +202,7 @@ def write_brief(state: ScoutState, deps: Dependencies) -> dict:
             message=("No postings from the last 30 days were found after "
                      f"{len(log)} search attempt(s), so no market statistics can be given."),
             questions_and_answers=qa, search_log=[SearchAttempt(**e) for e in log],
+            search_plan=plan_summary(state.get("search_plan")),
             assumptions=assumptions, limitations=limitations)
         return {"brief": None, "report_markdown": render_no_results(report)}
 
@@ -203,5 +218,6 @@ def write_brief(state: ScoutState, deps: Dependencies) -> dict:
         reported_total=reported_total, relevance_exclusions=analysis.get("relevance_exclusions", []),
         attribution=attribution, skill_extraction=extraction, skill_quality_notes=skill_quality,
         recency_from_capture=not analysis.get("recency_note"),
+        search_plan=plan_summary(state.get("search_plan")),
     ), deps.settings)
     return {"brief": brief.model_dump(mode="json"), "report_markdown": render_markdown(brief)}

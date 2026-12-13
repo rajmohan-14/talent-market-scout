@@ -58,6 +58,10 @@ def test_clear_request_runs_to_a_finished_brief_with_real_stages():
     assert run["adzuna_calls_this_run"] == len(clients[0].calls) == 1
     titles = [e["title"] for e in run["events"]]
     assert titles[0] == "Run started" and "Search attempt 1" in titles and titles[-1] == "Report written"
+    planned = next(e for e in run["events"] if e["title"] == "Search planned")
+    assert "title variants 'Data Analyst'" in planned["detail"] and "2 planned step(s)" in planned["detail"]
+    plan = run["brief"]["run_notes"]["search_plan"]
+    assert [s["location"] for s in plan["steps"]] == ["Bangalore", ""]
 
 
 def test_exports_are_exactly_the_backend_output():

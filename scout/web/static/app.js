@@ -683,6 +683,10 @@
         <h2 class="card-title">Run notes</h2>
         <details ${qa.length ? "open" : ""}><summary>Clarifying questions <span class="count">${qa.length ? plural(qa.length, "answer") : "none: request was clear"}</span></summary>
           ${qa.length ? `<div class="qa">${qa.map((x) => `<div><div class="q">Round ${esc(x.round)} · ${esc(x.question)}</div><div class="a">${esc(x.answer || "(no answer)")}</div></div>`).join("")}</div>` : ""}</details>
+        ${rn.search_plan ? `<details><summary>Search plan <span class="count">drafted before fetching · ${plural(rn.search_plan.steps.length, "step")}</span></summary>
+          <ul><li>Title variants: ${rn.search_plan.title_variants.map((t) => `‘${esc(t)}’`).join(" → ")}${rn.search_plan.title_variants.length === 1 ? " (no seniority words to drop)" : ""}</li>
+          <li>Locations: ${rn.search_plan.locations.map((l) => esc(l || "whole country")).join(" → ")} · last ${int(rn.search_plan.max_days_old)} days · target ${int(rn.search_plan.target_postings)} relevant postings</li>
+          ${rn.search_plan.steps.map((st, i) => `<li><b>Step ${i + 1}</b>: ‘${esc(st.title)}’ in ${esc(st.location || "whole country")}: ${esc(st.reason)}${i ? " (only if still too few)" : ""}</li>`).join("")}</ul></details>` : ""}
         <details><summary>Search log <span class="count">${plural((rn.search_log || []).length, "attempt")}</span></summary>
           <ul>${(rn.search_log || []).map((a) => `<li><b>Attempt ${esc(a.attempt)}</b> (${esc(a.strategy)}): '${esc((a.titles || []).join(", "))}' in ${esc(a.location || "whole country")} → ${int(a.fetched)} returned, ${int(a.new_unique)} new${a.cache_hit ? " · cache" : a.chosen_by ? ` · ${plural(a.api_calls || 0, "API call")}` : " · no request"}${a.chosen_by ? ` · arguments chosen by ${esc(a.chosen_by)}` : ""}${(a.errors || []).length ? ` · ${esc(a.errors.join("; "))}` : ""}</li>`).join("")}</ul></details>
         ${rn.skill_extraction ? `<details><summary>Skill extraction <span class="count">${plural(rn.skill_extraction.batches, "batch", "batches")} of up to ${int(rn.skill_extraction.batch_size)}</span></summary>

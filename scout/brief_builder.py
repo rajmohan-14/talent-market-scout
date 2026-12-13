@@ -28,6 +28,7 @@ from scout.models.brief import (
     RunNotes,
     SalaryBand,
     SearchAttempt,
+    SearchPlanSummary,
     SkillRecommendation,
     TitleRecommendation,
 )
@@ -59,6 +60,7 @@ class BriefContext:
     skill_extraction: dict | None = None  # batch summary from extract_skills
     skill_quality_notes: list[str] = field(default_factory=list)  # e.g. failed batches -> limited quality
     recency_from_capture: bool = True  # False when recency had to be measured from the run time instead
+    search_plan: dict | None = None  # SearchPlanSummary fields, as drafted before fetching
 
 
 def money(v: float) -> str:
@@ -328,6 +330,7 @@ def build_brief(stats: MarketStatistics, postings: list[JobPosting], ctx: BriefC
         relevance_exclusions=[RelevanceExclusion(**x) for x in ctx.relevance_exclusions],
         skill_extraction=ctx.skill_extraction,
         questions_and_answers=[QA(**qa) for qa in ctx.questions_and_answers],
+        search_plan=SearchPlanSummary(**ctx.search_plan) if ctx.search_plan else None,
         search_log=[SearchAttempt(**e) for e in ctx.search_log],
         postings_fetched=ctx.postings_fetched,
         duplicates_removed=len(stats.dedupe.duplicates),
