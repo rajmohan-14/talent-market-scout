@@ -1,1 +1,154 @@
-<!doctype html><title>placeholder</title>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talent Market Scout</title>
+  <meta name="description" content="Evidence-backed talent market briefs from real job postings.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23338ced'/%3E%3Cpath d='M9 21l5-6 4 3 5-8' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M9 21l5-6 4 3 5-8"/></svg>
+      <div>
+        <div class="brand-name">Talent Market Scout</div>
+        <div class="brand-sub">Hiring market research from live job postings</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab is-active" role="tab" aria-selected="true" data-view="research" id="tab-research">Research</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="examples" id="tab-examples">Examples</button>
+    </nav>
+    <div class="env" id="env" aria-live="polite"></div>
+  </header>
+
+  <main class="layout">
+    <!-- Left rail: request form + live progress -->
+    <aside class="rail">
+      <section class="card" id="form-card" aria-labelledby="form-title">
+        <h2 class="card-title" id="form-title">New research</h2>
+        <form id="research-form" novalidate>
+          <div class="field">
+            <label for="role">Hiring role <span class="req" aria-hidden="true">*</span></label>
+            <input id="role" name="role" autocomplete="off" placeholder="e.g. Data Analyst" maxlength="80" required>
+            <p class="field-error" id="role-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="location">Location <span class="req" aria-hidden="true">*</span></label>
+            <input id="location" name="location" autocomplete="off" placeholder="e.g. Bangalore or Texas" maxlength="80" required>
+            <p class="field-error" id="location-error" role="alert"></p>
+          </div>
+          <details class="optional" id="optional">
+            <summary>Optional details</summary>
+            <div class="field-row">
+              <div class="field">
+                <label for="seniority">Seniority</label>
+                <select id="seniority" name="seniority">
+                  <option value="">Any</option>
+                  <option value="intern">Intern</option>
+                  <option value="junior">Junior</option>
+                  <option value="mid">Mid-level</option>
+                  <option value="senior">Senior</option>
+                  <option value="lead">Lead</option>
+                  <option value="principal">Principal</option>
+                  <option value="director">Director</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="work_mode">Work mode</label>
+                <select id="work_mode" name="work_mode">
+                  <option value="">Any</option>
+                  <option value="remote">Remote</option>
+                  <option value="hybrid">Hybrid</option>
+                  <option value="onsite">On-site</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="currency">Currency <span class="hint">(ISO code)</span></label>
+              <input id="currency" name="currency" autocomplete="off" placeholder="e.g. INR, USD" maxlength="3">
+              <p class="field-error" id="currency-error" role="alert"></p>
+            </div>
+            <p class="note">Work mode is recorded but not used as a search filter. Salaries are never converted between currencies.</p>
+          </details>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button class="btn btn-primary btn-block" type="submit" id="start-btn">
+            <span class="btn-label">Start research</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="card" id="progress-card" hidden aria-labelledby="progress-title">
+        <div class="card-head">
+          <h2 class="card-title" id="progress-title">Workflow</h2>
+          <span class="run-id" id="run-id"></span>
+        </div>
+        <ol class="stages" id="stages"></ol>
+        <div class="sub-block" id="attempts-block" hidden>
+          <h3 class="sub-title">Search attempts</h3>
+          <ul class="attempts" id="attempts"></ul>
+        </div>
+        <div class="sub-block" id="batches-block" hidden>
+          <h3 class="sub-title">Skill extraction batches</h3>
+          <ul class="batches" id="batches"></ul>
+        </div>
+        <details class="log" id="log-block">
+          <summary>Activity log</summary>
+          <ol class="events" id="events"></ol>
+        </details>
+      </section>
+    </aside>
+
+    <!-- Main panel -->
+    <section class="panel" id="panel" aria-live="polite">
+      <div id="view-research">
+        <div class="empty" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="6" y="26" width="7" height="14" rx="2"/><rect x="17" y="18" width="7" height="22" rx="2"/><rect x="28" y="22" width="7" height="18" rx="2"/><rect x="39" y="10" width="3" height="30" rx="1.5"/></svg>
+          </div>
+          <h1 class="empty-title">Research a hiring market</h1>
+          <p class="empty-text">Enter a role and location. The agent asks for anything unclear, fetches real postings from Adzuna, and builds a brief where every number links back to the postings behind it.</p>
+          <ul class="empty-points">
+            <li><strong>Demand</strong> volume, recency and top hiring employers</li>
+            <li><strong>Pay</strong> employer-disclosed salaries only, never estimates mixed in</li>
+            <li><strong>Skills</strong> counted once per posting, each traceable to the ad text</li>
+          </ul>
+          <button class="btn btn-ghost" type="button" data-goto="examples">View an example brief</button>
+        </div>
+        <div id="clarify-slot"></div>
+        <div id="status-slot"></div>
+        <div id="result-slot"></div>
+      </div>
+      <div id="view-examples" hidden>
+        <div class="examples-head">
+          <h1 class="page-title">Example briefs</h1>
+          <p class="muted" id="examples-label"></p>
+        </div>
+        <div class="example-picker" id="example-picker" role="tablist" aria-label="Example runs"></div>
+        <div id="example-slot"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Evidence drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">Supporting postings</p>
+        <h2 class="drawer-title" id="drawer-title"></h2>
+        <p class="muted small" id="drawer-sub"></p>
+      </div>
+      <button class="icon-btn" id="drawer-close" aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

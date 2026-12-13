@@ -14,6 +14,9 @@ httpx==0.29.0
 python-dotenv==1.2.4
 # Retry with exponential backoff for rate limits / transient API errors
 tenacity==9.2.1
+# Web dashboard: small API over the same graph (python -m scout.web)
+fastapi==0.168.0
+uvicorn==0.56.0
 
 # Testing
 pytest==9.2.0

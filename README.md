@@ -5,17 +5,19 @@ A human-in-the-loop agent built with **LangGraph** and **LangChain** that turns 
 (**The Adzuna API**), using **Groq** (`openai/gpt-oss-120b`) for language understanding and tool calling.
 
 Every number in a brief is computed in Python from fetched postings and carries the posting ids it
-came from. The LLM interprets the request and chooses search arguments; it never produces statistics.
+came from. The LLM interprets the request, chooses search arguments and extracts skills from posting
+snippets (each skill is kept only if it appears in that posting's text); it never produces statistics.
 
-> Work in progress: the write-up and the second sample run are still being added.
+Run it from the command line or from a small web dashboard (see [Dashboard](#dashboard)).
 
 ## How it works
 
 ```
-START → intake ─(clear?)─ yes ─→ plan_search → fetch ─(≥20 unique postings?)─ yes ─→ analyse → write_brief → END
-          ↑         │ no                         ↑   │ no (≤2 retries)
-     ask_user ← generate_questions             broaden
-     (interrupt)
+START → intake ─(clear?)─ yes ─→ plan_search → fetch ─(≥20 unique postings?)─ yes ─→ prepare_analysis
+          ↑         │ no                         ↑   │ no (≤2 retries)                    │ Send × N batches
+     ask_user ← generate_questions             broaden                          extract_skills (parallel)
+     (interrupt)                                                                          │
+                                                                          analyse → write_brief → END
 ```
 
 | Node | What it does |
@@ -24,7 +26,8 @@ START → intake ─(clear?)─ yes ─→ plan_search → fetch ─(≥20 uniqu
 | `generate_questions` / `ask_user` | 1–3 questions; `ask_user` pauses with `interrupt()` and resumes with `Command(resume=...)` on the same `thread_id` (MemorySaver checkpointer). |
 | `plan_search` / `broaden` | Search plan; each retry widens one thing (title, then location), never the 30-day window. |
 | `fetch` | The model is bound to the `search_jobs` `@tool` and chooses the call; Python enforces country, location, 30 days and 50 results. |
-| `analyse` | Conservative title relevance check, skills that literally appear in snippets, salary/demand/skill statistics. |
+| `prepare_analysis` / `extract_skills` | Conservative title relevance check, then batches of 25 postings fanned out with LangGraph `Send`; each batch is one Groq structured-output call (fallback model, then rule matching on failure). Python keeps a skill only if it appears in that posting's text. |
+| `analyse` | Merges the batches in order and computes the salary, demand and skill statistics in Python. |
 | `write_brief` | Pydantic `MarketBrief` that rejects untraceable posting ids, count mismatches and confidence labels that break the rules; Markdown rendering. |
 
 ## Setup
@@ -53,6 +56,41 @@ A run sends at most `--max-api-calls` requests (default 3), and the last 6 calls
 allowance are reserved unless `--allow-reserve` is given. Responses are cached for 24 hours under
 `runs/cache/`, and a cache hit costs nothing.
 
+## Dashboard
+
+A web UI over the same graph: start research, answer the clarifying questions when the run pauses,
+follow real progress (stages, search attempts, skill batches), then explore the brief: KPIs, hiring
+outlook, insights with confidence, skills and pay charts, and the postings behind every number.
+
+```bash
+python -m scout.web                      # http://127.0.0.1:8000 ; up to 3 Adzuna calls per run
+python -m scout.web --max-api-calls 0    # cache only: only searches cached in the last 24 h return data
+python -m scout.web --port 8080 --no-llm # rule-based intake and planned searches, no Groq calls
+```
+
+- **Same engine as the CLI.** The API (`scout/web/`) only validates input and calls `stream_run` /
+  `stream_resume`; it adds no analysis. Optional seniority, work mode and currency are sent as request
+  text (`Data Analyst, Bangalore | Work mode: remote | Currency: INR`) and read by the normal intake.
+- **Pause and resume.** Each run has its own graph and `MemorySaver` under its `thread_id`. When
+  `ask_user` calls `interrupt()`, the UI shows the questions; answers resume that same thread with
+  `Command(resume=...)`. Runs live in server memory: after a restart the UI says the run is gone.
+- **Progress is never simulated.** Stages, attempts and batches come from graph nodes that have finished.
+- **Exports** (`report.json`, `report.md`) are the backend's own output, byte for byte, as with `--save`.
+- **Examples** tab shows the committed `samples/`, labelled as saved runs, never as live results.
+
+API: `GET /api/status`, `POST /api/runs`, `GET /api/runs/{id}`, `POST /api/runs/{id}/answers`,
+`GET /api/runs/{id}/postings`, `GET /api/runs/{id}/report.json|report.md`, `GET /api/samples[/{name}]`.
+
+## Development
+
+```bash
+pip install -r requirements-dev.txt
+ruff check .
+pytest                     # includes browser tests when Chrome/Chromium is installed (else skipped)
+```
+
+All tests run offline with scripted Adzuna clients and fake models: no API calls.
+
 ## Design choices worth knowing
 
 - **LLM extracts, Python decides.** Clarifying questions come from deterministic checks; a model value
@@ -62,7 +100,8 @@ allowance are reserved unless `--allow-reserve` is given. Responses are cached f
 - **Salaries.** Employer-disclosed and Adzuna-estimated pay are never mixed; currencies are never converted;
   only monthly→annual (×12) is applied. India-endpoint salaries are treated as annual INR, an *observed,
   configurable convention* (period seen on 4/4 Adzuna pages; INR explicit on 2/4, inferred on 2/4), not an
-  Adzuna guarantee. Other countries stay "unknown period" until verified the same way.
+  Adzuna guarantee; US salaries likewise as annual USD (7/7 readable pages say "per year"; USD inferred from "$").
+  Other countries stay "unknown period" until verified the same way.
 - **Hiring outlook** is a directional, demand-side rule (Adzuna's reported match count plus employer breadth);
   candidate supply is not measured.
 

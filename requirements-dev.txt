@@ -1,0 +1,7 @@
+# Development tools (not needed to run the agent or the dashboard)
+-r requirements.txt
+# Linting (config in pyproject.toml)
+ruff==0.17.7
+# Browser tests for the dashboard (tests/test_web_e2e.py). They use an installed Chrome or Chromium;
+# set CHROME_PATH if it is not on PATH. Without either, those tests are skipped.
+playwright==1.66.0
