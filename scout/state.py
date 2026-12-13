@@ -39,6 +39,15 @@ class PlanStep(TypedDict):
     reason: str  # why this step exists, e.g. "broader title (seniority words removed)"
 
 
+class PlanReview(TypedDict):
+    decision: Literal["approved", "edited"]
+    note: str  # what the user did, in words
+    title_before: str
+    title_after: str
+    location_before: str  # "" = whole country
+    location_after: str
+
+
 class SearchPlan(TypedDict, total=False):
     titles: list[str]  # title query for the next attempt
     location: str
@@ -97,6 +106,8 @@ class ScoutState(TypedDict, total=False):
 
     # --- Search --------------------------------------------------------------
     search_plan: SearchPlan
+    review_plan: bool  # input flag: pause after planning so the user can approve or edit the plan
+    plan_reviews: Annotated[list[PlanReview], operator.add]  # the user's plan decisions, appended
     broaden_count: int  # retries used (max 2)
     search_log: Annotated[list[SearchLogEntry], operator.add]  # one entry per fetch
     postings: list[dict[str, Any]]  # cumulative unique postings

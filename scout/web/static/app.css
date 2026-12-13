@@ -127,6 +127,18 @@ input[aria-invalid="true"] { border-color: var(--critical); }
 .optional[open] summary::before { content: "−"; }
 .optional[open] { padding-bottom: 4px; }
 .note { margin: 0 0 10px; font-size: 12px; color: var(--ink-3); }
+.check { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 14px; cursor: pointer; color: var(--ink); font-weight: 550; font-size: 13px; }
+.check input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+.check small { display: block; color: var(--ink-3); font-weight: 400; font-size: 12px; }
+.plan-steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; counter-reset: step; }
+.plan-steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.plan-steps li::before { counter-increment: step; content: counter(step); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-3); color: var(--ink-2); font-size: 12px; font-weight: 700; }
+.plan-steps li:first-child::before { background: var(--accent-strong); color: #fff; }
+.plan-steps b { font-weight: 600; }
+.plan-steps span { display: block; color: var(--ink-3); font-size: 12px; }
+.plan-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--ink-2); margin-bottom: 16px; }
+.plan-edit { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+@media (max-width: 560px) { .plan-edit { grid-template-columns: 1fr; } }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;

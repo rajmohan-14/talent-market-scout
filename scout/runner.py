@@ -33,8 +33,14 @@ def pending_questions(graph, thread_id: str) -> dict | None:
     return None
 
 
-def start_run(graph, request: str, thread_id: str, max_concurrency: int | None = None) -> dict[str, Any]:
-    return graph.invoke({"request": request}, _config(thread_id, max_concurrency))
+def _input(request: str, review_plan: bool) -> dict[str, Any]:
+    return {"request": request, "review_plan": True} if review_plan else {"request": request}
+
+
+def start_run(graph, request: str, thread_id: str, max_concurrency: int | None = None,
+              review_plan: bool = False) -> dict[str, Any]:
+    """review_plan=True adds the second pause: approve or edit the search plan before fetching."""
+    return graph.invoke(_input(request, review_plan), _config(thread_id, max_concurrency))
 
 
 def resume_run(graph, thread_id: str, answers: Any, max_concurrency: int | None = None) -> dict[str, Any]:
@@ -57,9 +63,9 @@ def _stream(graph, graph_input: Any, thread_id: str, on_update: Callable[[str, A
 
 
 def stream_run(graph, request: str, thread_id: str, on_update: Callable[[str, Any], None],
-               max_concurrency: int | None = None) -> dict[str, Any]:
+               max_concurrency: int | None = None, review_plan: bool = False) -> dict[str, Any]:
     """Like start_run, but calls on_update(node, update) after every node (used by the web UI)."""
-    return _stream(graph, {"request": request}, thread_id, on_update, max_concurrency)
+    return _stream(graph, _input(request, review_plan), thread_id, on_update, max_concurrency)
 
 
 def stream_resume(graph, thread_id: str, answers: Any, on_update: Callable[[str, Any], None],

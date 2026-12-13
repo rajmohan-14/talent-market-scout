@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from scout.config import PROJECT_ROOT
 from scout.intake_validation import CURRENCY_EVIDENCE, seniority_in_text
+from scout.nodes.plan_review import PLAN_REVIEW_KIND, PlanEditError, parse_plan_reply
 from scout.web.runs import RunManager, RunNotFoundError, RunNotPausedError, TooManyRunsError
 
 STATIC = Path(__file__).parent / "static"
@@ -36,6 +37,7 @@ class ResearchRequest(BaseModel):
     seniority: Literal["intern", "junior", "mid", "senior", "lead", "principal", "director"] | None = None
     work_mode: Literal["remote", "hybrid", "onsite"] | None = None
     currency: str | None = Field(default=None, min_length=3, max_length=3)
+    review_plan: bool = False  # second pause: approve or edit the search plan before fetching
 
     @field_validator("role", "location")
     @classmethod
@@ -118,7 +120,7 @@ def create_app(manager: RunManager, status: Callable[[], dict]) -> FastAPI:
             raise HTTPException(422, f"The role already says '{stated}'; choose that seniority or remove it "
                                      "from the role.")
         try:
-            record = manager.start(req.request_text(), req.model_dump())
+            record = manager.start(req.request_text(), req.model_dump(), review_plan=req.review_plan)
         except TooManyRunsError as e:
             raise HTTPException(429, str(e)) from None
         except RuntimeError as e:  # e.g. missing credentials: nothing was started
@@ -133,12 +135,23 @@ def create_app(manager: RunManager, status: Callable[[], dict]) -> FastAPI:
     def answer(thread_id: str, body: Answers):
         record = find(thread_id)
         with record.lock:
-            asked = [q["field"] for q in (record.questions or {}).get("questions", [])]
-        unknown = sorted(set(body.answers) - set(asked))
-        if asked and unknown:
-            raise HTTPException(422, f"Unexpected answer field(s): {', '.join(unknown)}")
+            pending = record.questions or {}
+        resume = body.answers
+        if pending.get("kind") == PLAN_REVIEW_KIND:
+            unknown = sorted(set(body.answers) - {"action", "title", "location"})
+            if unknown:
+                raise HTTPException(422, f"Unexpected field(s) for the plan review: {', '.join(unknown)}")
+            try:  # validate the edit with the same rules the graph applies, before resuming
+                resume = parse_plan_reply(dict(body.answers), pending["current"]["title"], pending["current"]["location"])
+            except PlanEditError as e:
+                raise HTTPException(422, str(e)) from None
+        else:
+            asked = [q["field"] for q in pending.get("questions", [])]
+            unknown = sorted(set(body.answers) - set(asked))
+            if asked and unknown:
+                raise HTTPException(422, f"Unexpected answer field(s): {', '.join(unknown)}")
         try:
-            record = manager.answer(thread_id, body.answers)
+            record = manager.answer(thread_id, resume)
         except RunNotPausedError as e:
             raise HTTPException(409, str(e)) from None
         return manager.snapshot(record)

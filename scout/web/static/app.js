@@ -105,7 +105,7 @@
   }
   function readForm() {
     const v = (id) => $(`#${id}`).value.trim();
-    const body = { role: v("role"), location: v("location") };
+    const body = { role: v("role"), location: v("location"), review_plan: $("#review_plan").checked };
     for (const k of ["seniority", "work_mode", "currency"]) if (v(k)) body[k] = v(k);
     return body;
   }
@@ -244,7 +244,7 @@
     const narrow = matchMedia("(max-width: 920px)").matches;
     if (run.status === "needs_input") {
       const fresh = !$("#clarify-form");
-      renderClarify(run);
+      if (run.questions.kind === "plan_review") renderPlanReview(run); else renderClarify(run);
       if (fresh && narrow) $("#clarify-slot").scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
       $("#clarify-slot").innerHTML = "";
@@ -332,6 +332,68 @@
     $("#events").innerHTML = (run.events || []).map((e) => `
       <li class="event"><time>${esc(time(e.at))}</time><div><div>${esc(e.title)}</div>${
         e.detail ? `<div class="event-detail">${esc(e.detail)}</div>` : ""}</div></li>`).join("");
+  }
+
+  // ---------- plan review (second pause) ----------
+  function renderPlanReview(run) {
+    const q = run.questions, plan = q.plan, cur = q.current;
+    $("#clarify-slot").innerHTML = `
+      <section class="clarify" aria-labelledby="clarify-title">
+        <div class="clarify-head">
+          <div class="clarify-badge">${ICON.question}</div>
+          <div>
+            <p class="eyebrow">Plan review · before fetching</p>
+            <h2 id="clarify-title">Approve the search plan, or edit it</h2>
+            <p>The run is paused before any job search is sent. Approving or editing resumes the same workflow thread.</p>
+          </div>
+        </div>
+        <ol class="plan-steps">${plan.steps.map((st, i) => `
+          <li><div><b>‘${esc(st.title)}’ in ${esc(st.location || "the whole country")}</b>
+            <span>${esc(st.reason)}${i ? " · only if there are still too few postings" : " · runs first"}</span></div></li>`).join("")}</ol>
+        <div class="plan-meta"><span>Country: ${esc(q.country.toUpperCase())}</span><span>Last ${int(plan.max_days_old)} days</span>
+          <span>Target ${int(plan.target_postings)} relevant postings</span></div>
+        <form id="clarify-form" novalidate>
+          <div class="plan-edit" id="plan-edit" hidden>
+            <div class="field"><label for="plan-title">Job title to search</label>
+              <input id="plan-title" maxlength="80" value="${esc(cur.title)}"></div>
+            <div class="field"><label for="plan-location">Location <span class="hint">(empty = whole country)</span></label>
+              <input id="plan-location" maxlength="80" value="${esc(cur.location)}"></div>
+          </div>
+          <p class="note">${esc(q.note)}</p>
+          <p class="form-error" id="clarify-error" role="alert"></p>
+          <div class="clarify-actions">
+            <button class="btn btn-primary" type="submit" id="clarify-submit" data-plan="approve">Approve and fetch</button>
+            <button class="btn btn-ghost" type="button" id="plan-edit-btn">Edit plan</button>
+          </div>
+        </form>
+      </section>`;
+    const form = $("#clarify-form"), submit = $("#clarify-submit");
+    $("#plan-edit-btn").addEventListener("click", () => {
+      $("#plan-edit").hidden = false;
+      $("#plan-edit-btn").hidden = true;
+      submit.dataset.plan = "edit";
+      submit.textContent = "Fetch with my edits";
+      $("#plan-title").focus();
+    });
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const edit = submit.dataset.plan === "edit";
+      const answers = edit ? { action: "edit", title: $("#plan-title").value.trim(), location: $("#plan-location").value.trim() }
+                           : { action: "approve" };
+      if (edit && answers.title.length < 2) { $("#clarify-error").textContent = "Enter a job title (at least 2 characters)."; return; }
+      submit.disabled = true;
+      submit.innerHTML = '<span class="spinner" aria-hidden="true"></span>Resuming…';
+      try {
+        const next = await api(`/api/runs/${encodeURIComponent(S.threadId)}/answers`, { method: "POST", body: JSON.stringify({ answers }) });
+        renderRun(next);
+        schedulePoll(next);
+      } catch (e) {
+        if (e.status === 404) return runGone(e.detail);
+        $("#clarify-error").textContent = Array.isArray(e.detail) ? "Invalid edit." : e.detail;
+        submit.disabled = false;
+        submit.textContent = edit ? "Fetch with my edits" : "Approve and fetch";
+      }
+    });
   }
 
   // ---------- clarification ----------
@@ -683,10 +745,11 @@
         <h2 class="card-title">Run notes</h2>
         <details ${qa.length ? "open" : ""}><summary>Clarifying questions <span class="count">${qa.length ? plural(qa.length, "answer") : "none: request was clear"}</span></summary>
           ${qa.length ? `<div class="qa">${qa.map((x) => `<div><div class="q">Round ${esc(x.round)} · ${esc(x.question)}</div><div class="a">${esc(x.answer || "(no answer)")}</div></div>`).join("")}</div>` : ""}</details>
-        ${rn.search_plan ? `<details><summary>Search plan <span class="count">drafted before fetching · ${plural(rn.search_plan.steps.length, "step")}</span></summary>
+        ${rn.search_plan ? `<details><summary>Search plan <span class="count">drafted before fetching · ${plural(rn.search_plan.steps.length, "step")}${(rn.plan_reviews || []).length ? ` · ${esc(rn.plan_reviews[0].decision)} by you` : ""}</span></summary>
           <ul><li>Title variants: ${rn.search_plan.title_variants.map((t) => `‘${esc(t)}’`).join(" → ")}${rn.search_plan.title_variants.length === 1 ? " (no seniority words to drop)" : ""}</li>
           <li>Locations: ${rn.search_plan.locations.map((l) => esc(l || "whole country")).join(" → ")} · last ${int(rn.search_plan.max_days_old)} days · target ${int(rn.search_plan.target_postings)} relevant postings</li>
-          ${rn.search_plan.steps.map((st, i) => `<li><b>Step ${i + 1}</b>: ‘${esc(st.title)}’ in ${esc(st.location || "whole country")}: ${esc(st.reason)}${i ? " (only if still too few)" : ""}</li>`).join("")}</ul></details>` : ""}
+          ${rn.search_plan.steps.map((st, i) => `<li><b>Step ${i + 1}</b>: ‘${esc(st.title)}’ in ${esc(st.location || "whole country")}: ${esc(st.reason)}${i ? " (only if still too few)" : ""}</li>`).join("")}
+          ${(rn.plan_reviews || []).map((r) => `<li><b>Your review</b>: ${esc(r.note)}</li>`).join("")}</ul></details>` : ""}
         <details><summary>Search log <span class="count">${plural((rn.search_log || []).length, "attempt")}</span></summary>
           <ul>${(rn.search_log || []).map((a) => `<li><b>Attempt ${esc(a.attempt)}</b> (${esc(a.strategy)}): '${esc((a.titles || []).join(", "))}' in ${esc(a.location || "whole country")} → ${int(a.fetched)} returned, ${int(a.new_unique)} new${a.cache_hit ? " · cache" : a.chosen_by ? ` · ${plural(a.api_calls || 0, "API call")}` : " · no request"}${a.chosen_by ? ` · arguments chosen by ${esc(a.chosen_by)}` : ""}${(a.errors || []).length ? ` · ${esc(a.errors.join("; "))}` : ""}</li>`).join("")}</ul></details>
         ${rn.skill_extraction ? `<details><summary>Skill extraction <span class="count">${plural(rn.skill_extraction.batches, "batch", "batches")} of up to ${int(rn.skill_extraction.batch_size)}</span></summary>

@@ -267,3 +267,52 @@ def test_index_and_static_assets_are_served():
 
 def test_raw_job_helper_is_synthetic():  # guard: these tests never touch real postings
     assert "Synthetic" in raw_job("x")["company"]["display_name"]
+
+
+# --- second pause: approve or edit the search plan ------------------------------------------
+
+def test_plan_review_pauses_before_fetching_then_approval_resumes_the_same_thread():
+    api, manager, clients = client_for()
+    r = api.post("/api/runs", json={**FORM, "review_plan": True}).json()
+    tid = r["thread_id"]
+    assert r["status"] == "needs_input" and r["questions"]["kind"] == "plan_review"
+    assert r["questions"]["current"] == {"title": "Data Analyst", "location": "Bangalore"}
+    stages = {s["key"]: s["state"] for s in r["stages"]}
+    assert stages["planning"] == "waiting" and stages["clarification"] == "skipped" and stages["fetching"] == "pending"
+    assert clients[0].calls == []
+    done = api.post(f"/api/runs/{tid}/answers", json={"answers": {"action": "approve"}}).json()
+    assert done["thread_id"] == tid and done["status"] == "done" and done["plan_decisions"] == [{"action": "approve"}]
+    assert {s["key"]: s["state"] for s in done["stages"]}["planning"] == "done"
+    assert done["brief"]["run_notes"]["plan_reviews"][0]["decision"] == "approved"
+    assert "Plan approved" in [e["title"] for e in done["events"]]
+
+
+def test_plan_edit_is_validated_then_applied():
+    api, manager, clients = client_for()
+    tid = api.post("/api/runs", json={**FORM, "review_plan": True}).json()["thread_id"]
+    bad = api.post(f"/api/runs/{tid}/answers", json={"answers": {"action": "edit", "title": "X"}})
+    assert bad.status_code == 422 and "2-80" in bad.json()["detail"]
+    extra = api.post(f"/api/runs/{tid}/answers", json={"answers": {"action": "edit", "salary": "1"}})
+    assert extra.status_code == 422 and "salary" in extra.json()["detail"]
+    assert api.get(f"/api/runs/{tid}").json()["status"] == "needs_input"  # still paused after refusals
+    done = api.post(f"/api/runs/{tid}/answers",
+                    json={"answers": {"action": "edit", "title": "BI Analyst", "location": ""}}).json()
+    assert done["status"] == "done" and clients[0].calls[0][1]["what"] == "BI Analyst"
+    assert "where" not in clients[0].calls[0][1]  # whole country
+    assert done["brief"]["role"] == "BI Analyst"
+    assert done["brief"]["run_notes"]["plan_reviews"][0]["decision"] == "edited"
+
+
+def test_ambiguous_request_with_review_pauses_twice_on_one_thread():
+    api, _, clients = client_for()
+    r = api.post("/api/runs", json={"role": "Engineer", "location": "Texas", "review_plan": True}).json()
+    tid = r["thread_id"]
+    assert r["questions"].get("kind") != "plan_review" and {s["key"]: s["state"] for s in r["stages"]}["clarification"] == "waiting"
+    second = api.post(f"/api/runs/{tid}/answers",
+                      json={"answers": {"role": "Software Engineer", "location": "Whole state of Texas"}}).json()
+    assert second["status"] == "needs_input" and second["questions"]["kind"] == "plan_review"
+    stages = {s["key"]: s["state"] for s in second["stages"]}
+    assert stages["clarification"] == "done" and stages["planning"] == "waiting"
+    done = api.post(f"/api/runs/{tid}/answers", json={"answers": {"action": "approve"}}).json()
+    assert done["status"] == "done" and done["thread_id"] == tid and len(done["answered_rounds"]) == 1
+    assert clients[0].calls[0][1]["what"] == "Software Engineer"

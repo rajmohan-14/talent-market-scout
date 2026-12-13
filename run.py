@@ -31,10 +31,34 @@ from scout.app_support import (  # noqa: F401  (FixtureClient/public_postings re
 from scout.config import load_settings
 from scout.graph import build_graph
 from scout.llm import DEFAULT_MODEL
+from scout.nodes.plan_review import PLAN_REVIEW_KIND, PlanEditError, parse_plan_reply
 from scout.runner import pending_questions, resume_run, start_run
 
 
+def review_plan(payload: dict) -> dict:
+    """Show the drafted search plan; return {"action": "approve"} or a validated edit."""
+    plan, cur = payload["plan"], payload["current"]
+    print("\nSearch plan (drafted before fetching):")
+    for i, st in enumerate(plan["steps"], 1):
+        print(f"  {i}. '{st['title']}' in {st['location'] or 'the whole country'}: {st['reason']}")
+    print(f"  Last {plan['max_days_old']} days; target {plan['target_postings']} relevant postings. {payload['note']}")
+    while True:
+        choice = input("  Approve this plan? [Y]es / [e]dit\n    > ").strip().lower()
+        if choice in ("", "y", "yes"):
+            return {"action": "approve"}
+        if choice in ("e", "edit"):
+            title = input(f"  Title (Enter keeps '{cur['title']}')\n    > ").strip() or cur["title"]
+            loc = input(f"  Location (Enter keeps '{cur['location'] or 'whole country'}', '-' for the whole country)\n    > ")
+            loc = cur["location"] if not loc.strip() else loc.strip()
+            try:
+                return parse_plan_reply({"action": "edit", "title": title, "location": loc}, cur["title"], cur["location"])
+            except PlanEditError as e:
+                print(f"  {e}")
+
+
 def ask(payload: dict) -> dict:
+    if payload.get("kind") == PLAN_REVIEW_KIND:
+        return review_plan(payload)
     print(f"\nClarification needed (round {payload['round']}):")
     answers = {}
     for q in payload["questions"]:
@@ -50,6 +74,8 @@ def main() -> int:
     ap.add_argument("--no-llm", action="store_true", help="skip the model; use planned search arguments")
     ap.add_argument("--max-api-calls", type=int, default=3, help="per-run cap on Adzuna requests (default 3)")
     ap.add_argument("--allow-reserve", action="store_true", help="allow spending the reserved Adzuna calls")
+    ap.add_argument("--review-plan", action="store_true",
+                    help="pause after planning so you can approve or edit the search plan before fetching")
     args = ap.parse_args()
 
     request = args.request or input("Hiring request (role, location): ").strip()
@@ -66,7 +92,7 @@ def main() -> int:
     thread_id = f"run-{uuid.uuid4().hex[:8]}"
 
     limit = settings.search.skill_batch_concurrency
-    result = start_run(graph, request, thread_id, max_concurrency=limit)
+    result = start_run(graph, request, thread_id, max_concurrency=limit, review_plan=args.review_plan)
     while (payload := pending_questions(graph, thread_id)) is not None:
         result = resume_run(graph, thread_id, ask(payload), max_concurrency=limit)
 
@@ -88,6 +114,7 @@ def main() -> int:
                 "data": "saved fixture" if args.fixture else "Adzuna API",
                 "attribution": (result.get("brief") or {}).get("run_notes", {}).get("attribution"),
                 "clarifying_questions_and_answers": result.get("clarification_answers", []),
+                "plan_reviews": result.get("plan_reviews", []),
                 "assumptions": result.get("assumptions", []),
                 "search_log": result.get("search_log", []),
                 "adzuna_api_calls_this_run": calls,

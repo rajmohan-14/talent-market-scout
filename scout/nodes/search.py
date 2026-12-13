@@ -51,7 +51,12 @@ def plan_search(state: ScoutState, settings: Settings) -> dict:
     title = role
     if seniority in ("junior", "senior", "lead", "principal") and seniority not in role.lower():
         title = f"{seniority.capitalize()} {role}"
-    location = state.get("location") or ""
+    return {"search_plan": build_plan(title, state.get("location") or "", state["country"], settings),
+            "broaden_count": 0}
+
+
+def build_plan(title: str, location: str, country: str, settings: Settings) -> SearchPlan:
+    """The ordered schedule for one title and location (also used when the user edits the plan)."""
     general = generalize_title(title)
 
     steps: list[PlanStep] = [{"titles": [title], "location": location,
@@ -67,7 +72,7 @@ def plan_search(state: ScoutState, settings: Settings) -> dict:
     plan: SearchPlan = {
         "titles": steps[0]["titles"],
         "location": location,
-        "country": state["country"],
+        "country": country,
         "max_days_old": MAX_DAYS_OLD,
         "target_postings": settings.search.min_relevant_postings,
         "strategy": "initial: requested title in the requested location, last 30 days",
@@ -76,7 +81,7 @@ def plan_search(state: ScoutState, settings: Settings) -> dict:
         "steps": steps,
         "step": 0,
     }
-    return {"search_plan": plan, "broaden_count": 0}
+    return plan
 
 
 def broaden(state: ScoutState) -> dict:

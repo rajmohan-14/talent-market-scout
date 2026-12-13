@@ -151,6 +151,7 @@ def test_clear_request_shows_progress_then_a_dashboard_with_evidence_and_exports
     shot(page, "01-empty", full=False)
     page.fill("#role", "Data Analyst")
     page.fill("#location", "Bangalore")
+    page.uncheck("#review_plan")
     page.click("#start-btn")
     page.wait_for_selector(".stage.is-active")  # real running state, from the polled run record
     assert page.is_disabled("#start-btn")
@@ -199,6 +200,7 @@ def test_ambiguous_request_pauses_for_answers_and_resumes_the_same_thread(page, 
     page.goto(base_url)
     page.fill("#role", "Engineer")
     page.fill("#location", "Texas")
+    page.uncheck("#review_plan")
     page.click("#start-btn")
     page.wait_for_selector("#clarify-form")
     run_id = page.evaluate("location.hash").split("=", 1)[1]
@@ -225,6 +227,7 @@ def test_client_and_server_validation_messages(page, base_url):
     assert "job title" in page.inner_text("#role-error") and page.inner_text("#location-error")
     page.fill("#role", "Data Analyst, Bangalore")
     page.fill("#location", "Bangalore")
+    page.uncheck("#review_plan")
     page.click("#start-btn")
     assert "only the job title" in page.inner_text("#role-error")
     page.fill("#role", "Junior Data Analyst")
@@ -239,6 +242,7 @@ def test_failed_run_shows_where_it_stopped_and_offers_a_restart(page, failing_ur
     page.goto(failing_url)
     page.fill("#role", "Data Analyst")
     page.fill("#location", "Bangalore")
+    page.uncheck("#review_plan")
     page.click("#start-btn")
     page.wait_for_selector(".banner.is-error", timeout=20000)
     assert "timed out" in page.inner_text(".banner.is-error")
@@ -279,6 +283,7 @@ def test_mobile_layout_has_no_horizontal_overflow(browser, base_url):
     shot(page, "08-mobile-empty", full=False)
     page.fill("#role", "Data Analyst")
     page.fill("#location", "Bangalore")
+    page.uncheck("#review_plan")
     page.click("#start-btn")
     page.wait_for_selector("#postings-rows tr", timeout=20000)
     overflow_live = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
@@ -339,6 +344,7 @@ def test_back_from_examples_returns_to_the_same_run_without_starting_another(pag
     page.goto(base_url)
     page.fill("#role", "Data Analyst")
     page.fill("#location", "Bangalore")
+    page.uncheck("#review_plan")
     page.click("#start-btn")
     page.wait_for_selector(".result-title", timeout=20000)
     run_hash = page.evaluate("location.hash")
@@ -364,3 +370,39 @@ def test_unknown_run_hash_typed_into_an_open_tab_is_explained(page, base_url):
     page.evaluate("location.hash = 'run=web-gone'")
     page.wait_for_selector(".banner.is-error")
     assert "no longer available" in page.inner_text(".banner.is-error")
+
+
+def test_plan_review_is_on_by_default_and_supports_approve_and_edit(page, base_url):
+    page.goto(base_url)
+    assert page.is_checked("#review_plan")
+    page.fill("#role", "Senior Data Analyst")
+    page.fill("#location", "Bangalore")
+    page.click("#start-btn")
+    page.wait_for_selector(".plan-steps")
+    run_hash = page.evaluate("location.hash")
+    assert page.locator(".plan-steps li").count() == 3
+    assert page.locator(".stage.is-waiting .stage-label").inner_text() == "Search plan"
+    shot(page, "10-plan-review", full=False)
+    page.click("#plan-edit-btn")
+    page.fill("#plan-title", "X")
+    page.click("#clarify-submit")
+    assert "2 characters" in page.inner_text("#clarify-error")  # checked in the browser first
+    page.fill("#plan-title", "BI Analyst")
+    page.fill("#plan-location", "")
+    page.click("#clarify-submit")
+    page.wait_for_selector(".result-title", timeout=20000)
+    assert page.evaluate("location.hash") == run_hash  # same thread
+    assert "BI Analyst" in page.inner_text(".result-title")
+    page.click(".notes summary:has-text('Search plan')")
+    assert "plan edited by the user" in page.inner_text(".notes")
+
+
+def test_plan_review_approve_goes_straight_to_the_brief(page, base_url):
+    page.goto(base_url)
+    page.fill("#role", "Data Analyst")
+    page.fill("#location", "Bangalore")
+    page.click("#start-btn")
+    page.wait_for_selector(".plan-steps")
+    page.click("#clarify-submit")  # "Approve and fetch"
+    page.wait_for_selector(".result-title", timeout=20000)
+    assert page.locator(".stage.is-done").count() == 5

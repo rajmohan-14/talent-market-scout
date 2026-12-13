@@ -203,6 +203,7 @@ def write_brief(state: ScoutState, deps: Dependencies) -> dict:
                      f"{len(log)} search attempt(s), so no market statistics can be given."),
             questions_and_answers=qa, search_log=[SearchAttempt(**e) for e in log],
             search_plan=plan_summary(state.get("search_plan")),
+            plan_reviews=list(state.get("plan_reviews") or []),
             assumptions=assumptions, limitations=limitations)
         return {"brief": None, "report_markdown": render_no_results(report)}
 
@@ -219,5 +220,6 @@ def write_brief(state: ScoutState, deps: Dependencies) -> dict:
         attribution=attribution, skill_extraction=extraction, skill_quality_notes=skill_quality,
         recency_from_capture=not analysis.get("recency_note"),
         search_plan=plan_summary(state.get("search_plan")),
+        plan_reviews=list(state.get("plan_reviews") or []),
     ), deps.settings)
     return {"brief": brief.model_dump(mode="json"), "report_markdown": render_markdown(brief)}

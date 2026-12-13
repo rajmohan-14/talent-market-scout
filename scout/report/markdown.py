@@ -65,6 +65,10 @@ def _plan_lines(plan) -> list[str]:
     return out
 
 
+def _review_lines(reviews) -> list[str]:
+    return [f"- **Search plan review:** {r.note}" for r in reviews]
+
+
 def render_no_results(report: NoResultsReport) -> str:
     out = [f"# Talent Market Brief: {report.role} - {report.location}", ""]
     if report.data_origin == "synthetic_fixture":
@@ -75,6 +79,7 @@ def render_no_results(report: NoResultsReport) -> str:
         out.append(f"- (round {qa.round}) {qa.question} → *{qa.answer}*")
     if report.search_plan:
         out += _plan_lines(report.search_plan)
+    out += _review_lines(report.plan_reviews)
     if report.search_log:
         out.append("- **Search log:**")
         out += ["  - " + _attempt_line(a) for a in report.search_log]
@@ -235,6 +240,8 @@ def render_markdown(brief: MarketBrief) -> str:
     if rn.search_plan:
         for line in _plan_lines(rn.search_plan):
             w(line)
+    for line in _review_lines(rn.plan_reviews):
+        w(line)
     if rn.search_log:
         w("- **Search log:**")
         for a in rn.search_log:

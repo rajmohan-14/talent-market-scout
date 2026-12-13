@@ -1,6 +1,6 @@
 """Builds the Talent Market Scout StateGraph.
 
-    START -> intake --(clear?)--> plan_search -> fetch --(enough?)--> prepare_analysis
+    START -> intake --(clear?)--> plan_search --(review on?)--> [approve_plan] -> fetch --(enough?)--> prepare_analysis
              --Send x N--> extract_skills (parallel) --> analyse -> write_brief -> END
                ^         | no                    ^         | no, retries left
                |         v                       |         v
@@ -24,6 +24,7 @@ from scout.deps import Dependencies
 from scout.nodes.brief import analyse, write_brief
 from scout.nodes.clarify import ask_user, generate_questions
 from scout.nodes.intake import intake
+from scout.nodes.plan_review import approve_plan
 from scout.nodes.search import broaden, fetch, plan_search
 from scout.nodes.skills import dispatch_batches, extract_skills, prepare_analysis
 from scout.state import ScoutState
@@ -32,6 +33,12 @@ from scout.state import ScoutState
 # --- Decision 1: is the request clear? -------------------------------------
 def route_after_intake(state: ScoutState) -> Literal["generate_questions", "plan_search"]:
     return "generate_questions" if state.get("ambiguities") else "plan_search"
+
+
+# --- Optional second pause: review the plan before fetching ----------------
+def route_after_plan(state: ScoutState) -> Literal["approve_plan", "fetch"]:
+    """Pause for plan approval only when the run asked for it, and only once."""
+    return "approve_plan" if state.get("review_plan") and not state.get("plan_reviews") else "fetch"
 
 
 # --- Decision 2: do we have enough postings? -------------------------------
@@ -53,6 +60,7 @@ def build_graph(deps: Dependencies, checkpointer: BaseCheckpointSaver | None = N
     g.add_node("generate_questions", partial(generate_questions, settings=s))
     g.add_node("ask_user", ask_user)
     g.add_node("plan_search", partial(plan_search, settings=s))
+    g.add_node("approve_plan", partial(approve_plan, settings=s))  # optional pause: approve/edit plan
     g.add_node("fetch", partial(fetch, deps=deps))  # model-driven search_jobs tool call
     g.add_node("broaden", broaden)
     g.add_node("prepare_analysis", partial(prepare_analysis, deps=deps))  # relevance + batches (default 25)
@@ -68,7 +76,8 @@ def build_graph(deps: Dependencies, checkpointer: BaseCheckpointSaver | None = N
     )
     g.add_edge("generate_questions", "ask_user")
     g.add_edge("ask_user", "intake")  # re-interpret the request with the answers
-    g.add_edge("plan_search", "fetch")
+    g.add_conditional_edges("plan_search", route_after_plan, {"approve_plan": "approve_plan", "fetch": "fetch"})
+    g.add_edge("approve_plan", "fetch")
     g.add_conditional_edges(
         "fetch",
         partial(route_after_fetch, limits=s.search),

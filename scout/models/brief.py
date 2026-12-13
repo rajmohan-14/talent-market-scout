@@ -147,6 +147,17 @@ class SearchPlanSummary(BaseModel):
     steps: list[PlannedStep] = Field(description="step 1 first; each later step is used only if too few postings")
 
 
+class PlanReviewNote(BaseModel):
+    """What the user decided at the plan-approval pause."""
+
+    decision: Literal["approved", "edited"]
+    note: str
+    title_before: str
+    title_after: str
+    location_before: str = Field(description="'' = whole country")
+    location_after: str = Field(description="'' = whole country")
+
+
 class SearchAttempt(BaseModel):
     attempt: int
     strategy: str
@@ -181,6 +192,7 @@ class NoResultsReport(BaseModel):
     message: str
     questions_and_answers: list[QA] = Field(default_factory=list)
     search_plan: SearchPlanSummary | None = None
+    plan_reviews: list[PlanReviewNote] = Field(default_factory=list, description="empty when the plan was not reviewed")
     search_log: list[SearchAttempt] = Field(default_factory=list)
     assumptions: list[str] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
@@ -203,6 +215,7 @@ class RunNotes(BaseModel):
     generated_at: datetime
     questions_and_answers: list[QA] = Field(default_factory=list)
     search_plan: SearchPlanSummary | None = None
+    plan_reviews: list[PlanReviewNote] = Field(default_factory=list, description="empty when the plan was not reviewed")
     search_log: list[SearchAttempt] = Field(default_factory=list)
     postings_fetched: int
     duplicates_removed: int
