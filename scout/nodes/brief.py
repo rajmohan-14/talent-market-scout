@@ -14,6 +14,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 
 from scout.analysis.market import analyse_market
+from scout.analysis.salary import primary_disclosed_group
 from scout.brief_builder import BriefContext, build_brief
 from scout.deps import Dependencies
 from scout.models.brief import QA, NoResultsReport, SearchAttempt
@@ -162,6 +163,15 @@ def _run_limitations(state: ScoutState, analysis: dict) -> list[str]:
     return notes
 
 
+def currency_notes(preferred: str | None, stats: MarketStatistics) -> list[str]:
+    """Say so when the pay band is not in the currency the user asked for (or remembered)."""
+    group = primary_disclosed_group(stats.salary)
+    if not preferred or group is None or group.currency in (None, preferred):
+        return []
+    return [f"Preferred currency is {preferred}, but the employer-disclosed pay in these postings is in "
+            f"{group.currency}; amounts are shown as advertised and never converted."]
+
+
 def plan_summary(plan: dict | None) -> dict | None:
     """The plan as drafted before fetching (SearchPlanSummary fields), or None if it has no schedule."""
     if not plan or not plan.get("steps"):
@@ -210,6 +220,7 @@ def write_brief(state: ScoutState, deps: Dependencies) -> dict:
     extraction = analysis.get("skill_extraction") or {}
     skill_limitation, skill_extra, skill_quality = skills_notes(extraction)
     stats = MarketStatistics.model_validate(analysis["statistics"])
+    limitations = limitations + currency_notes(state.get("currency"), stats)
     brief = build_brief(stats, postings, BriefContext(
         request=state["request"], role=state["role"], location=location,
         data_origin=deps.data_origin, data_source=source, generated_at=deps.now(),

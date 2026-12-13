@@ -8,16 +8,25 @@ responses cost nothing, and credentials are read from .env, never shown.
 from __future__ import annotations
 
 import argparse
+import atexit
+import contextlib
 
 from scout.app_support import LEDGER, build_dependencies, credential_values, make_budget
 from scout.config import load_settings
 from scout.llm import DEFAULT_MODEL, FALLBACK_MODEL
+from scout.memory import open_store
 from scout.web.app import create_app
 from scout.web.runs import RunManager
 
 
-def build_app(max_api_calls: int = 3, allow_reserve: bool = False, use_llm: bool = True):
+def build_app(max_api_calls: int = 3, allow_reserve: bool = False, use_llm: bool = True, memory: bool = True):
     settings = load_settings()
+    # Long-term memory: one persistent LangGraph Store for every run of this server (closed at exit).
+    store = None
+    if memory:
+        stack = contextlib.ExitStack()
+        store = stack.enter_context(open_store())
+        atexit.register(stack.close)
 
     def make_deps():
         budget = make_budget(max_api_calls, allow_reserve, LEDGER)
@@ -34,10 +43,11 @@ def build_app(max_api_calls: int = 3, allow_reserve: bool = False, use_llm: bool
             "fallback_model": FALLBACK_MODEL if use_llm else None,
             "adzuna": {"remaining": budget.remaining(), "reserve": budget.reserve, "per_run_cap": max_api_calls,
                        "reserve_allowed": allow_reserve, "cache_only": max_api_calls == 0},
+            "memory": store is not None,
         }
 
     manager = RunManager(make_deps, max_concurrency=settings.search.skill_batch_concurrency,
-                         secrets=lambda: credential_values(settings))
+                         secrets=lambda: credential_values(settings), store=store)
     return create_app(manager, status)
 
 
@@ -50,8 +60,9 @@ def main() -> None:
     ap.add_argument("--max-api-calls", type=int, default=3, help="per-run cap on Adzuna requests (0 = cache only)")
     ap.add_argument("--allow-reserve", action="store_true", help="allow spending the reserved Adzuna calls")
     ap.add_argument("--no-llm", action="store_true", help="skip the model; rule-based intake and planned searches")
+    ap.add_argument("--no-memory", action="store_true", help="do not remember preferences across runs")
     args = ap.parse_args()
-    app = build_app(args.max_api_calls, args.allow_reserve, use_llm=not args.no_llm)
+    app = build_app(args.max_api_calls, args.allow_reserve, use_llm=not args.no_llm, memory=not args.no_memory)
     print(f"Talent Market Scout dashboard: http://{args.host}:{args.port}  (Adzuna cap per run: {args.max_api_calls})")
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
 

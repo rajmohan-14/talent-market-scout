@@ -37,6 +37,7 @@ from scout.intake_validation import (
     work_mode_conflict,
     work_modes_in_text,
 )
+from scout.memory import active_store, current_user, load_preferences, save_preferences
 from scout.models.intake import INTAKE_SYSTEM_PROMPT, IntakeExtraction
 from scout.state import Ambiguity, QAPair, ScoutState
 
@@ -290,7 +291,38 @@ def intake(state: ScoutState, deps: Dependencies) -> dict:
         update["assumptions"] = assumptions
         ambiguities = []
 
+    notes += apply_memory(fields, state["request"])
+
     update.update({k: fields[k] for k in ("role", "location", "country", "seniority", "work_mode", "currency")})
     update["intake_notes"] = notes
     update["ambiguities"] = ambiguities
     return update
+
+
+def apply_memory(fields: dict, request: str) -> list[str]:
+    """Long-term memory (LangGraph Store): save what the user stated, fill what they left out.
+
+    Only values the user stated (validated from the request text or a clarifying answer) are saved.
+    A stated value always wins; a remembered one is used only when nothing was stated, and is
+    disclosed. Without a store (memory off) this does nothing.
+    """
+    store = active_store()
+    if store is None:
+        return []
+    user = current_user()
+    stated = {"currency": fields.get("currency"),
+              "work_mode": None if fields.get("work_mode_conflict") else fields.get("work_mode")}
+    remembered = load_preferences(store, user)
+    notes = []
+    for key, label in (("currency", "Currency"), ("work_mode", "Work mode")):
+        pref = remembered.get(key)
+        if stated[key] or not pref or (key == "work_mode" and fields.get("work_mode_conflict")):
+            continue
+        fields[key] = pref["value"]
+        notes.append(f"{label} '{pref['value']}' applied from your saved preferences (remembered from the request "
+                     f"'{pref['from_request']}' on {pref['saved_at'][:10]}); state a {label.lower()} in the request "
+                     "to override it.")
+    saved = save_preferences(store, user, stated, request)
+    if saved:
+        notes.append("Saved for later runs: " + ", ".join(f"{k.replace('_', ' ')} '{stated[k]}'" for k in saved) + ".")
+    return notes

@@ -84,8 +84,10 @@ class RunManager:
     def __init__(self, make_deps: Callable[[], tuple[Dependencies, Callable[[], int]]],
                  max_concurrency: int | None = None,
                  executor: Callable[[Callable[[], None]], None] | None = None,
-                 secrets: Callable[[], list[str]] = lambda: []):
+                 secrets: Callable[[], list[str]] = lambda: [],
+                 store=None):
         self._make_deps = make_deps
+        self.store = store  # LangGraph Store shared by every run (long-term memory); None = memory off
         self._max_concurrency = max_concurrency
         self._execute = executor or (lambda fn: threading.Thread(target=fn, daemon=True).start())
         self._secrets = secrets
@@ -101,7 +103,7 @@ class RunManager:
             self._evict_old()
         deps, calls_used = self._make_deps()  # may raise (e.g. missing credentials) before anything starts
         thread_id = f"web-{uuid.uuid4().hex[:12]}"
-        record = RunRecord(thread_id=thread_id, request=request, form=form, graph=build_graph(deps),
+        record = RunRecord(thread_id=thread_id, request=request, form=form, graph=build_graph(deps, store=self.store),
                            calls_used=calls_used, review_plan=review_plan)
         with self._lock:
             self._runs[thread_id] = record

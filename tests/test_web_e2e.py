@@ -65,7 +65,7 @@ class TitleFollowingClient:
                             captured_at=NOW.isoformat(), api_calls=1)
 
 
-def make_manager(fail=False):
+def make_manager(fail=False, store=None):
     def make():
         from scout.sources.adzuna_tool import make_search_jobs_tool
         from tests.graph_helpers import NOW
@@ -77,7 +77,7 @@ def make_manager(fail=False):
                 raise RuntimeError("Adzuna request timed out after 15s")
             deps.search_tool.invoke = boom
         return deps, lambda: len(scripted.calls)
-    return RunManager(make)
+    return RunManager(make, store=store)
 
 
 def status():
@@ -406,3 +406,24 @@ def test_plan_review_approve_goes_straight_to_the_brief(page, base_url):
     page.click("#clarify-submit")  # "Approve and fetch"
     page.wait_for_selector(".result-title", timeout=20000)
     assert page.locator(".stage.is-done").count() == 5
+
+
+def test_remembered_currency_is_shown_and_can_be_forgotten(page):
+    from langgraph.store.memory import InMemoryStore
+    server, url = serve(create_app(make_manager(store=InMemoryStore()), status))
+    try:
+        page.goto(url)
+        assert page.is_hidden("#memory")  # nothing remembered yet
+        page.fill("#role", "Data Analyst")
+        page.fill("#location", "Bangalore")
+        page.click("summary")
+        page.fill("#currency", "INR")
+        page.uncheck("#review_plan")
+        page.click("#start-btn")
+        page.wait_for_selector(".result-title", timeout=20000)
+        page.wait_for_selector("#memory:not([hidden])")
+        assert "currency INR" in page.inner_text("#memory")
+        page.click("#forget-btn")
+        page.wait_for_selector("#memory", state="hidden")
+    finally:
+        server.should_exit = True

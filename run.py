@@ -13,6 +13,7 @@ Adzuna calls are counted in runs/api_usage.log. A run never sends more than
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import sys
 import uuid
@@ -31,6 +32,7 @@ from scout.app_support import (  # noqa: F401  (FixtureClient/public_postings re
 from scout.config import load_settings
 from scout.graph import build_graph
 from scout.llm import DEFAULT_MODEL
+from scout.memory import forget_preferences, open_store
 from scout.nodes.plan_review import PLAN_REVIEW_KIND, PlanEditError, parse_plan_reply
 from scout.runner import pending_questions, resume_run, start_run
 
@@ -76,8 +78,21 @@ def main() -> int:
     ap.add_argument("--allow-reserve", action="store_true", help="allow spending the reserved Adzuna calls")
     ap.add_argument("--review-plan", action="store_true",
                     help="pause after planning so you can approve or edit the search plan before fetching")
+    ap.add_argument("--no-memory", action="store_true",
+                    help="do not read or save remembered preferences (currency, work mode) for this run")
+    ap.add_argument("--forget-preferences", action="store_true", help="delete remembered preferences and exit")
     args = ap.parse_args()
 
+    if args.forget_preferences:
+        with open_store() as store:
+            print(f"Removed {forget_preferences(store)} remembered preference(s).")
+        return 0
+    with contextlib.ExitStack() as stack:
+        store = None if args.no_memory else stack.enter_context(open_store())
+        return run_request(args, store)
+
+
+def run_request(args, store) -> int:
     request = args.request or input("Hiring request (role, location): ").strip()
     settings = load_settings()
     budget = make_budget(args.max_api_calls, args.allow_reserve, LEDGER)
@@ -88,7 +103,7 @@ def main() -> int:
     except MissingCredentialsError as e:
         print(str(e), file=sys.stderr)
         return 1
-    graph = build_graph(deps)
+    graph = build_graph(deps, store=store)  # store = long-term memory (None with --no-memory)
     thread_id = f"run-{uuid.uuid4().hex[:8]}"
 
     limit = settings.search.skill_batch_concurrency

@@ -78,6 +78,22 @@
     $("#env").innerHTML = pills.join("");
   }
 
+  // ---------- remembered preferences (LangGraph Store) ----------
+  async function loadMemory() {
+    const el = $("#memory");
+    let data;
+    try { data = await api("/api/preferences"); } catch { el.hidden = true; return; }
+    const prefs = Object.entries(data.preferences || {});
+    el.hidden = !data.memory || !prefs.length;
+    if (el.hidden) return;
+    el.innerHTML = `Remembered from earlier runs: ${prefs.map(([k, v]) => `${esc(k.replace("_", " "))} <b>${esc(v.value)}</b>`).join(" · ")}.
+      Used only when a request leaves them out. <button class="linkish" type="button" id="forget-btn">Forget</button>`;
+    $("#forget-btn").addEventListener("click", async () => {
+      try { await api("/api/preferences", { method: "DELETE" }); } catch (e) { $("#form-error").textContent = e.detail; }
+      loadMemory();
+    });
+  }
+
   // ---------- views / tabs ----------
   function setView(view) {
     $$(".tab").forEach((t) => {
@@ -280,6 +296,7 @@
       };
       renderBrief($("#result-slot"), run.brief, ctx);
       loadPostings(run.thread_id, ctx);
+      loadMemory();  // a finished run may have saved new preferences
       if (narrow) $("#result-slot").scrollIntoView({ behavior: "smooth", block: "start" });
     } else if (run.status !== "done") {
       $("#result-slot").innerHTML = "";
@@ -900,6 +917,7 @@
 
     window.addEventListener("hashchange", route);
     loadStatus();
+    loadMemory();
     route();
   }
   init();

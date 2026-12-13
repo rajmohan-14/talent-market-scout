@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from scout.config import PROJECT_ROOT
 from scout.intake_validation import CURRENCY_EVIDENCE, seniority_in_text
+from scout.memory import DEFAULT_USER, forget_preferences, load_preferences
 from scout.nodes.plan_review import PLAN_REVIEW_KIND, PlanEditError, parse_plan_reply
 from scout.web.runs import RunManager, RunNotFoundError, RunNotPausedError, TooManyRunsError
 
@@ -183,6 +184,18 @@ def create_app(manager: RunManager, status: Callable[[], dict]) -> FastAPI:
             raise HTTPException(409, str(e)) from None
         return PlainTextResponse(markdown, media_type="text/markdown; charset=utf-8", headers={
             "Content-Disposition": f'attachment; filename="brief-{thread_id}.md"'})
+
+    @app.get("/api/preferences")
+    def preferences():
+        if manager.store is None:
+            return {"memory": False, "preferences": {}}
+        return {"memory": True, "user": DEFAULT_USER, "preferences": load_preferences(manager.store, DEFAULT_USER)}
+
+    @app.delete("/api/preferences")
+    def forget():
+        if manager.store is None:
+            raise HTTPException(409, "Memory is off for this server (--no-memory).")
+        return {"removed": forget_preferences(manager.store, DEFAULT_USER)}
 
     @app.get("/api/samples")
     def samples():

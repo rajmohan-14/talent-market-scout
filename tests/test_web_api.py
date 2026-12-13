@@ -316,3 +316,30 @@ def test_ambiguous_request_with_review_pauses_twice_on_one_thread():
     done = api.post(f"/api/runs/{tid}/answers", json={"answers": {"action": "approve"}}).json()
     assert done["status"] == "done" and done["thread_id"] == tid and len(done["answered_rounds"]) == 1
     assert clients[0].calls[0][1]["what"] == "Software Engineer"
+
+
+# --- long-term memory (LangGraph Store) through the API ------------------------------------
+
+def test_preferences_are_remembered_across_runs_and_can_be_forgotten():
+    from langgraph.store.memory import InMemoryStore
+    store = InMemoryStore()
+
+    def make():
+        deps, scripted = make_deps((25,))
+        return deps, lambda: len(scripted.calls)
+    manager = RunManager(make, executor=sync, store=store)
+    api = TestClient(create_app(manager, lambda: {}))
+    assert api.get("/api/preferences").json() == {"memory": True, "user": "local-user", "preferences": {}}
+    api.post("/api/runs", json={**FORM, "currency": "INR"})
+    prefs = api.get("/api/preferences").json()["preferences"]
+    assert prefs["currency"]["value"] == "INR"
+    later = api.post("/api/runs", json={"role": "Business Analyst", "location": "Mumbai"}).json()
+    assert any("applied from your saved preferences" in a for a in later["brief"]["run_notes"]["assumptions"])
+    assert api.delete("/api/preferences").json() == {"removed": 1}
+    assert api.get("/api/preferences").json()["preferences"] == {}
+
+
+def test_preferences_endpoints_when_memory_is_off():
+    api, _, _ = client_for()
+    assert api.get("/api/preferences").json() == {"memory": False, "preferences": {}}
+    assert api.delete("/api/preferences").status_code == 409

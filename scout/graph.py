@@ -18,6 +18,7 @@ from typing import Literal
 from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
+from langgraph.store.base import BaseStore
 
 from scout.config import SearchLimits
 from scout.deps import Dependencies
@@ -52,7 +53,9 @@ def route_after_fetch(
     return "analyse"  # retries used up: continue and disclose thin data
 
 
-def build_graph(deps: Dependencies, checkpointer: BaseCheckpointSaver | None = None):
+def build_graph(deps: Dependencies, checkpointer: BaseCheckpointSaver | None = None,
+                store: BaseStore | None = None):
+    """store: optional LangGraph Store for long-term memory (preferences across runs, see scout.memory)."""
     s = deps.settings
     g = StateGraph(ScoutState)
 
@@ -92,4 +95,5 @@ def build_graph(deps: Dependencies, checkpointer: BaseCheckpointSaver | None = N
 
     # The checkpointer saves state after every step, keyed by thread_id,
     # which is what lets an interrupted run resume later.
-    return g.compile(checkpointer=checkpointer or MemorySaver())
+    # The store is long-term memory shared across threads and runs (user preferences).
+    return g.compile(checkpointer=checkpointer or MemorySaver(), store=store)
